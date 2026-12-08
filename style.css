@@ -9,6 +9,7 @@
   --material:rgba(249,249,251,.72); --material-line:rgba(0,0,0,.08);
   --shadow:0 1px 1px rgba(0,0,0,.02),0 8px 24px rgba(0,0,0,.06);
   --r:16px; --nav-h:44px; --tab-h:64px; --safe-b:max(8px,env(safe-area-inset-bottom));
+  --fix:0px; /* сколько iOS «недодал» высоты окна в режиме приложения — считает app.js */
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){:root{
@@ -32,9 +33,9 @@ svg{width:1em;height:1em;fill:currentColor;flex:none}
 h1,h2,h3,p{margin:0}
 
 /* ---------- каркас: прокручивается только #scroller, панели стоят на месте ---------- */
-.scroller{position:fixed;top:0;left:0;right:0;height:100vh;height:100lvh;overflow-y:auto;overflow-x:hidden;
+.scroller{position:fixed;top:0;left:0;right:0;height:calc(100vh + var(--fix));overflow-y:auto;overflow-x:hidden;
   -webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;
-  padding:calc(env(safe-area-inset-top) + var(--nav-h)) 0 calc(var(--tab-h) + var(--safe-b) + 28px)}
+  padding:calc(env(safe-area-inset-top) + 4px) 0 calc(var(--tab-h) + var(--safe-b) + 28px)}
 .view{max-width:680px;margin:0 auto;padding:0 16px;animation:appear .28s cubic-bezier(.2,.8,.2,1)}
 @keyframes appear{from{opacity:0}to{opacity:1}}
 
@@ -45,13 +46,14 @@ h1,h2,h3,p{margin:0}
 .nav.solid{background:var(--material);backdrop-filter:saturate(1.8) blur(20px);-webkit-backdrop-filter:saturate(1.8) blur(20px);box-shadow:0 .5px 0 var(--material-line)}
 .nav-title{font-weight:600;font-size:17px;opacity:0;transform:translateY(4px);transition:opacity .2s,transform .2s}
 .nav.solid .nav-title{opacity:1;transform:none}
-.nav-btn{position:absolute;right:12px;bottom:4px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--blue);font-size:20px}
-.nav-btn.spin svg{animation:spin .7s linear infinite}
+.round-btn{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:var(--blue);background:var(--fill);font-size:19px;flex:none;margin-bottom:4px}
+.round-btn.spin svg{animation:spin .7s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 body.locked .nav{display:none}
 
 /* большой заголовок */
-.large{padding:6px 4px 14px}
+.large{padding:8px 4px 14px}
+.large-row{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
 .large-title{font-size:34px;line-height:1.12;font-weight:700;letter-spacing:.005em}
 .large-sub{color:var(--label-2);font-size:15px;margin-top:3px}
 .live{display:flex;align-items:center;gap:7px;color:var(--label-2);font-size:15px;margin-top:4px}
@@ -243,7 +245,7 @@ body.locked .scroller{padding-top:env(safe-area-inset-top)}
 /* ---------- нижняя панель («стекло») ---------- */
 body.booting :is(.view,.tabbar,.nav),body.locked :is(.view,.tabbar){display:none!important}
 body.kb .tabbar,body.kb .toast{display:none}
-.tabbar{position:fixed;left:0;right:0;margin:0 auto;bottom:var(--safe-b);z-index:40;width:min(400px,calc(100% - 28px));height:var(--tab-h);
+.tabbar{position:fixed;left:0;right:0;margin:0 auto;bottom:calc(var(--safe-b) - var(--fix));z-index:40;width:min(400px,calc(100% - 28px));height:var(--tab-h);
   display:flex;padding:5px;border-radius:32px;background:var(--material);backdrop-filter:saturate(1.8) blur(24px);-webkit-backdrop-filter:saturate(1.8) blur(24px);
   box-shadow:0 10px 30px rgba(0,0,0,.18),inset 0 0 0 .5px var(--material-line);transform:translateZ(0)}
 .tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:27px;color:var(--label-2);font-size:10.5px;font-weight:600}
@@ -253,7 +255,7 @@ body.kb .tabbar,body.kb .toast{display:none}
   font-size:11px;font-style:normal;font-weight:700;line-height:18px;text-align:center;box-shadow:0 0 0 2px var(--material)}
 
 /* ---------- карточка приложения ---------- */
-.sheet{border:0;padding:10px 16px calc(24px + env(safe-area-inset-bottom));margin:auto auto 0;width:100%;max-width:560px;max-height:92vh;
+.sheet{border:0;padding:10px 16px calc(24px + env(safe-area-inset-bottom));margin:auto auto calc(0px - var(--fix));width:100%;max-width:560px;max-height:92vh;
   border-radius:26px 26px 0 0;background:var(--bg);color:var(--label);overflow:hidden auto;isolation:isolate}
 .sheet[open]{animation:up .34s cubic-bezier(.2,.9,.25,1)}
 @keyframes up{from{transform:translateY(100%)}to{transform:none}}
@@ -280,7 +282,7 @@ body.kb .tabbar,body.kb .toast{display:none}
 
 /* ---------- всплывающее сообщение ---------- */
 .toast{position:fixed;left:0;right:0;margin:0 auto;width:max-content;max-width:calc(100% - 40px);z-index:50;
-  bottom:calc(var(--tab-h) + var(--safe-b) + 14px);padding:11px 18px;border-radius:999px;font-size:15px;font-weight:600;
+  bottom:calc(var(--tab-h) + var(--safe-b) - var(--fix) + 14px);padding:11px 18px;border-radius:999px;font-size:15px;font-weight:600;
   background:var(--material);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:0 8px 30px rgba(0,0,0,.2),inset 0 0 0 .5px var(--material-line);
   animation:toast .3s cubic-bezier(.2,.9,.25,1)}
 @keyframes toast{from{opacity:0;transform:translateY(10px)}}

@@ -72,7 +72,6 @@ function switchTab(name, { keepUrl } = {}) {
   if (name === 'feed') { renderFeed(); scheduleSeen(); }
   if (name === 'settings') { renderPush(); renderInstall(); loadChannels(); loadApple(); }
   $('nav-title').textContent = { feed: 'Новинки', check: 'Где доступно', settings: 'Настройки' }[name];
-  $('refresh').hidden = name !== 'feed';
   $('scroller').scrollTo({ top: 0 });
   onScroll();
 }
@@ -909,3 +908,22 @@ $('sh-get').onclick = async () => {
   b.disabled = false;
   await loadApple(); updateSheetGet(e);
 };
+
+/* ---------------------------------------------------------
+   Ошибка iOS: в приложении с экрана «Домой» с прозрачной строкой состояния страница сдвигается
+   под строку состояния, но высота окна остаётся «экран минус строка состояния». Снизу появляется
+   пустая полоса, и нижняя панель висит над ней. Измеряем, сколько не хватает, и растягиваем на весь экран.
+   --------------------------------------------------------- */
+function fixViewport() {
+  let fix = 0;
+  if (isIOS && standalone() && !isTextField(document.activeElement)) {
+    const portrait = innerHeight >= innerWidth;
+    const screenH = portrait ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height);
+    const gap = Math.round(screenH - innerHeight);
+    if (gap > 8 && gap < 120) fix = gap; // больше 120 — это уже клавиатура или что-то другое, не трогаем
+  }
+  document.documentElement.style.setProperty('--fix', fix + 'px');
+}
+fixViewport();
+addEventListener('orientationchange', () => setTimeout(fixViewport, 350));
+addEventListener('resize', () => { if (!isTextField(document.activeElement)) fixViewport(); });

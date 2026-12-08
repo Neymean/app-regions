@@ -42,9 +42,7 @@
 
 <!-- Верхняя строка: компактный заголовок появляется при прокрутке -->
 <header class="nav" id="nav">
-  <span class="nav-title" id="nav-title">Новинки</span>
-  <button class="nav-btn" id="refresh" type="button" aria-label="Обновить ленту"><svg><use href="#i-refresh"/></svg></button>
-</header>
+  <span class="nav-title" id="nav-title">Новинки</span></header>
 
 <main id="scroller" class="scroller">
 
@@ -69,9 +67,12 @@
 
   <!-- ============ Новинки ============ -->
   <section class="view" id="v-feed" hidden>
-    <div class="large">
-      <h1 class="large-title">Новинки</h1>
-      <p class="live" id="live"><span class="pulse"></span><span id="live-text">Слежение</span></p>
+    <div class="large large-row">
+      <div>
+        <h1 class="large-title">Новинки</h1>
+        <p class="live" id="live"><span class="pulse"></span><span id="live-text">Слежение</span></p>
+      </div>
+      <button class="round-btn" id="refresh" type="button" aria-label="Обновить ленту"><svg><use href="#i-refresh"/></svg></button>
     </div>
     <div id="cta" hidden></div>
     <div class="filters" id="chips" role="tablist" aria-label="Фильтр ленты"></div>
