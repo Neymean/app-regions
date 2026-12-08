@@ -18,11 +18,16 @@
   color-scheme:dark;
 }}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{background:var(--bg);overscroll-behavior-y:none}
+/* Страница сама не прокручивается (на iPhone она пружинит и тянет за собой нижнюю панель).
+   Прокручивается только область #scroller, а панель стоит вне её и не двигается. */
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+html{background:var(--bg)}
 body.kb .tabbar,body.kb .toast{display:none}
 body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,system-ui,sans-serif;
-  -webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased;overscroll-behavior-y:none;
+  -webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}
+.scroller{position:fixed;inset:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;
   padding:env(safe-area-inset-top) 0 calc(var(--tabbar-h) + 24px + max(10px,env(safe-area-inset-bottom)))}
+body.locked .scroller{padding-bottom:env(safe-area-inset-bottom)}
 button,input,a{font:inherit;color:inherit}
 button{cursor:pointer}
 a{color:var(--acc)}
@@ -153,8 +158,8 @@ details.code .row-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 
 /* ---------- вход ---------- */
 body.booting .view, body.booting .tabbar, body.locked .view, body.locked .tabbar{display:none!important}
-body.locked{padding-bottom:env(safe-area-inset-bottom)}
-.auth{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px 16px}
+
+.auth{min-height:100%;display:grid;place-items:center;padding:24px 16px}
 .auth-box{width:min(380px,100%);text-align:center}
 .auth-logo{border-radius:16px;box-shadow:var(--shadow);margin-bottom:12px}
 .auth h1{font-size:28px;margin-bottom:6px}

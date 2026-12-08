@@ -71,10 +71,10 @@ function switchTab(name, { keepUrl } = {}) {
   }
   if (name === 'feed') { renderFeed(); scheduleSeen(); }
   if (name === 'settings') { renderPush(); renderInstall(); loadChannels(); }
-  window.scrollTo({ top: 0 });
+  $('scroller').scrollTo({ top: 0 });
 }
 document.querySelectorAll('.tabbar button').forEach(b => b.onclick = () => {
-  if (b.dataset.tab === tab) { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+  if (b.dataset.tab === tab) { $('scroller').scrollTo({ top: 0, behavior: 'smooth' }); return; }
   switchTab(b.dataset.tab);
 });
 
