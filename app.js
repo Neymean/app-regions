@@ -934,11 +934,13 @@ function fixViewport() {
   if (isIOS && standalone() && !isTextField(document.activeElement)) {
     if (gap > 8 && gap < 120) fix = gap; // больше 120 — это уже клавиатура или что-то другое, не трогаем
   }
+  // Ниже укороченного окна iOS ничего не рисует, растягивать туда бесполезно (панель обрезается).
+  // Поэтому при ошибке панель прижимается к нижнему краю видимой области: полоска «домой» и так за ней.
+  document.documentElement.classList.toggle('vp-short', fix > 0);
   vpInfo = { screenH, inner: innerHeight, client: document.documentElement.clientHeight, probe: Math.round(probeB),
     vv: visualViewport ? Math.round(visualViewport.height) : '-', top: cs.paddingTop, bottom: cs.paddingBottom, fix,
     sa: standalone() ? 'да' : 'нет' };
-  document.documentElement.style.setProperty('--fix', fix + 'px');
-  const d = $('vp-diag');
+    const d = $('vp-diag');
   if (d) d.textContent = 'Экран ' + Object.entries(vpInfo).map(([k, v]) => k + '=' + v).join(' ');
 }
 fixViewport();
