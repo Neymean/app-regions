@@ -7,6 +7,8 @@
 //   3) топ бесплатных приложений российского App Store (общий и «Финансы»): свежие релизы.
 // Всё хранится в Supabase: события в events, каталог в catalog, память сборщика в kv.
 
+import { acquireForUser } from './apple.js';
+
 const DEFAULT_CHANNELS = ['krohobortv', 'appbankRU', 'concertzaal', 'Romancev768'];
 const ICON_STORES = ['us', 'kz', 'by', 'am', 'ge', 'uz', 'kg', 'tr', 'ae', 'de', 'gb', 'ca', 'au', 'rs', 'cy'];
 const ICON_TRIES = 3, MISSES_TO_REMOVE = 2, MAX_EVENTS = 600;
@@ -44,6 +46,7 @@ export async function runTracker({ env, createClient, loadWebPush, log = console
   const CHART_MAX_AGE_DAYS = +(env.CHART_MAX_AGE_DAYS || 7);
   const TG_MAX_AGE_DAYS = +(env.TG_MAX_AGE_DAYS || 90);
   const PUSH_TYPES = new Set((env.PUSH_TYPES || 'added,tg,chart,appeared').split(','));
+  const AUTO_TYPES = new Set((env.AUTO_TYPES || 'added,tg,appeared').split(','));   // что получать на Apple ID автоматически (топ RU — нет: там много случайных игр)
   const SITE = env.SITE_URL || 'https://neymean.github.io/app-regions/';
   const gh = { 'User-Agent': 'app-regions-tracker', Accept: 'application/vnd.github+json', ...(env.GITHUB_TOKEN ? { Authorization: 'Bearer ' + env.GITHUB_TOKEN } : {}) };
 
@@ -82,6 +85,40 @@ export async function runTracker({ env, createClient, loadWebPush, log = console
     }
     log(`push: отправлено ${sent} (подписок ${subs.size})`);
     return sent;
+  }
+  // отдельные уведомления одному пользователю (например, «получено на Apple ID»)
+  async function pushToUser(userId, payload) {
+    if (!env.VAPID_PRIVATE_KEY || !env.VAPID_PUBLIC_KEY) return;
+    const subs = must(await sb.from('push_subs').select('endpoint, sub').eq('user_id', userId), 'push_subs');
+    if (!subs.length) return;
+    const webpush = await loadWebPush();
+    webpush.setVapidDetails(SITE, env.VAPID_PUBLIC_KEY, env.VAPID_PRIVATE_KEY);
+    for (const s of subs) {
+      try { await webpush.sendNotification(s.sub, JSON.stringify(payload), { TTL: 6 * 3600, urgency: 'high' }); }
+      catch (e) { if (e.statusCode === 404 || e.statusCode === 410) await sb.from('push_subs').delete().eq('endpoint', s.endpoint); }
+    }
+  }
+  // автополучение бесплатных новинок на подключённые Apple ID
+  async function autoAcquire(events) {
+    const fresh = events.filter(e => AUTO_TYPES.has(e.t) && (e.icon || e.dev));
+    if (!fresh.length) return 0;
+    const accounts = must(await sb.from('apple_accounts').select('user_id, apple_id').eq('auto', true).eq('status', 'ok'), 'apple_accounts');
+    let got = 0;
+    for (const acc of accounts) {
+      for (const e of fresh) {
+        const r = await acquireForUser(sb, acc.user_id, { id: e.id, name: e.name, icon: e.icon }, { auto: true });
+        log('apple:', e.name, r.status, r.message);
+        if (r.status === 'ok') {
+          got++;
+          await pushToUser(acc.user_id, { title: 'Получено: ' + e.name, body: `Приложение добавлено в покупки ${acc.apple_id}. Скачать можно в App Store → «Покупки».`, icon: e.icon, url: `https://apps.apple.com/${COUNTRY}/app/id${e.id}`, tag: 'got-' + e.id });
+        }
+        if (r.status === 'expired') {
+          await pushToUser(acc.user_id, { title: 'Переподключи Apple ID', body: 'Сессия Apple ID истекла — автополучение остановлено. Открой «Настройки» в приложении.', url: SITE + '?tab=settings', tag: 'apple-expired' });
+          break;
+        }
+      }
+    }
+    return got;
   }
 
   if (test) {
@@ -285,7 +322,9 @@ export async function runTracker({ env, createClient, loadWebPush, log = console
     }
   }
   const pushed = firstRun ? 0 : await sendPush(events);
-  const summary = { at: now, ok: true, events: events.length, pushed, catalog: catalogDue, ms: Date.now() - t0, by: env.RUNNER || 'unknown' };
+  let acquired = 0;
+  if (!firstRun) { try { acquired = await autoAcquire(events); } catch (e) { log('apple: ошибка автополучения', e.message); } }
+  const summary = { at: now, ok: true, events: events.length, pushed, acquired, catalog: catalogDue, ms: Date.now() - t0, by: env.RUNNER || 'unknown' };
   await kvSet('status', summary);
   log('готово:', JSON.stringify(summary), events.map(e => `${e.t}:${e.name}`).join('; '));
   return summary;
