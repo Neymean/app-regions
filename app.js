@@ -70,7 +70,7 @@ function switchTab(name, { keepUrl } = {}) {
     history.replaceState(null, '', u);
   }
   if (name === 'feed') { renderFeed(); scheduleSeen(); }
-  if (name === 'settings') { renderPush(); renderInstall(); }
+  if (name === 'settings') { renderPush(); renderInstall(); loadChannels(); }
   window.scrollTo({ top: 0 });
 }
 document.querySelectorAll('.tabbar button').forEach(b => b.onclick = () => {
@@ -209,11 +209,11 @@ function subscribeLive() {
 }
 function renderStatus() {
   const el = $('live'), txt = $('live-text');
-  const min = lastRun ? (Date.now() - Date.parse(lastRun.at)) / 60000 : Infinity;
-  if (!lastRun || min > 120) { el.classList.remove('stale'); txt.textContent = 'Слежение активно · каждые 5 мин'; return; }
-  const stale = min > 45 || !lastRun.ok;
+  if (!lastRun) { el.classList.remove('stale'); txt.textContent = 'Слежение · каждые 2 мин'; return; }
+  const min = (Date.now() - Date.parse(lastRun.at)) / 60000;
+  const stale = min > 10 || !lastRun.ok; // проверка идёт каждые 2 минуты: 10 минут тишины — повод насторожиться
   el.classList.toggle('stale', stale);
-  txt.textContent = !lastRun.ok ? 'Последняя проверка с ошибкой' : `Проверено ${ago(lastRun.at)}`;
+  txt.textContent = !lastRun.ok ? 'Последняя проверка с ошибкой' : stale ? `Давно не было проверки: ${ago(lastRun.at)}` : `Слежение активно · проверено ${ago(lastRun.at)}`;
   $('last-run').textContent = `Проверка идёт на сервере, даже когда приложение закрыто. Последняя: ${ago(lastRun.at)}.`;
 }
 
@@ -314,7 +314,7 @@ async function renderPush() {
   if (st.s === 'on') {
     card.innerHTML = `
       <div class="row"><div><b>Push-уведомления</b><p class="muted small">Новинка придёт на это устройство в течение нескольких минут. Нажатие откроет её в App Store.</p></div><span class="state on">Включены</span></div>
-      <div class="row"><div><b>Проверить</b><p class="muted small">Показать пример уведомления.</p></div><button class="btn" type="button" id="p-test">Тест</button></div>`;
+      <div class="row"><div><b>Проверить</b><p class="muted small">Сервер пришлёт настоящее уведомление на твои устройства. Заблокируй экран, чтобы увидеть его как обычно.</p></div><button class="btn" type="button" id="p-test">Тест</button></div>`;
     saveSub(st.sub).catch(() => {}); // на случай, если подписка обновилась или была сделана до входа
   } else if (st.s === 'off') {
     card.innerHTML = `<div class="row"><div><b>Push-уведомления</b><p class="muted small">Узнавай о новых приложениях сразу после выхода.</p></div><button class="btn primary" type="button" id="p-on">Включить</button></div>`;
@@ -327,8 +327,14 @@ async function renderPush() {
   }
   $('p-on') && ($('p-on').onclick = enablePush);
   $('p-test') && ($('p-test').onclick = async () => {
-    const reg = await navigator.serviceWorker.ready;
-    reg.showNotification('Пример: новое приложение', { body: 'Так выглядит уведомление о новинке. Нажатие откроет App Store.', icon: 'icons/icon-192.png', tag: 'test', data: { url: './' } });
+    const b = $('p-test'); b.disabled = true;
+    try {
+      await saveSub(st.sub);
+      const { data, error } = await sb.functions.invoke('track', { body: { test: true } });
+      if (error || data?.error) throw new Error(data?.error || error.message);
+      toast(data.sent ? 'Сервер отправил уведомление' : 'Сервер не нашёл подписок этого аккаунта');
+    } catch (err) { toast('Ошибка: ' + err.message); }
+    b.disabled = false;
   });
 
   // баннер в ленте
@@ -597,8 +603,10 @@ $('auth-form').addEventListener('submit', async e => {
   btn.disabled = false;
 });
 
-let entered = false;
-async function enter() {
+let entered = false, entering = null;
+// вход может запросить и загрузка страницы, и событие SIGNED_IN — выполняем один раз за раз
+function enter() { return entering ||= doEnter().finally(() => { entering = null; }); }
+async function doEnter() {
   const { data: { session } } = await sb.auth.getSession();
   if (!session) { showAuth('login'); return; }
   const { data: prof } = await sb.from('profiles').select('is_admin,email').eq('id', session.user.id).maybeSingle();
@@ -616,9 +624,46 @@ async function enter() {
   switchTab(startTab, { keepUrl: true });
   if (startId) { $('q').value = startId; check(startId); }
   await loadFeed();
-  loadStatus(); renderPush(); renderInstall(); subscribeLive();
+  loadStatus(); renderPush(); renderInstall(); subscribeLive(); loadChannels();
   if (me.is_admin) loadUsers();
 }
+
+/* ---- Telegram-каналы ---- */
+async function loadChannels() {
+  if (!me) return;
+  $('ch-form').hidden = !me.is_admin;
+  const { data, error } = await sb.from('channels').select('name,status,created_at').order('created_at');
+  if (error) { $('channels').innerHTML = `<div class="ch"><div><p>Не удалось загрузить: ${esc(error.message)}</p></div></div>`; return; }
+  $('channels').innerHTML = data.map(c => {
+    const s = c.status;
+    const cls = !s ? '' : s.ok ? 'ok' : 'bad';
+    const line = !s ? 'ещё не проверялся, подожди пару минут'
+      : s.ok ? `${s.posts} постов на странице · ссылок на App Store: ${s.links} · ${ago(s.at)}`
+      : `ошибка: ${s.error || 'неизвестно'} · ${ago(s.at)}`;
+    return `<div class="ch"><span class="ch-dot ${cls}"></span><div><b><a href="https://t.me/${esc(c.name)}" target="_blank" rel="noopener">@${esc(c.name)}</a></b><p>${esc(line)}</p></div>` +
+      (me.is_admin ? `<button class="ch-del" type="button" data-del="${esc(c.name)}" aria-label="Удалить @${esc(c.name)}">✕</button>` : '') + '</div>';
+  }).join('') || '<div class="ch"><div><p>Каналов нет</p></div></div>';
+}
+function channelName(raw) {
+  const s = raw.trim().replace(/^@/, '').replace(/^https?:\/\//, '').replace(/^(www\.)?(t|telegram)\.me\/(s\/)?/i, '').split(/[/?#]/)[0];
+  return /^[A-Za-z0-9_]{4,64}$/.test(s) ? s : null;
+}
+$('ch-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const name = channelName($('ch-name').value);
+  if (!name) { toast('Нужно имя канала: @name или ссылка t.me/name'); return; }
+  $('ch-add').disabled = true;
+  const { error } = await sb.from('channels').insert({ name });
+  $('ch-add').disabled = false;
+  if (error) { toast(error.code === '23505' ? 'Этот канал уже есть' : 'Ошибка: ' + error.message); return; }
+  $('ch-name').value = ''; toast('Канал @' + name + ' добавлен'); loadChannels();
+});
+$('channels').addEventListener('click', async e => {
+  const b = e.target.closest('[data-del]'); if (!b) return;
+  if (!confirm('Убрать канал @' + b.dataset.del + '?')) return;
+  const { error } = await sb.from('channels').delete().eq('name', b.dataset.del);
+  if (error) toast('Ошибка: ' + error.message); else { toast('Канал убран'); loadChannels(); }
+});
 $('signout').onclick = async () => {
   if (!confirm('Выйти из аккаунта? Уведомления на этом устройстве перестанут приходить.')) return;
   await dropSub();
@@ -670,3 +715,8 @@ document.addEventListener('visibilitychange', () => {
   if (tab === 'feed') scheduleSeen();
 });
 setInterval(() => { if (document.visibilityState === 'visible' && me) { loadFeed(); loadStatus(); } }, 60000);
+
+// iOS поднимает «прилипшие» к низу элементы вместе с клавиатурой — пока вводится текст, прячем нижнюю панель
+const isTextField = el => el && (el.tagName === 'TEXTAREA' || (el.tagName === 'INPUT' && !['button', 'submit', 'checkbox', 'radio'].includes(el.type)));
+document.addEventListener('focusin', e => { if (isTextField(e.target)) document.body.classList.add('kb'); });
+document.addEventListener('focusout', () => setTimeout(() => { if (!isTextField(document.activeElement)) document.body.classList.remove('kb'); }, 50));

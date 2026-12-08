@@ -18,10 +18,11 @@
   color-scheme:dark;
 }}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{background:var(--bg)}
+html{background:var(--bg);overscroll-behavior-y:none}
+body.kb .tabbar,body.kb .toast{display:none}
 body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,system-ui,sans-serif;
-  -webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased;
-  padding:env(safe-area-inset-top) 0 calc(var(--tabbar-h) + 24px + env(safe-area-inset-bottom))}
+  -webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased;overscroll-behavior-y:none;
+  padding:env(safe-area-inset-top) 0 calc(var(--tabbar-h) + 24px + max(10px,env(safe-area-inset-bottom)))}
 button,input,a{font:inherit;color:inherit}
 button{cursor:pointer}
 a{color:var(--acc)}
@@ -168,8 +169,19 @@ body.locked{padding-bottom:env(safe-area-inset-bottom)}
 .user{display:flex;justify-content:space-between;gap:8px;padding:10px 14px;border-top:1px solid var(--line);font-size:14px}
 .user span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
+/* ---------- каналы ---------- */
+.ch{display:flex;align-items:center;gap:10px;padding:11px 14px;border-top:1px solid var(--line)}
+.ch:first-child{border-top:0}
+.ch-dot{width:9px;height:9px;border-radius:50%;flex:none;background:var(--mut-2)}
+.ch-dot.ok{background:var(--ok)}.ch-dot.bad{background:var(--bad)}
+.ch > div{flex:1;min-width:0}.ch b{font-weight:600}.ch a{color:inherit;text-decoration:none}
+.ch p{margin:1px 0 0;font-size:12.5px;color:var(--mut)}
+.ch-del{border:0;background:var(--surface-2);color:var(--bad);width:30px;height:30px;border-radius:50%;flex:none;font-size:14px}
+
 /* ---------- нижняя панель ---------- */
-.tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));z-index:20;
+/* Панель стоит без transform-центрирования (на iOS оно дёргается при прокрутке) и прячется, пока открыта клавиатура */
+.tabbar{position:fixed;left:0;right:0;margin:0 auto;bottom:max(10px,env(safe-area-inset-bottom));z-index:20;
+  -webkit-transform:translateZ(0);transform:translateZ(0);will-change:transform;
   display:flex;gap:4px;padding:6px;border-radius:22px;width:min(440px,calc(100% - 24px));
   background:color-mix(in srgb,var(--surface) 82%,transparent);backdrop-filter:saturate(1.8) blur(18px);-webkit-backdrop-filter:saturate(1.8) blur(18px);
   box-shadow:0 8px 30px rgba(0,0,0,.18),inset 0 0 0 1px var(--line)}
@@ -198,7 +210,7 @@ body.locked{padding-bottom:env(safe-area-inset-bottom)}
 .sh-close{position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:50%;border:0;background:var(--surface-2);color:var(--mut);font-size:14px}
 
 /* ---------- уведомление внизу ---------- */
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--tabbar-h) + 26px + env(safe-area-inset-bottom));z-index:30;
+.toast{position:fixed;left:0;right:0;margin:0 auto;width:max-content;bottom:calc(var(--tabbar-h) + 26px + max(10px,env(safe-area-inset-bottom)));z-index:30;
   background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;font-weight:600;max-width:calc(100% - 32px);box-shadow:var(--shadow)}
 
 @media (max-width:380px){h1{font-size:30px}.ic{width:50px;height:50px}}

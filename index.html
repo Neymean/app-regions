@@ -126,12 +126,22 @@
   <h3 class="group-t">Приложение</h3>
   <div class="group" id="install-card"></div>
 
+  <h3 class="group-t">Telegram-каналы</h3>
+  <div class="group">
+    <div id="channels"></div>
+    <form class="row invite" id="ch-form" hidden>
+      <input id="ch-name" type="text" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="@канал или t.me/канал" aria-label="Новый канал">
+      <button class="btn primary" type="submit" id="ch-add">Добавить</button>
+    </form>
+  </div>
+  <p class="muted small pad" id="ch-hint">Подходят только открытые каналы. Новый канал проверится в течение 2 минут; посты, которые уже были в нём, уведомлений не вызовут.</p>
+
   <h3 class="group-t">Откуда новинки</h3>
   <div class="group">
     <div class="row"><span class="src-ic s-cat">К</span><div><b>Каталог приложений</b><p class="muted small">Новые записи, появление и пропажа в российском App Store, новые версии.</p></div></div>
-    <div class="row"><span class="src-ic s-tg">T</span><div><b>Telegram</b><p class="muted small">Свежие ссылки на App Store (в том числе короткие) в каналах krohobortv, appbankRU, concertzaal, Romancev768.</p></div></div>
+    <div class="row"><span class="src-ic s-tg">T</span><div><b>Telegram</b><p class="muted small">Ссылки на App Store (в том числе короткие) в каналах из списка выше.</p></div></div>
     <div class="row"><span class="src-ic s-top">★</span><div><b>Топ App Store Россия</b><p class="muted small">Приложения не старше 7 дней, попавшие в топ бесплатных: общий и «Финансы».</p></div></div>
-    <div class="row"><span class="src-ic s-time">⏱</span><div><b>Каждые 5 минут</b><p class="muted small" id="last-run">Проверка идёт на сервере, даже когда приложение закрыто.</p></div></div>
+    <div class="row"><span class="src-ic s-time">⏱</span><div><b>Каждые 2 минуты</b><p class="muted small" id="last-run">Проверка идёт на сервере, даже когда приложение закрыто.</p></div></div>
   </div>
   <p class="foot">Данные о приложениях берутся из открытого API Apple. <a href="https://github.com/Neymean/app-regions" target="_blank" rel="noopener">Исходный код</a></p>
 </section>
