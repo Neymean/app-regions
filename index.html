@@ -5,185 +5,212 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Регионы App Store</title>
 <meta name="description" content="Новые приложения в App Store: уведомления сразу после выхода и проверка, в каких странах доступно приложение.">
-<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#f2f3f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Регионы">
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="booting">
+
+<!-- Набор иконок -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M12 2.5a6.5 6.5 0 0 0-6.5 6.5v3.6c0 .8-.3 1.6-.8 2.2l-1 1.3c-.6.7-.1 1.9.9 1.9h14.8c1 0 1.5-1.2.9-1.9l-1-1.3a3.5 3.5 0 0 1-.8-2.2V9A6.5 6.5 0 0 0 12 2.5Zm-2.6 17.5a2.7 2.7 0 0 0 5.2 0Z"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 9h-3a15.6 15.6 0 0 0-1.4-6.1A8 8 0 0 1 18.9 11ZM12 4.1c.9 1.2 1.8 3.6 1.9 6.9h-3.8c.1-3.3 1-5.7 1.9-6.9ZM9.5 4.9A15.6 15.6 0 0 0 8.1 11h-3a8 8 0 0 1 4.4-6.1ZM5.1 13h3a15.6 15.6 0 0 0 1.4 6.1A8 8 0 0 1 5.1 13Zm6.9 6.9c-.9-1.2-1.8-3.6-1.9-6.9h3.8c-.1 3.3-1 5.7-1.9 6.9Zm2.5-.8a15.6 15.6 0 0 0 1.4-6.1h3a8 8 0 0 1-4.4 6.1Z"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></g></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4v4.5H15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3.5M8 7.5l4-4 4 4M7 10.5H6a2 2 0 0 0-2 2V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6.5a2 2 0 0 0-2-2h-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-plane" viewBox="0 0 24 24"><path d="M21.4 3.3 2.9 10.4c-1 .4-.9 1.8.1 2.1l4.6 1.4 1.8 5.6c.3.9 1.4 1.1 2 .4l2.6-2.8 4.6 3.4c.7.5 1.6.1 1.8-.7L23 4.7c.2-1-.7-1.8-1.6-1.4ZM9.5 14l8.4-7.4-6.6 8.5-.4 2.7Z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2.8 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.8l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 3.5h10.5A3.5 3.5 0 0 1 19 7v13.5H7.5A2.5 2.5 0 0 1 5 18Zm2.5 13A1.5 1.5 0 0 0 7.5 19.5H17v-3Z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 10.4 3.2 2.2-1.1 1.6L11 13.4V6.5h2Z"/></symbol>
+  <symbol id="i-person" viewBox="0 0 24 24"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2c-4.4 0-8 2.5-8 5.5 0 .8.7 1.5 1.5 1.5h13c.8 0 1.5-.7 1.5-1.5 0-3-3.6-5.5-8-5.5Z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3.5v11M7.5 10l4.5 4.5 4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-tg" viewBox="0 0 24 24"><path d="M20.7 4.2 3.3 10.9c-1.2.5-1.2 1.2-.2 1.5l4.5 1.4 1.7 5.3c.2.6.4.8.8.8s.6-.2.9-.5l2.2-2.1 4.6 3.4c.8.5 1.4.2 1.6-.8l3-14.1c.3-1.2-.5-1.8-1.7-1.6ZM9 13.3l9.6-6c.5-.3.9-.1.5.2l-8.1 7.3-.3 3.4Z"/></symbol>
+  <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M4 13.5 6.3 5.6A2 2 0 0 1 8.2 4.2h7.6a2 2 0 0 1 1.9 1.4L20 13.5V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Zm2.2-.5h3.6a2.2 2.2 0 0 0 4.4 0h3.6L16 6.2H8Z"/></symbol>
+</svg>
+
+<!-- Верхняя строка: компактный заголовок появляется при прокрутке -->
+<header class="nav" id="nav">
+  <span class="nav-title" id="nav-title">Новинки</span>
+  <button class="nav-btn" id="refresh" type="button" aria-label="Обновить ленту"><svg><use href="#i-refresh"/></svg></button>
+</header>
+
 <main id="scroller" class="scroller">
 
-<!-- ============ Вход ============ -->
-<section id="auth" class="auth" hidden>
-  <div class="auth-box">
-    <img src="icons/icon.svg" alt="" width="64" height="64" class="auth-logo">
-    <h1 id="auth-title">Вход</h1>
-    <p id="auth-sub" class="muted">Приложение доступно только по приглашению.</p>
-    <form id="auth-form" novalidate>
-      <label id="f-email-l"><span>Почта</span><input id="f-email" type="email" autocomplete="username" inputmode="email" required></label>
-      <label id="f-pass-l"><span id="f-pass-t">Пароль</span><input id="f-pass" type="password" autocomplete="current-password" minlength="8" required></label>
-      <label id="f-pass2-l" hidden><span>Повтори пароль</span><input id="f-pass2" type="password" autocomplete="new-password" minlength="8"></label>
-      <p id="auth-err" class="err" role="alert"></p>
-      <button id="auth-btn" class="btn primary big" type="submit">Войти</button>
-    </form>
-    <button id="auth-alt" class="link-btn" type="button">Забыли пароль?</button>
-  </div>
-</section>
-
-<!-- ============ Новинки ============ -->
-<section class="view" id="v-feed" aria-labelledby="h-feed">
-  <header class="head">
-    <div>
-      <p class="eyebrow" id="live"><span class="dot"></span><span id="live-text">Слежение активно</span></p>
-      <h1 id="h-feed">Новинки</h1>
-    </div>
-    <button class="icon-btn" id="refresh" type="button" aria-label="Обновить">
-      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </button>
-  </header>
-
-  <div id="cta" class="cta" hidden></div>
-
-  <div class="chips" id="chips" role="tablist" aria-label="Фильтр ленты"></div>
-  <div id="feed" class="feed" aria-live="polite"></div>
-</section>
-
-<!-- ============ Проверка ============ -->
-<section class="view" id="v-check" aria-labelledby="h-check" hidden>
-  <header class="head"><div><p class="eyebrow">175 магазинов App Store</p><h1 id="h-check">Где доступно</h1></div></header>
-
-  <form id="form" class="search" autocomplete="off">
-    <svg class="s-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-    <input id="q" type="search" enterkeyhint="search" placeholder="Ссылка, ID или название">
-    <button type="submit" class="btn primary">Найти</button>
-  </form>
-  <p class="hint">Ссылка из App Store или ID точнее, чем название.</p>
-  <p id="err" class="err" role="alert"></p>
-  <div id="pick" class="list"></div>
-
-  <div id="result" hidden>
-    <div class="app-card">
-      <img id="ic" class="app-ic" alt="">
-      <div class="app-meta">
-        <h2 id="nm"></h2>
-        <p id="dv" class="muted"></p>
-        <p id="ver" class="muted small"></p>
-      </div>
-    </div>
-    <div class="actions">
-      <a id="store" class="btn primary" target="_blank" rel="noopener">Открыть в App Store</a>
-      <button id="share" class="btn" type="button">Поделиться</button>
-    </div>
-
-    <div class="summary">
-      <div><b id="sum-n">0</b><span id="sum-t">стран</span></div>
-      <div id="key" class="ru-key"></div>
-    </div>
-    <div class="progress"><i id="bar"></i></div>
-
-    <div class="tools">
-      <div class="seg" role="tablist" aria-label="Фильтр стран">
-        <button type="button" class="on" data-m="all">Все</button>
-        <button type="button" data-m="ok">Есть</button>
-        <button type="button" data-m="no">Нет</button>
-      </div>
-      <input id="cf" type="search" placeholder="Страна…" aria-label="Найти страну">
-    </div>
-    <div id="grid" class="grid"></div>
-  </div>
-  <p class="foot">Наличие в магазине страны не гарантирует установку: влияют версия iOS и возрастные ограничения.</p>
-</section>
-
-<!-- ============ Настройки ============ -->
-<section class="view" id="v-settings" aria-labelledby="h-set" hidden>
-  <header class="head"><div><p class="eyebrow">Регионы App Store</p><h1 id="h-set">Настройки</h1></div></header>
-
-  <h3 class="group-t">Аккаунт</h3>
-  <div class="group">
-    <div class="row"><div><b id="me-email"></b><p class="muted small" id="me-role"></p></div><button class="btn" type="button" id="signout">Выйти</button></div>
-  </div>
-
-  <div id="admin" hidden>
-    <h3 class="group-t">Пригласить</h3>
-    <div class="group">
-      <form class="row invite" id="invite-form">
-        <input id="invite-email" type="email" inputmode="email" placeholder="почта@пример.ru" required aria-label="Почта приглашаемого">
-        <button class="btn primary" type="submit" id="invite-btn">Пригласить</button>
+  <!-- ============ Вход ============ -->
+  <section id="auth" class="auth" hidden>
+    <div class="auth-box">
+      <img src="icons/icon-192.png" alt="" width="88" height="88" class="auth-logo">
+      <h1 id="auth-title">Вход</h1>
+      <p id="auth-sub" class="auth-sub">Приложение доступно только по приглашению.</p>
+      <form id="auth-form" novalidate>
+        <div class="fields">
+          <label id="f-email-l" class="field"><span>Почта</span><input id="f-email" type="email" autocomplete="username" inputmode="email" placeholder="name@mail.ru" required></label>
+          <label id="f-pass-l" class="field"><span id="f-pass-t">Пароль</span><input id="f-pass" type="password" autocomplete="current-password" placeholder="Обязательно" required></label>
+          <label id="f-pass2-l" class="field" hidden><span>Ещё раз</span><input id="f-pass2" type="password" autocomplete="new-password" placeholder="Повтори пароль"></label>
+        </div>
+        <p id="auth-err" class="form-err" role="alert"></p>
+        <button id="auth-btn" class="btn-primary" type="submit">Войти</button>
       </form>
-      <p class="muted small pad">Человеку придёт письмо со ссылкой: по ней он сам задаст пароль.</p>
-      <div id="users"></div>
+      <button id="auth-alt" class="btn-link" type="button">Забыли пароль?</button>
     </div>
-  </div>
+  </section>
 
-  <h3 class="group-t">Уведомления</h3>
-  <div class="group" id="push-card"></div>
+  <!-- ============ Новинки ============ -->
+  <section class="view" id="v-feed" hidden>
+    <div class="large">
+      <h1 class="large-title">Новинки</h1>
+      <p class="live" id="live"><span class="pulse"></span><span id="live-text">Слежение</span></p>
+    </div>
+    <div id="cta" hidden></div>
+    <div class="filters" id="chips" role="tablist" aria-label="Фильтр ленты"></div>
+    <div id="feed"></div>
+  </section>
 
-  <h3 class="group-t">Приложение</h3>
-  <div class="group" id="install-card"></div>
-
-  <h3 class="group-t">Telegram-каналы</h3>
-  <div class="group">
-    <div id="channels"></div>
-    <form class="row invite" id="ch-form" hidden>
-      <input id="ch-name" type="text" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="@канал или t.me/канал" aria-label="Новый канал">
-      <button class="btn primary" type="submit" id="ch-add">Добавить</button>
+  <!-- ============ Где доступно ============ -->
+  <section class="view" id="v-check" hidden>
+    <div class="large">
+      <h1 class="large-title">Где доступно</h1>
+      <p class="large-sub">Проверка по 175 магазинам App Store</p>
+    </div>
+    <form id="form" class="searchbar" autocomplete="off">
+      <label class="search-field">
+        <svg><use href="#i-search"/></svg>
+        <input id="q" type="search" enterkeyhint="search" placeholder="Ссылка, ID или название" aria-label="Ссылка, ID или название приложения">
+      </label>
+      <button type="submit" class="search-go">Найти</button>
     </form>
-  </div>
-  <p class="muted small pad" id="ch-hint">Подходят только открытые каналы. Новый канал проверится в течение 2 минут; посты, которые уже были в нём, уведомлений не вызовут.</p>
+    <p id="err" class="form-err pad" role="alert"></p>
+    <div id="pick"></div>
 
-  <h3 class="group-t">Откуда новинки</h3>
-  <div class="group">
-    <div class="row"><span class="src-ic s-cat">К</span><div><b>Каталог приложений</b><p class="muted small">Новые записи, появление и пропажа в российском App Store, новые версии.</p></div></div>
-    <div class="row"><span class="src-ic s-tg">T</span><div><b>Telegram</b><p class="muted small">Ссылки на App Store (в том числе короткие) в каналах из списка выше.</p></div></div>
-    <div class="row"><span class="src-ic s-top">★</span><div><b>Топ App Store Россия</b><p class="muted small">Приложения не старше 7 дней, попавшие в топ бесплатных: общий и «Финансы».</p></div></div>
-    <div class="row"><span class="src-ic s-time">⏱</span><div><b>Каждые 2 минуты</b><p class="muted small" id="last-run">Проверка идёт на сервере, даже когда приложение закрыто.</p></div></div>
-  </div>
-  <p class="foot">Данные о приложениях берутся из открытого API Apple. <a href="https://github.com/Neymean/app-regions" target="_blank" rel="noopener">Исходный код</a></p>
-</section>
+    <div id="result" hidden>
+      <div class="product">
+        <img id="ic" class="product-ic" alt="">
+        <div class="product-meta">
+          <h2 id="nm"></h2>
+          <p id="dv"></p>
+          <div class="product-actions">
+            <a id="store" class="pill" target="_blank" rel="noopener">ОТКРЫТЬ</a>
+            <button id="share" class="icon-pill" type="button" aria-label="Поделиться"><svg><use href="#i-share"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <p id="ver" class="product-ver"></p>
 
-<!-- ============ Нижняя панель ============ -->
+      <div class="stat">
+        <div class="stat-main"><b id="sum-n">0</b><span id="sum-t">стран</span></div>
+        <span id="key" class="ru-badge"></span>
+      </div>
+      <div class="progress"><i id="bar"></i></div>
+
+      <div class="toolbar">
+        <div class="segmented" role="tablist" aria-label="Фильтр стран">
+          <button type="button" class="on" data-m="all">Все</button>
+          <button type="button" data-m="ok">Есть</button>
+          <button type="button" data-m="no">Нет</button>
+        </div>
+        <label class="search-field small"><svg><use href="#i-search"/></svg><input id="cf" type="search" placeholder="Страна" aria-label="Найти страну"></label>
+      </div>
+      <div id="grid" class="group countries"></div>
+    </div>
+    <p class="footnote">Наличие в магазине страны не гарантирует установку: влияют версия iOS и возрастные ограничения.</p>
+  </section>
+
+  <!-- ============ Настройки ============ -->
+  <section class="view" id="v-settings" hidden>
+    <div class="large"><h1 class="large-title">Настройки</h1></div>
+
+    <div class="group profile">
+      <div class="row">
+        <span class="avatar" id="me-avatar">?</span>
+        <div class="row-main"><b id="me-email"></b><p id="me-role"></p></div>
+      </div>
+    </div>
+
+    <h3 class="group-h">Уведомления</h3>
+    <div class="group" id="push-card"></div>
+    <p class="group-f" id="push-foot"></p>
+
+    <div id="admin" hidden>
+      <h3 class="group-h">Пригласить</h3>
+      <div class="group">
+        <form class="row input-row" id="invite-form">
+          <span class="ri" style="--c:var(--green)"><svg><use href="#i-person"/></svg></span>
+          <input id="invite-email" type="email" inputmode="email" placeholder="Почта человека" required aria-label="Почта приглашаемого">
+          <button class="btn-small" type="submit" id="invite-btn">Пригласить</button>
+        </form>
+        <div id="users"></div>
+      </div>
+      <p class="group-f">Придёт письмо со ссылкой, по ней человек сам задаст пароль.</p>
+    </div>
+
+    <h3 class="group-h">Telegram-каналы</h3>
+    <div class="group">
+      <div id="channels"></div>
+      <form class="row input-row" id="ch-form" hidden>
+        <span class="ri" style="--c:var(--tg)"><svg><use href="#i-plus"/></svg></span>
+        <input id="ch-name" type="text" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="@канал или ссылка t.me" aria-label="Новый канал">
+        <button class="btn-small" type="submit" id="ch-add">Добавить</button>
+      </form>
+    </div>
+    <p class="group-f">Подходят только открытые каналы. Новый канал проверится за пару минут, а посты, которые уже в нём были, уведомлений не вызовут.</p>
+
+    <h3 class="group-h">Откуда новинки</h3>
+    <div class="group">
+      <div class="row"><span class="ri" style="--c:var(--blue)"><svg><use href="#i-book"/></svg></span><div class="row-main"><b>Каталог приложений</b><p>Новые записи, появление и пропажа в App Store России, новые версии</p></div></div>
+      <div class="row"><span class="ri" style="--c:var(--tg)"><svg><use href="#i-tg"/></svg></span><div class="row-main"><b>Telegram</b><p>Ссылки на App Store в каналах из списка выше</p></div></div>
+      <div class="row"><span class="ri" style="--c:var(--purple)"><svg><use href="#i-star"/></svg></span><div class="row-main"><b>Топ App Store Россия</b><p>Свежие приложения в топе бесплатных: общий и «Финансы»</p></div></div>
+      <div class="row"><span class="ri" style="--c:var(--green)"><svg><use href="#i-clock"/></svg></span><div class="row-main"><b>Каждые 2 минуты</b><p id="last-run">Проверка идёт на сервере, даже когда приложение закрыто</p></div></div>
+    </div>
+
+    <h3 class="group-h">Приложение</h3>
+    <div class="group" id="install-card"></div>
+
+    <div class="group signout-group"><button class="row danger" type="button" id="signout">Выйти</button></div>
+    <p class="footnote">Данные о приложениях — из открытого API Apple. <a href="https://github.com/Neymean/app-regions" target="_blank" rel="noopener">Исходный код</a></p>
+  </section>
 </main>
 
+<!-- ============ Нижняя панель ============ -->
 <nav class="tabbar" aria-label="Разделы">
-  <button type="button" data-tab="feed" class="on">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <span>Новинки</span><i id="badge" class="badge" hidden></i>
-  </button>
-  <button type="button" data-tab="check">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-    <span>Где доступно</span>
-  </button>
-  <button type="button" data-tab="settings">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-    <span>Настройки</span>
-  </button>
+  <button type="button" data-tab="feed" class="on"><span class="tb-ic"><svg><use href="#i-bell"/></svg><i id="badge" class="badge" hidden></i></span><span>Новинки</span></button>
+  <button type="button" data-tab="check"><span class="tb-ic"><svg><use href="#i-globe"/></svg></span><span>Где доступно</span></button>
+  <button type="button" data-tab="settings"><span class="tb-ic"><svg><use href="#i-gear"/></svg></span><span>Настройки</span></button>
 </nav>
 
-<!-- Карточка приложения -->
+<!-- ============ Карточка приложения ============ -->
 <dialog id="sheet" class="sheet" aria-labelledby="sh-name">
-  <div class="grab" aria-hidden="true"></div>
-  <div class="sh-top">
-    <img id="sh-ic" class="sh-ic" alt="">
-    <span id="sh-ph" class="sh-ic ph" hidden></span>
-    <div class="sh-meta">
+  <div class="sheet-bg" id="sh-bg"></div>
+  <div class="grabber" aria-hidden="true"></div>
+  <button class="sheet-close" id="sh-close" type="button" aria-label="Закрыть"><svg><use href="#i-x"/></svg></button>
+  <div class="sheet-top">
+    <img id="sh-ic" class="sheet-ic" alt="">
+    <span id="sh-ph" class="sheet-ic ph" hidden></span>
+    <div class="sheet-meta">
       <h2 id="sh-name"></h2>
-      <p id="sh-dev" class="muted"></p>
-      <p id="sh-tag"></p>
+      <p id="sh-dev"></p>
+      <div class="product-actions">
+        <a id="sh-store" class="pill" target="_blank" rel="noopener">ОТКРЫТЬ</a>
+        <button id="sh-share" class="icon-pill" type="button" aria-label="Поделиться"><svg><use href="#i-share"/></svg></button>
+      </div>
     </div>
   </div>
-  <dl id="sh-info" class="sh-info"></dl>
-  <div class="sh-actions">
-    <a id="sh-store" class="btn primary big" target="_blank" rel="noopener">Открыть в App Store</a>
-    <button id="sh-check" class="btn big" type="button">Где доступно</button>
-    <button id="sh-share" class="btn big" type="button">Поделиться</button>
+  <div class="ribbon" id="sh-info"></div>
+  <p class="sheet-note" id="sh-note" hidden></p>
+  <div class="group">
+    <button class="row link-row" id="sh-check" type="button"><span class="ri" style="--c:var(--blue)"><svg><use href="#i-globe"/></svg></span><div class="row-main"><b>Где доступно</b><p>Проверить все 175 магазинов</p></div><svg class="chev"><use href="#i-chev"/></svg></button>
   </div>
-  <button class="sh-close" id="sh-close" type="button" aria-label="Закрыть">✕</button>
 </dialog>
 
 <div id="toast" class="toast" role="status" hidden></div>

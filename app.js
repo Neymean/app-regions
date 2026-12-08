@@ -71,8 +71,14 @@ function switchTab(name, { keepUrl } = {}) {
   }
   if (name === 'feed') { renderFeed(); scheduleSeen(); }
   if (name === 'settings') { renderPush(); renderInstall(); loadChannels(); }
+  $('nav-title').textContent = { feed: 'Новинки', check: 'Где доступно', settings: 'Настройки' }[name];
+  $('refresh').hidden = name !== 'feed';
   $('scroller').scrollTo({ top: 0 });
+  onScroll();
 }
+// большой заголовок уезжает — в верхней строке появляется компактный, а сама строка становится «стеклянной»
+function onScroll() { $('nav').classList.toggle('solid', $('scroller').scrollTop > 44); }
+$('scroller').addEventListener('scroll', onScroll, { passive: true });
 document.querySelectorAll('.tabbar button').forEach(b => b.onclick = () => {
   if (b.dataset.tab === tab) { $('scroller').scrollTo({ top: 0, behavior: 'smooth' }); return; }
   switchTab(b.dataset.tab);
@@ -81,7 +87,7 @@ document.querySelectorAll('.tabbar button').forEach(b => b.onclick = () => {
 /* =========================================================
    Лента новинок
    ========================================================= */
-const TAG = { added: 'Каталог', tg: 'Telegram', chart: 'Топ RU', appeared: 'Вернулось в RU', removed: 'Пропало из RU', version: 'Обновление' };
+const TAG = { added: 'Каталог', tg: 'Telegram', chart: 'Топ RU', appeared: 'Вернулось', removed: 'Пропало', version: 'Обновление' };
 const NEWS = new Set(['added', 'tg', 'chart', 'appeared']);
 const FILTERS = [
   ['news', 'Новинки', e => NEWS.has(e.t)],
@@ -126,47 +132,85 @@ $('chips').addEventListener('click', e => {
   feedFilter = b.dataset.f; store.set('feedFilter', feedFilter); shown = 60; renderFeed();
 });
 
-function cardHtml(e, i, unseen) {
-  const gone = !e.icon && !e.dev;
-  const sub = e.t === 'version' && e.ver ? `${e.prev ? e.prev + ' → ' : ''}${e.ver}` : (e.dev || e.cat || '');
-  const icon = e.icon ? `<img class="ic" src="${esc(e.icon)}" alt="" loading="lazy">`
-    : `<span class="ic ph">${esc((e.name || '?').trim()[0] || '?')}</span>`;
-  const get = gone ? '<span class="get off">Удалено</span>'
-    : `<a class="get" href="${storeUrl(e.id)}" target="_blank" rel="noopener" aria-label="Открыть ${esc(e.name)} в App Store">ОТКРЫТЬ</a>`;
-  return `<div class="card${unseen ? ' unseen' : ''}${gone ? ' gone' : ''}" role="button" tabindex="0" data-i="${i}">${icon}
-    <div class="c-meta"><div class="c-name">${esc(e.name)}</div>${sub ? `<div class="c-sub">${esc(sub)}</div>` : ''}
-    <div class="c-row"><span class="tag t-${esc(e.t)}">${TAG[e.t] || esc(e.t)}</span><span class="time">${ago(e.date)}</span></div></div>${get}</div>`;
+const isGone = e => !e.icon && !e.dev; // приложение уже удалено из App Store (данных о нём нет нигде)
+const big = url => url ? url.replace(/\/\d+x\d+bb\./, '/512x512bb.') : url;
+const iconHtml = (e, cls = 'app-ic') => e.icon
+  ? `<img class="${cls}" src="${esc(e.icon)}" alt="" loading="lazy">`
+  : `<span class="${cls} ph">${esc((e.name || '?').trim()[0] || '?')}</span>`;
+const subOf = e => e.t === 'version' && e.ver ? `Версия ${e.prev ? e.prev + ' → ' : ''}${e.ver}` : (e.dev || e.cat || '');
+
+function rowHtml(e, i, unseen) {
+  return `<div class="feed-row s-${esc(e.t)}" role="button" tabindex="0" data-i="${i}">${unseen ? '<span class="new-dot" aria-label="новое"></span>' : ''}${iconHtml(e)}
+    <div class="feed-main"><div class="feed-name">${esc(e.name)}</div>${subOf(e) ? `<div class="feed-sub">${esc(subOf(e))}</div>` : ''}
+    <div class="feed-meta"><span class="src-dot"></span><b>${TAG[e.t] || esc(e.t)}</b><span>· ${ago(e.date)}</span></div></div>
+    <a class="pill" href="${storeUrl(e.id)}" target="_blank" rel="noopener" aria-label="Открыть ${esc(e.name)} в App Store">ОТКРЫТЬ</a></div>`;
 }
-let visible = [];
+function goneHtml(e, i) {
+  return `<div class="feed-row gone-row" role="button" tabindex="0" data-i="${i}">${iconHtml(e)}
+    <div class="feed-main"><div class="feed-name">${esc(e.name)}</div><div class="feed-sub">${esc([e.cat, ago(e.date)].filter(Boolean).join(' · '))}</div></div></div>`;
+}
+function heroHtml(e, i) {
+  return `<div class="hero" role="button" tabindex="0" data-i="${i}">
+    <div class="hero-bg" style="background-image:url('${esc(big(e.icon))}')"></div>
+    <div class="hero-in">
+      <div class="hero-eyebrow">Самое свежее · ${ago(e.date)}</div>
+      <img class="hero-ic" src="${esc(big(e.icon))}" alt="">
+      <div class="hero-name">${esc(e.name)}</div>
+      <div class="hero-dev">${esc(e.dev || e.cat || '')}</div>
+      <div class="hero-row"><span class="hero-src">${esc(e.src || TAG[e.t])}</span>
+        <a class="pill" href="${storeUrl(e.id)}" target="_blank" rel="noopener">ОТКРЫТЬ</a></div>
+    </div></div>`;
+}
+let visible = [], goneOpen = false;
 function renderFeed() {
   if (!feed) {
-    $('feed').innerHTML = '<div class="skeleton">' + Array.from({ length: 5 }, () =>
-      '<div class="card"><span class="ic"></span><div class="c-meta"><div class="bar-s" style="width:60%"></div><div class="bar-s" style="width:35%"></div></div></div>').join('') + '</div>';
+    $('feed').innerHTML = '<div class="feed-group skeleton" style="margin-top:12px">' + Array.from({ length: 5 }, () =>
+      '<div class="feed-row"><span class="app-ic"></span><div class="feed-main"><div class="sk" style="width:62%"></div><div class="sk" style="width:38%"></div></div></div>').join('') + '</div>';
     return;
   }
   renderChips();
   const fn = (FILTERS.find(f => f[0] === feedFilter) || FILTERS[0])[2];
   visible = feed.events.filter(fn);
   if (!visible.length) {
-    $('feed').innerHTML = `<div class="empty"><b>Пока пусто</b>Как только появится новое приложение, оно будет здесь, а на телефон придёт уведомление.</div>`;
+    $('feed').innerHTML = `<div class="empty"><svg><use href="#i-inbox"/></svg><b>Пока пусто</b>Как только появится новое приложение, оно окажется здесь, а на телефон придёт уведомление.</div>`;
     return;
   }
-  const s = seenAt(); let html = '', last = '';
-  visible.slice(0, shown).forEach((e, i) => {
+  const s = seenAt();
+  const items = visible.map((e, i) => ({ e, i }));
+  const alive = items.filter(x => !isGone(x.e) || x.e.t === 'removed');
+  const gone = items.filter(x => isGone(x.e) && x.e.t !== 'removed');
+  let html = '';
+  // главная карточка — самое свежее живое приложение с иконкой
+  const heroItem = alive.find(x => x.e.icon && NEWS.has(x.e.t));
+  if (heroItem && heroItem === alive[0]) html += heroHtml(heroItem.e, heroItem.i);
+  const rest = alive.filter(x => x !== heroItem || heroItem !== alive[0]).slice(0, shown);
+  let last = '', open = false;
+  for (const { e, i } of rest) {
     const d = dayLabel(e.date);
-    if (d !== last) { html += `<div class="day">${esc(d)}</div>`; last = d; }
-    html += cardHtml(e, i, s && e.date > s);
-  });
-  if (visible.length > shown) html += `<button type="button" class="btn more" id="more">Показать ещё (${visible.length - shown})</button>`;
+    if (d !== last) {
+      if (open) html += '</div>';
+      html += `<div class="section-h"><h2>${esc(d)}</h2></div><div class="feed-group">`;
+      last = d; open = true;
+    }
+    html += rowHtml(e, i, s && e.date > s);
+  }
+  if (open) html += '</div>';
+  if (alive.length - (heroItem === alive[0] ? 1 : 0) > shown) html += `<button type="button" class="more" id="more">Показать ещё</button>`;
+  if (!alive.length) html += `<div class="empty"><svg><use href="#i-inbox"/></svg><b>Сейчас доступных нет</b>Все приложения из этого списка уже удалены. Как только появится новое, придёт уведомление.</div>`;
+  if (gone.length) {
+    html += `<button type="button" class="gone-toggle${goneOpen ? ' open' : ''}" id="gone-toggle"><span>Уже удалены из App Store: ${gone.length}</span><svg><use href="#i-chev"/></svg></button>`;
+    if (goneOpen) html += '<div class="feed-group">' + gone.slice(0, 100).map(x => goneHtml(x.e, x.i)).join('') + '</div>';
+  }
   $('feed').innerHTML = html;
 }
 $('feed').addEventListener('click', e => {
-  if (e.target.id === 'more') { shown += 60; renderFeed(); return; }
+  if (e.target.closest('#more')) { shown += 60; renderFeed(); return; }
+  if (e.target.closest('#gone-toggle')) { goneOpen = !goneOpen; renderFeed(); return; }
   if (e.target.closest('a')) return;
-  const c = e.target.closest('.card[data-i]'); if (c) openSheet(visible[+c.dataset.i]);
+  const c = e.target.closest('[data-i]'); if (c) openSheet(visible[+c.dataset.i]);
 });
 $('feed').addEventListener('keydown', e => {
-  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.card[data-i]')) { e.preventDefault(); openSheet(visible[+e.target.dataset.i]); }
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[data-i]')) { e.preventDefault(); openSheet(visible[+e.target.dataset.i]); }
 });
 
 function unseenCount() { const s = seenAt(); return s ? (feed?.events || []).filter(e => e.date > s && NEWS.has(e.t)).length : 0; }
@@ -230,24 +274,27 @@ let sheetApp = null;
 function openSheet(e) {
   if (!e) return;
   sheetApp = e;
-  const gone = !e.icon && !e.dev;
-  $('sh-ic').hidden = !e.icon; if (e.icon) $('sh-ic').src = e.icon.replace('100x100bb', '256x256bb');
+  const gone = isGone(e);
+  $('sh-ic').hidden = !e.icon; if (e.icon) $('sh-ic').src = big(e.icon);
   $('sh-ph').hidden = !!e.icon; $('sh-ph').textContent = (e.name || '?').trim()[0] || '?';
+  $('sh-bg').style.backgroundImage = e.icon ? `url('${big(e.icon)}')` : 'none';
   $('sh-name').textContent = e.name;
-  $('sh-dev').textContent = e.dev || (gone ? 'Уже удалено из App Store' : '');
-  $('sh-tag').innerHTML = `<span class="tag t-${esc(e.t)}">${TAG[e.t] || esc(e.t)}</span>`;
-  const rows = [
-    ['Когда', new Date(e.date).toLocaleString('ru', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }) + ` (${ago(e.date)})`],
-    ['Источник', e.src || TAG[e.t]],
-    ['Категория', e.cat],
-    ['Версия', e.t === 'version' && e.prev ? `${e.prev} → ${e.ver}` : e.ver],
-    ['ID', e.id]
-  ].filter(r => r[1]);
-  $('sh-info').innerHTML = rows.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('');
+  $('sh-dev').textContent = e.dev || e.cat || '';
+  const d = new Date(e.date);
+  const cells = [
+    ['Откуда', TAG[e.t] || e.t, e.src && e.src !== TAG[e.t] ? e.src : ''],
+    ['Появилось', ago(e.date), d.toLocaleString('ru', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })],
+    e.cat && ['Категория', e.cat, ''],
+    e.ver && ['Версия', e.ver, e.prev ? 'было ' + e.prev : ''],
+    ['ID', e.id, '']
+  ].filter(Boolean);
+  $('sh-info').innerHTML = cells.map(([k, v, s]) => `<div class="rb"><small>${k}</small><b>${esc(v)}</b><span>${esc(s) || '&nbsp;'}</span></div>`).join('');
+  $('sh-note').hidden = !gone;
+  $('sh-note').textContent = gone ? 'Похоже, Apple уже удалила это приложение: его нет ни в одном магазине. Ссылка может не открыться.' : '';
   $('sh-store').href = storeUrl(e.id);
-  $('sh-store').textContent = gone ? 'Попробовать открыть в App Store' : 'Открыть в App Store';
-  const d = $('sheet');
-  if (typeof d.showModal === 'function') d.showModal(); else d.setAttribute('open', '');
+  const dlg = $('sheet');
+  if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
+  dlg.scrollTop = 0;
 }
 function closeSheet() { const d = $('sheet'); if (d.open) { if (d.close) d.close(); else d.removeAttribute('open'); } }
 $('sh-close').onclick = closeSheet;
@@ -310,20 +357,26 @@ async function enablePush() {
 async function renderPush() {
   const st = await pushState();
   // карточка в настройках
-  const card = $('push-card');
+  const card = $('push-card'), foot = $('push-foot');
+  const bell = `<span class="ri" style="--c:var(--red)"><svg><use href="#i-bell"/></svg></span>`;
   if (st.s === 'on') {
     card.innerHTML = `
-      <div class="row"><div><b>Push-уведомления</b><p class="muted small">Новинка придёт на это устройство в течение нескольких минут. Нажатие откроет её в App Store.</p></div><span class="state on">Включены</span></div>
-      <div class="row"><div><b>Проверить</b><p class="muted small">Сервер пришлёт настоящее уведомление на твои устройства. Заблокируй экран, чтобы увидеть его как обычно.</p></div><button class="btn" type="button" id="p-test">Тест</button></div>`;
+      <div class="row">${bell}<div class="row-main"><b>Уведомления</b></div><span class="value on">Включены</span></div>
+      <div class="row"><span class="ri" style="--c:var(--blue)"><svg><use href="#i-plane"/></svg></span><div class="row-main"><b>Проверить</b></div><button class="btn-small gray" type="button" id="p-test">Отправить</button></div>`;
+    foot.textContent = 'Новинка придёт на это устройство через пару минут после появления. Нажатие на уведомление сразу откроет App Store.';
     saveSub(st.sub).catch(() => {}); // на случай, если подписка обновилась или была сделана до входа
   } else if (st.s === 'off') {
-    card.innerHTML = `<div class="row"><div><b>Push-уведомления</b><p class="muted small">Узнавай о новых приложениях сразу после выхода.</p></div><button class="btn primary" type="button" id="p-on">Включить</button></div>`;
+    card.innerHTML = `<div class="row">${bell}<div class="row-main"><b>Уведомления</b></div><button class="btn-small" type="button" id="p-on">Включить</button></div>`;
+    foot.textContent = 'Узнавай о новых приложениях сразу после выхода.';
   } else if (st.s === 'install') {
-    card.innerHTML = `<div class="row"><div><b>Сначала установи приложение</b><p class="muted small">На iPhone уведомления работают только у приложения на экране «Домой»: в Safari нажми ${SHARE_ICON} «Поделиться» → «На экран Домой», затем открой его с иконки.</p></div><span class="state off">Выкл.</span></div>`;
+    card.innerHTML = `<div class="row">${bell}<div class="row-main"><b>Уведомления</b></div><span class="value">Выкл.</span></div>`;
+    foot.innerHTML = `На iPhone уведомления работают только у приложения на экране «Домой»: в Safari нажми <svg class="inline-ic"><use href="#i-share"/></svg> «Поделиться» → «На экран Домой» и открой его с иконки.`;
   } else if (st.s === 'denied') {
-    card.innerHTML = `<div class="row"><div><b>Уведомления запрещены</b><p class="muted small">${isIOS ? 'Разреши их в «Настройки» → «Уведомления» → «Регионы».' : 'Разреши уведомления для этого сайта в настройках браузера.'}</p></div><span class="state off">Выкл.</span></div>`;
+    card.innerHTML = `<div class="row">${bell}<div class="row-main"><b>Уведомления</b></div><span class="value">Запрещены</span></div>`;
+    foot.textContent = isIOS ? 'Разреши их в «Настройки» → «Уведомления» → «Регионы».' : 'Разреши уведомления для этого сайта в настройках браузера.';
   } else {
-    card.innerHTML = `<div class="row"><div><b>Не поддерживается</b><p class="muted small">Этот браузер не умеет push-уведомления. Открой сайт в Chrome, Edge или Safari (iOS 16.4+).</p></div></div>`;
+    card.innerHTML = `<div class="row">${bell}<div class="row-main"><b>Уведомления</b></div><span class="value">Недоступны</span></div>`;
+    foot.textContent = 'Этот браузер не умеет push-уведомления. Открой сайт в Safari (iOS 16.4+), Chrome или Edge.';
   }
   $('p-on') && ($('p-on').onclick = enablePush);
   $('p-test') && ($('p-test').onclick = async () => {
@@ -341,17 +394,18 @@ async function renderPush() {
   const cta = $('cta');
   const later = +(store.get('ctaLater') || 0) > Date.now();
   if (st.s === 'on' || st.s === 'unsupported' || later) { cta.hidden = true; return; }
-  cta.hidden = false;
+  cta.hidden = false; cta.className = 'cta';
+  const ic = '<span class="cta-ic"><svg><use href="#i-bell"/></svg></span>';
   if (st.s === 'install') {
-    cta.innerHTML = `<b>Получай уведомления о новинках</b>
-      <ol><li>Нажми ${SHARE_ICON} «Поделиться» внизу Safari</li><li>Выбери «На экран Домой»</li><li>Открой «Регионы» с иконки и включи уведомления</li></ol>
-      <div class="row-btns"><button class="btn ghost" type="button" id="cta-later">Позже</button></div>`;
+    cta.innerHTML = `${ic}<div><b>Получай уведомления</b>
+      <ol><li>Нажми <svg class="inline-ic"><use href="#i-share"/></svg> внизу Safari</li><li>Выбери «На экран Домой»</li><li>Открой «Регионы» с иконки</li></ol>
+      <div class="acts"><button class="btn-small gray" type="button" id="cta-later">Позже</button></div></div>`;
   } else if (st.s === 'denied') {
-    cta.innerHTML = `<b>Уведомления выключены</b><p>${isIOS ? 'Включи их в «Настройки» → «Уведомления» → «Регионы».' : 'Разреши уведомления для сайта в настройках браузера.'}</p>
-      <div class="row-btns"><button class="btn ghost" type="button" id="cta-later">Скрыть</button></div>`;
+    cta.innerHTML = `${ic}<div><b>Уведомления выключены</b><p>${isIOS ? 'Включи их в «Настройки» → «Уведомления» → «Регионы».' : 'Разреши уведомления для сайта в настройках браузера.'}</p>
+      <div class="acts"><button class="btn-small gray" type="button" id="cta-later">Скрыть</button></div></div>`;
   } else {
-    cta.innerHTML = `<b>Не пропусти новое приложение</b><p>Пришлю уведомление, как только приложение появится. Нажатие сразу откроет App Store.</p>
-      <div class="row-btns"><button class="btn" type="button" id="cta-on">Включить уведомления</button><button class="btn ghost" type="button" id="cta-later">Позже</button></div>`;
+    cta.innerHTML = `${ic}<div><b>Не пропусти новинку</b><p>Пришлю уведомление, как только приложение появится, и оно сразу откроется в App Store.</p>
+      <div class="acts"><button class="btn-small" type="button" id="cta-on">Включить</button><button class="btn-small gray" type="button" id="cta-later">Позже</button></div></div>`;
   }
   $('cta-on') && ($('cta-on').onclick = enablePush);
   $('cta-later') && ($('cta-later').onclick = () => { store.set('ctaLater', Date.now() + 3 * 864e5); cta.hidden = true; });
@@ -365,15 +419,16 @@ window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); instal
 window.addEventListener('appinstalled', () => { installEvt = null; renderInstall(); toast('Приложение установлено'); });
 function renderInstall() {
   const c = $('install-card');
+  const ic = `<span class="ri" style="--c:var(--purple)"><svg><use href="#i-download"/></svg></span>`;
   if (standalone()) {
-    c.innerHTML = `<div class="row"><div><b>Установлено</b><p class="muted small">Работает как отдельное приложение, в том числе без интернета.</p></div><span class="state on">Готово</span></div>`;
+    c.innerHTML = `<div class="row">${ic}<div class="row-main"><b>Установлено</b></div><span class="value on">Готово</span></div>`;
   } else if (installEvt) {
-    c.innerHTML = `<div class="row"><div><b>Установить на устройство</b><p class="muted small">Иконка на рабочем столе, работа без интернета.</p></div><button class="btn primary" type="button" id="inst">Установить</button></div>`;
+    c.innerHTML = `<div class="row">${ic}<div class="row-main"><b>Установить</b><p>Иконка на рабочем столе, работа без интернета</p></div><button class="btn-small" type="button" id="inst">Установить</button></div>`;
     $('inst').onclick = async () => { installEvt.prompt(); await installEvt.userChoice.catch(() => {}); installEvt = null; renderInstall(); };
   } else if (isIOS) {
-    c.innerHTML = `<div class="row"><div><b>Добавить на экран «Домой»</b><p class="muted small">В Safari нажми ${SHARE_ICON} «Поделиться» → «На экран Домой».</p></div></div>`;
+    c.innerHTML = `<div class="row">${ic}<div class="row-main"><b>На экран «Домой»</b><p>В Safari: «Поделиться» → «На экран Домой»</p></div></div>`;
   } else {
-    c.innerHTML = `<div class="row"><div><b>Установить на устройство</b><p class="muted small">Открой меню браузера и выбери «Установить приложение».</p></div></div>`;
+    c.innerHTML = `<div class="row">${ic}<div class="row-main"><b>Установить</b><p>Меню браузера → «Установить приложение»</p></div></div>`;
   }
 }
 
@@ -437,8 +492,8 @@ const priceText = a => typeof a.price !== 'number' ? '' : a.price === 0 ? 'Бе�
 function render() {
   const home = rows.find(x => x.c === HOME);
   const key = $('key');
-  key.className = 'ru-key' + (home.r === true ? ' yes' : home.r === false ? ' no' : '');
-  key.textContent = home.r === null ? '' : home.r ? '✓ Есть в России' : '✕ Нет в России';
+  key.className = 'ru-badge' + (home.r === true ? ' yes' : home.r === false ? ' no' : '');
+  key.textContent = home.r === null ? '' : home.r ? 'Есть в России' : 'Нет в России';
   const q = $('cf').value.trim().toLowerCase();
   const rank = x => x.r === true ? 0 : x.r === null ? 1 : 2;
   const list = rows.slice()
@@ -447,9 +502,10 @@ function render() {
     .filter(x => !q || x.n.toLowerCase().includes(q) || x.c === q);
   $('grid').innerHTML = list.map(x => {
     const cls = x.r === true ? 'ok' : x.r === false ? 'no' : 'wait';
-    return `<div class="c ${cls}"><img class="fl" src="https://flagcdn.com/w40/${x.c}.png" alt="${flagEmoji(x.c)}" width="22" height="16" loading="lazy">` +
-      `<span class="nn">${esc(x.n)}</span>${x.r ? `<span class="pr">${esc(x.price)}</span>` : ''}<span class="st">${x.r === true ? '✓' : x.r === false ? '✕' : ''}</span></div>`;
-  }).join('') || '<div class="empty">Нет стран под этот фильтр</div>';
+    return `<div class="c ${cls}"><img class="fl" src="https://flagcdn.com/w40/${x.c}.png" alt="${flagEmoji(x.c)}" width="24" height="18" loading="lazy">` +
+      `<span class="nn">${esc(x.n)}</span>${x.r ? `<span class="pr">${esc(x.price)}</span>` : ''}` +
+      `<span class="st">${x.r === true ? '<svg><use href="#i-check"/></svg>' : x.r === false ? '<svg><use href="#i-x"/></svg>' : ''}</span></div>`;
+  }).join('') || '<div class="c no"><span class="nn">Нет стран под этот фильтр</span></div>';
   const ok = rows.filter(x => x.r === true).length;
   $('sum-n').textContent = ok;
   $('sum-t').textContent = checked < rows.length ? `найдено · проверено ${checked} из ${rows.length}` : `из ${rows.length} стран`;
@@ -460,7 +516,7 @@ function showApp(a) {
   $('nm').textContent = a.trackName;
   $('dv').textContent = a.artistName || '';
   $('ver').textContent = [a.version && 'Версия ' + a.version, a.currentVersionReleaseDate && new Date(a.currentVersionReleaseDate).toLocaleDateString('ru')].filter(Boolean).join(' · ');
-  const src = (a.artworkUrl100 || a.artworkUrl60 || '').replace('100x100bb', '256x256bb');
+  const src = big(a.artworkUrl512 || a.artworkUrl100 || a.artworkUrl60 || '');
   $('ic').src = src; $('ic').hidden = !src;
 }
 async function checkOne(row, id, my) {
@@ -503,14 +559,16 @@ async function check(id) {
 }
 function pickItem(img, title, sub, id) {
   const b = document.createElement('button'); b.type = 'button'; b.className = 'it';
-  b.innerHTML = (img ? `<img class="ic" src="${esc(img)}" alt="" loading="lazy">` : `<span class="ic ph">${esc((title || '?')[0])}</span>`) +
-    `<span><b>${esc(title)}</b><small>${esc(sub)}</small></span>`;
+  b.innerHTML = (img ? `<img class="app-ic" src="${esc(img)}" alt="" loading="lazy">` : `<span class="app-ic ph">${esc((title || '?')[0])}</span>`) +
+    `<span class="feed-main"><b>${esc(title)}</b><small>${esc(sub)}</small></span><svg class="chev"><use href="#i-chev"/></svg>`;
   b.onclick = () => { $('q').value = id; check(id); };
   return b;
 }
 async function searchByName(term) {
   const my = ++runId;
-  const box = $('pick'); box.innerHTML = '<p class="muted small" style="margin:12px 4px">Ищу…</p>';
+  const box = $('pick');
+  box.innerHTML = '<div class="feed-group skeleton" style="margin-top:16px">' + Array.from({ length: 3 }, () =>
+    '<div class="it"><span class="app-ic"></span><div class="feed-main"><div class="sk" style="width:55%"></div><div class="sk" style="width:35%"></div></div></div>').join('') + '</div>';
   const found = new Map();
   await Promise.all(['ru', 'us', 'kz', 'tr', 'gb', 'de'].map(async c => {
     try {
@@ -525,9 +583,13 @@ async function searchByName(term) {
   const fromStore = [...found.values()].filter(a => !catIds.has(String(a.trackId))).slice(0, 12);
   box.innerHTML = '';
   if (!fromCat.length && !fromStore.length) { $('err').textContent = 'Ничего не нашлось. Попробуй по-английски или вставь ссылку из App Store.'; return; }
-  const head = t => { const h = document.createElement('h4'); h.textContent = t; box.append(h); };
-  if (fromCat.length) { head('Из каталога'); fromCat.forEach(a => box.append(pickItem(a.icon, a.name, (a.cat ? a.cat + ' · ' : '') + 'ID ' + a.id, a.id))); }
-  if (fromStore.length) { head('Из App Store'); fromStore.forEach(a => box.append(pickItem(a.artworkUrl100, a.trackName, a.artistName, String(a.trackId)))); }
+  const section = (t, items) => {
+    const h = document.createElement('h4'); h.textContent = t;
+    const g = document.createElement('div'); g.className = 'feed-group'; items.forEach(x => g.append(x));
+    box.append(h, g);
+  };
+  if (fromCat.length) section('Из каталога', fromCat.map(a => pickItem(a.icon, a.name, (a.cat ? a.cat + ' · ' : '') + 'ID ' + a.id, a.id)));
+  if (fromStore.length) section('Из App Store', fromStore.map(a => pickItem(a.artworkUrl100, a.trackName, a.artistName, String(a.trackId))));
 }
 $('form').addEventListener('submit', e => {
   e.preventDefault();
@@ -538,8 +600,8 @@ $('form').addEventListener('submit', e => {
   if (raw.length < 2) { $('err').textContent = 'Вставь ссылку из App Store, ID или название приложения.'; return; }
   $('result').hidden = true; searchByName(raw);
 });
-document.querySelectorAll('.seg button[data-m]').forEach(b => b.onclick = () => {
-  filter = b.dataset.m; document.querySelectorAll('.seg button[data-m]').forEach(x => x.classList.toggle('on', x === b)); render();
+document.querySelectorAll('.segmented button[data-m]').forEach(b => b.onclick = () => {
+  filter = b.dataset.m; document.querySelectorAll('.segmented button[data-m]').forEach(x => x.classList.toggle('on', x === b)); render();
 });
 $('cf').oninput = render;
 $('share').onclick = () => {
@@ -615,6 +677,7 @@ async function doEnter() {
   document.body.classList.remove('booting', 'locked');
   $('me-email').textContent = me.email;
   $('me-role').textContent = me.is_admin ? 'Администратор' : 'Участник';
+  $('me-avatar').textContent = (me.email || '?')[0].toUpperCase();
   $('admin').hidden = !me.is_admin;
   if (entered) { loadFeed(); return; }
   entered = true;
@@ -633,16 +696,18 @@ async function loadChannels() {
   if (!me) return;
   $('ch-form').hidden = !me.is_admin;
   const { data, error } = await sb.from('channels').select('name,status,created_at').order('created_at');
-  if (error) { $('channels').innerHTML = `<div class="ch"><div><p>Не удалось загрузить: ${esc(error.message)}</p></div></div>`; return; }
+  if (error) { $('channels').innerHTML = `<div class="row"><div class="row-main"><p>Не удалось загрузить: ${esc(error.message)}</p></div></div>`; return; }
   $('channels').innerHTML = data.map(c => {
     const s = c.status;
     const cls = !s ? '' : s.ok ? 'ok' : 'bad';
-    const line = !s ? 'ещё не проверялся, подожди пару минут'
-      : s.ok ? `${s.posts} постов на странице · ссылок на App Store: ${s.links} · ${ago(s.at)}`
-      : `ошибка: ${s.error || 'неизвестно'} · ${ago(s.at)}`;
-    return `<div class="ch"><span class="ch-dot ${cls}"></span><div><b><a href="https://t.me/${esc(c.name)}" target="_blank" rel="noopener">@${esc(c.name)}</a></b><p>${esc(line)}</p></div>` +
-      (me.is_admin ? `<button class="ch-del" type="button" data-del="${esc(c.name)}" aria-label="Удалить @${esc(c.name)}">✕</button>` : '') + '</div>';
-  }).join('') || '<div class="ch"><div><p>Каналов нет</p></div></div>';
+    const line = !s ? 'Проверяется, подожди пару минут'
+      : s.ok ? `Работает · ссылок на App Store: ${s.links} · ${ago(s.at)}`
+      : `Ошибка: ${s.error || 'неизвестно'}`;
+    return `<div class="row"><span class="ri" style="--c:var(--tg)"><svg><use href="#i-tg"/></svg></span>` +
+      `<div class="row-main"><b><a href="https://t.me/${esc(c.name)}" target="_blank" rel="noopener" style="color:inherit">@${esc(c.name)}</a></b><p>${esc(line)}</p></div>` +
+      `<span class="ch-state ${cls}" title="${cls === 'ok' ? 'работает' : cls === 'bad' ? 'ошибка' : 'проверяется'}"></span>` +
+      (me.is_admin ? `<button class="del" type="button" data-del="${esc(c.name)}" aria-label="Удалить @${esc(c.name)}"><svg><use href="#i-x"/></svg></button>` : '') + '</div>';
+  }).join('') || '<div class="row"><div class="row-main"><p>Каналов пока нет</p></div></div>';
 }
 function channelName(raw) {
   const s = raw.trim().replace(/^@/, '').replace(/^https?:\/\//, '').replace(/^(www\.)?(t|telegram)\.me\/(s\/)?/i, '').split(/[/?#]/)[0];
@@ -673,7 +738,8 @@ $('signout').onclick = async () => {
 
 async function loadUsers() {
   const { data } = await sb.from('profiles').select('email,is_admin,created_at').order('created_at');
-  $('users').innerHTML = (data || []).map(u => `<div class="user"><span>${esc(u.email)}</span><span class="muted">${u.is_admin ? 'админ' : new Date(u.created_at).toLocaleDateString('ru')}</span></div>`).join('');
+  $('users').innerHTML = (data || []).map(u => `<div class="row user-row"><span class="avatar" style="width:30px;height:30px;font-size:14px">${esc((u.email || '?')[0].toUpperCase())}</span>` +
+    `<div class="row-main"><b>${esc(u.email)}</b></div><span class="value" style="font-size:15px">${u.is_admin ? 'админ' : new Date(u.created_at).toLocaleDateString('ru', { day: 'numeric', month: 'short' })}</span></div>`).join('');
 }
 $('invite-form').addEventListener('submit', async e => {
   e.preventDefault();
