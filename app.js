@@ -914,16 +914,35 @@ $('sh-get').onclick = async () => {
    под строку состояния, но высота окна остаётся «экран минус строка состояния». Снизу появляется
    пустая полоса, и нижняя панель висит над ней. Измеряем, сколько не хватает, и растягиваем на весь экран.
    --------------------------------------------------------- */
+// Проба: невидимый слой с position:fixed. Его нижний край — то место, где iOS на самом деле
+// заканчивает окно для «прилипших» элементов. innerHeight в iOS 26 бывает полным, хотя слой короче.
+const vpProbe = document.createElement('div');
+vpProbe.style.cssText = 'position:fixed;left:0;top:0;bottom:0;width:1px;visibility:hidden;pointer-events:none;z-index:-1';
+const safeProbe = document.createElement('div');
+safeProbe.style.cssText = 'position:fixed;visibility:hidden;pointer-events:none;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)';
+document.documentElement.append(vpProbe, safeProbe);
+let vpInfo = {};
 function fixViewport() {
   let fix = 0;
+  const portrait = innerHeight >= innerWidth;
+  const screenH = portrait ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height);
+  const probeB = vpProbe.getBoundingClientRect().bottom;
+  const cs = getComputedStyle(safeProbe);
+  const heights = [innerHeight, document.documentElement.clientHeight, probeB, visualViewport ? visualViewport.height : innerHeight].filter(h => h > 0);
+  const visible = Math.min(...heights);
+  const gap = Math.round(screenH - visible);
   if (isIOS && standalone() && !isTextField(document.activeElement)) {
-    const portrait = innerHeight >= innerWidth;
-    const screenH = portrait ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height);
-    const gap = Math.round(screenH - innerHeight);
     if (gap > 8 && gap < 120) fix = gap; // больше 120 — это уже клавиатура или что-то другое, не трогаем
   }
+  vpInfo = { screenH, inner: innerHeight, client: document.documentElement.clientHeight, probe: Math.round(probeB),
+    vv: visualViewport ? Math.round(visualViewport.height) : '-', top: cs.paddingTop, bottom: cs.paddingBottom, fix,
+    sa: standalone() ? 'да' : 'нет' };
   document.documentElement.style.setProperty('--fix', fix + 'px');
+  const d = $('vp-diag');
+  if (d) d.textContent = 'Экран ' + Object.entries(vpInfo).map(([k, v]) => k + '=' + v).join(' ');
 }
 fixViewport();
+addEventListener('load', fixViewport);
+setTimeout(fixViewport, 600); // iOS иногда меняет размеры окна уже после первой отрисовки
 addEventListener('orientationchange', () => setTimeout(fixViewport, 350));
 addEventListener('resize', () => { if (!isTextField(document.activeElement)) fixViewport(); });
