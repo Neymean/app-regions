@@ -324,7 +324,11 @@ async function openDb() {
       }
     };
   }
-  console.log('storage: Supabase');
+  const k = env.SUPABASE_SERVICE_ROLE_KEY.trim();
+  const kind = k.startsWith('sb_secret_') ? 'secret' : k.startsWith('sb_publishable_') ? 'publishable (НЕ ТОТ КЛЮЧ)' : k.startsWith('eyJ') ? 'jwt' : 'неизвестный формат';
+  console.log('storage: Supabase, тип ключа:', kind, 'длина', k.length);
+  if (k !== env.SUPABASE_SERVICE_ROLE_KEY) console.warn('storage: в секрете были лишние пробелы или переносы строки');
+  env.SUPABASE_SERVICE_ROLE_KEY = k;
   const { createClient } = await import('@supabase/supabase-js');
   const sb = createClient(env.SUPABASE_URL, env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false, autoRefreshToken: false } });
   const must = ({ data, error }, what) => { if (error) throw new Error(`${what}: ${error.message}`); return data; };
