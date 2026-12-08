@@ -6,6 +6,7 @@
 // Результат: data/feed.json (лента), data/catalog.json (поиск), data/state.json (память между запусками).
 // Новые события отправляются Web Push на подписанные устройства (секреты VAPID_PRIVATE_KEY и PUSH_SUBSCRIPTIONS).
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 
 const env = process.env;
 const CATALOG_REPO = env.CATALOG_REPO || 'krohoborapp/krohobor';
@@ -154,13 +155,18 @@ async function telegramIds(state) {
 
 /* ---------------- Web Push ---------------- */
 const TITLES = { added: 'Новое в каталоге', tg: 'Новое из Telegram', chart: 'Новинка в топе App Store', appeared: 'Появилось в App Store' };
-async function sendPush(events) {
+async function sendPush(events, db) {
   const fresh = events.filter(e => PUSH_TYPES.has(e.t));
   if (!fresh.length) return;
-  if (!env.VAPID_PRIVATE_KEY || !env.VAPID_PUBLIC_KEY || !env.PUSH_SUBSCRIPTIONS) { console.log('push: не настроено, пропускаю', fresh.length); return; }
-  let subs;
-  try { subs = JSON.parse(env.PUSH_SUBSCRIPTIONS); } catch { console.warn('push: PUSH_SUBSCRIPTIONS не JSON'); return; }
-  subs = (Array.isArray(subs) ? subs : [subs]).filter(s => s?.endpoint);
+  if (!env.VAPID_PRIVATE_KEY || !env.VAPID_PUBLIC_KEY) { console.log('push: нет ключей VAPID, пропускаю', fresh.length); return; }
+  let subs = [];
+  if (env.PUSH_SUBSCRIPTIONS) {
+    try { const s = JSON.parse(env.PUSH_SUBSCRIPTIONS); subs.push(...(Array.isArray(s) ? s : [s])); } catch { console.warn('push: PUSH_SUBSCRIPTIONS не JSON'); }
+  }
+  try { subs.push(...await db.subs()); } catch (e) { console.warn('push: подписки из базы', e.message); }
+  const uniq = new Map(); for (const s of subs) if (s?.endpoint) uniq.set(s.endpoint, s);
+  subs = [...uniq.values()];
+  console.log('push: подписок', subs.length);
   const webpush = (await import('web-push')).default;
   webpush.setVapidDetails(SITE, env.VAPID_PUBLIC_KEY, env.VAPID_PRIVATE_KEY);
   const store = id => `https://apps.apple.com/${COUNTRY}/app/id${id}`;
@@ -169,7 +175,10 @@ async function sendPush(events) {
     : [{ title: `Новых приложений: ${fresh.length}`, body: fresh.slice(0, 5).map(e => e.name).join(', '), url: SITE + '?tab=feed', tag: 'feed' }];
   for (const sub of subs) for (const p of payloads) {
     try { await webpush.sendNotification(sub, JSON.stringify(p), { TTL: 6 * 3600, urgency: 'high' }); console.log('push ok', p.title); }
-    catch (e) { console.warn('push fail', e.statusCode, e.body || e.message); }
+    catch (e) {
+      console.warn('push fail', e.statusCode, e.body || e.message);
+      if (e.statusCode === 404 || e.statusCode === 410) { await db.dropSub(sub.endpoint); break; } // подписка больше не действует
+    }
   }
 }
 
@@ -179,10 +188,12 @@ async function main() {
   const catalog = parseCatalog(await fetchCatalog());
   if (catalog.length < 10) throw new Error('catalog looks empty');
 
-  const state = await readJson('state.json', { apps: {} });
+  const db = await openDb();
+  const state = await db.loadState();
+  state.apps ||= {};
   state.seen ||= {};          // id, о которых уже сообщали (из любого источника) -> дата
   state.sources ||= {};       // какие источники уже проинициализированы
-  const feed = await readJson('feed.json', { updated: null, events: [] });
+  const feed = await db.loadFeed();
   const firstRun = Object.keys(state.apps).length === 0;
   const now = new Date().toISOString();
   const events = []; let changed = false;
@@ -273,11 +284,12 @@ async function main() {
   }
 
   // иконки к старым событиям, если нашлись позже
+  const patched = [];
   for (const e of feed.events) {
     const s = state.apps[e.id];
-    if (!e.icon && s?.icon) { e.icon = s.icon; e.dev = e.dev || s.dev; changed = true; }
+    if (!e.icon && s?.icon) { e.icon = s.icon; e.dev = e.dev || s.dev; changed = true; patched.push(e); }
   }
-  // забываем «seen» старше 120 дней, чтобы файл не рос бесконечно
+  // забываем «seen» старше 120 дней, чтобы состояние не росло бесконечно
   for (const [id, d] of Object.entries(state.seen)) if (daysAgo(d) > 120 && !inCatalog.has(id)) delete state.seen[id];
 
   if (events.length || changed) {
@@ -287,15 +299,74 @@ async function main() {
   feed.updated ||= now;
   console.log('new events:', events.length, events.map(e => `${e.t}:${e.name}`).join('; '));
 
-  await writeJson('state.json', state);
-  await writeJson('feed.json', feed);
-  await writeJson('catalog.json', {
-    source: `https://github.com/${CATALOG_REPO}/blob/main/${CATALOG_PATH}`,
-    apps: catalog.map(a => ({ ...a, icon: state.apps[a.id]?.icon || null, ru: state.apps[a.id]?.ru ?? null }))
-  });
+  const catalogRows = catalog.map(a => ({ ...a, icon: state.apps[a.id]?.icon || null, ru: state.apps[a.id]?.ru ?? null }));
+  await db.save({ state, feed, events, patched, catalogRows, now });
 
-  if (!firstRun) await sendPush(events);
-  if (env.TEST_PUSH) await sendPush([{ t: 'added', id: '1629869891', name: 'Тест с сервера', dev: 'GitHub Actions: ключи в порядке' }]);
+  if (!firstRun) await sendPush(events, db);
+  if (env.TEST_PUSH) await sendPush([{ t: 'added', id: '1629869891', name: 'Тест с сервера', dev: 'GitHub Actions: ключи в порядке' }], db);
+}
+
+/* ---------------- хранилище: Supabase или локальные файлы ---------------- */
+const toRow = e => ({ t: e.t, app_id: e.id, name: e.name, dev: e.dev ?? null, icon: e.icon ?? null, cat: e.cat ?? null, src: e.src ?? null, ver: e.ver ?? null, prev: e.prev ?? null, date: e.date });
+const fromRow = r => ({ t: r.t, id: r.app_id, name: r.name, dev: r.dev, icon: r.icon, cat: r.cat, src: r.src, ver: r.ver, prev: r.prev, date: new Date(r.date).toISOString() });
+
+async function openDb() {
+  if (!env.SUPABASE_URL || !env.SUPABASE_SERVICE_ROLE_KEY) {
+    console.log('storage: локальные файлы data/');
+    return {
+      loadState: () => readJson('state.json', { apps: {} }),
+      loadFeed: () => readJson('feed.json', { updated: null, events: [] }),
+      subs: async () => [], dropSub: async () => {},
+      async save({ state, feed, catalogRows }) {
+        await writeJson('state.json', state);
+        await writeJson('feed.json', feed);
+        await writeJson('catalog.json', { source: `https://github.com/${CATALOG_REPO}/blob/main/${CATALOG_PATH}`, apps: catalogRows });
+      }
+    };
+  }
+  console.log('storage: Supabase');
+  const { createClient } = await import('@supabase/supabase-js');
+  const sb = createClient(env.SUPABASE_URL, env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false, autoRefreshToken: false } });
+  const must = ({ data, error }, what) => { if (error) throw new Error(`${what}: ${error.message}`); return data; };
+  const kvGet = async key => must(await sb.from('kv').select('value').eq('key', key).maybeSingle(), 'kv get ' + key)?.value;
+  const kvSet = async (key, value) => must(await sb.from('kv').upsert({ key, value, updated_at: new Date().toISOString() }), 'kv set ' + key);
+  return {
+    async loadState() {
+      const s = await kvGet('state');
+      if (s) return s;
+      console.log('storage: состояния в базе нет, переношу из data/state.json');
+      return readJson('state.json', { apps: {} });
+    },
+    async loadFeed() {
+      let rows = must(await sb.from('events').select('*').order('date', { ascending: false }).limit(MAX_EVENTS), 'events');
+      if (!rows.length) {
+        const old = await readJson('feed.json', { events: [] });
+        if (old.events.length) {
+          console.log('storage: переношу ленту из data/feed.json:', old.events.length);
+          must(await sb.from('events').upsert(old.events.map(toRow), { onConflict: 't,app_id,date', ignoreDuplicates: true }), 'events import');
+          rows = must(await sb.from('events').select('*').order('date', { ascending: false }).limit(MAX_EVENTS), 'events');
+        }
+      }
+      return { events: rows.map(fromRow) };
+    },
+    async subs() { return must(await sb.from('push_subs').select('endpoint, sub'), 'push_subs').map(r => r.sub); },
+    async dropSub(endpoint) { await sb.from('push_subs').delete().eq('endpoint', endpoint); },
+    async save({ state, events, patched, catalogRows, now }) {
+      if (events.length) must(await sb.from('events').upsert(events.map(toRow), { onConflict: 't,app_id,date', ignoreDuplicates: true }), 'events insert');
+      for (const e of patched) await sb.from('events').update({ icon: e.icon, dev: e.dev }).match({ t: e.t, app_id: e.id, date: e.date });
+      await kvSet('state', state);
+      const hash = createHash('sha1').update(JSON.stringify(catalogRows)).digest('hex');
+      if (hash !== await kvGet('catalog_hash')) {
+        for (let i = 0; i < catalogRows.length; i += 500) must(await sb.from('catalog').upsert(catalogRows.slice(i, i + 500)), 'catalog');
+        const ids = catalogRows.map(a => a.id);
+        const stale = must(await sb.from('catalog').select('id'), 'catalog ids').map(r => r.id).filter(id => !ids.includes(id));
+        if (stale.length) await sb.from('catalog').delete().in('id', stale);
+        await kvSet('catalog_hash', hash);
+        console.log('storage: каталог обновлён');
+      }
+      await kvSet('status', { at: now, ok: true, events: events.length });
+    }
+  };
 }
 
 main().catch(e => { console.error(e); process.exit(1); });
