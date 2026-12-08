@@ -14,6 +14,7 @@ const countryName = c => SHORT[c] || (() => { try { return regionNames.of(c.toUp
 const flag = c => String.fromCodePoint(...[...c.toUpperCase()].map(ch => 0x1F1A5 + ch.charCodeAt(0)));
 const prio = c => { const i = PRIORITY.indexOf(c); return i < 0 ? 99 : i; };
 const HOME = 'ru'; // страна, статус которой выводится отдельной строкой
+const storeUrl = id => `https://apps.apple.com/${HOME}/app/id${encodeURIComponent(id)}`;
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
@@ -124,6 +125,7 @@ async function check(id) {
   rows.forEach(x => { x.r = null; x.price = ''; x.err = false; });
   $('nm').textContent = ''; $('dv').textContent = ''; $('ver').textContent = ''; $('ic').hidden = true;
   $('result').hidden = false; $('err').textContent = ''; $('pick').innerHTML = '';
+  $('store').href = storeUrl(id);
   const u = new URL(location.href); u.searchParams.set('id', id); history.replaceState(null, '', u);
   render();
   const queue = rows.slice(); let i = 0;
@@ -172,7 +174,7 @@ async function searchByName(term) {
 }
 
 /* ---------- Лента новых приложений ---------- */
-const TAG = { added: 'В каталоге', appeared: 'Появилось в RU', removed: 'Пропало из RU', version: 'Новая версия' };
+const TAG = { added: 'В каталоге', tg: 'Telegram', chart: 'Новинка в топе', appeared: 'Появилось в RU', removed: 'Пропало из RU', version: 'Новая версия' };
 let feed = { updated: null, events: [] }, feedFilter = 'all';
 const SEEN_KEY = 'seenAt';
 const store = {
@@ -214,14 +216,19 @@ function renderFeed() {
     const day = new Date(e.date).toLocaleDateString('ru', { day: 'numeric', month: 'long', year: 'numeric' });
     if (day !== lastDay) { html += `<li class="day">${esc(day)}</li>`; lastDay = day; }
     const gone = !e.icon && !e.dev;
-    const sub = [e.cat, e.t === 'version' && e.ver ? (e.prev ? e.prev + ' → ' : '') + e.ver : e.dev, gone && 'уже удалено из App Store'].filter(Boolean).join(' · ');
+    const sub = [e.cat, e.t === 'version' && e.ver ? (e.prev ? e.prev + ' → ' : '') + e.ver : e.dev,
+      (e.t === 'tg' || e.t === 'chart') && e.src, gone && 'уже удалено из App Store',
+      new Date(e.date).toLocaleTimeString('ru', { hour: '2-digit', minute: '2-digit' })].filter(Boolean).join(' · ');
     html += `<li class="ev${s && e.date > s ? ' unseen' : ''}" data-id="${esc(e.id)}">` +
       (e.icon ? `<img src="${esc(e.icon)}" alt="" loading="lazy">` : `<span class="ph">${esc((e.name || '?').trim()[0])}</span>`) +
-      `<span class="t"><b>${esc(e.name)}</b><small>${esc(sub)}</small></span><span class="tag ${esc(e.t)}">${TAG[e.t] || e.t}</span></li>`;
+      `<span class="t"><b>${esc(e.name)}</b><small>${esc(sub)}</small></span>` +
+      `<span class="side"><span class="tag ${esc(e.t)}">${TAG[e.t] || e.t}</span>` +
+      (gone ? '' : `<a class="store-btn" href="${storeUrl(e.id)}" target="_blank" rel="noopener">App Store ↗</a>`) + `</span></li>`;
   }
   $('feed').innerHTML = html;
 }
 $('feed').addEventListener('click', e => {
+  if (e.target.closest('a')) return; // ссылка в App Store открывается сама
   const li = e.target.closest('.ev'); if (!li) return;
   switchTab('check'); $('q').value = li.dataset.id; check(li.dataset.id);
 });
@@ -231,32 +238,54 @@ $('feed-f').addEventListener('click', e => {
 });
 
 /* ---------- Уведомления ---------- */
+// Публичный ключ VAPID (закрытый хранится в секрете репозитория VAPID_PRIVATE_KEY)
+const VAPID_PUBLIC = 'BJ1JRXpElXb3zHFPT8Yyy3LT4KghjqK-fS8Iqv-7p1yiSzVHou3wFMwgH6KKkjRBHqf_ZtsCOwddqWuaOEt799k';
+const b64uToBytes = s => { const b = atob((s + '='.repeat((4 - s.length % 4) % 4)).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(b, c => c.charCodeAt(0)); };
+const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
+const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+
+function showSubscription(sub) {
+  $('sub-box').hidden = false;
+  $('sub-json').value = JSON.stringify(sub);
+}
 async function notifStatus() {
   const btn = $('notif'), st = $('notif-st');
-  if (!('Notification' in window) || !('serviceWorker' in navigator)) {
-    btn.disabled = true; st.textContent = 'Браузер не поддерживает уведомления. На iPhone сначала добавь сайт на экран «Домой».'; return;
+  if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) {
+    btn.disabled = true;
+    st.textContent = isIOS && !standalone
+      ? 'На iPhone: в Safari нажми «Поделиться» → «На экран Домой», открой приложение с иконки и включи уведомления там (нужна iOS 16.4+).'
+      : 'Этот браузер не поддерживает push-уведомления.';
+    return;
   }
-  if (Notification.permission === 'granted') {
-    btn.textContent = 'Уведомления включены'; btn.disabled = true;
-    const reg = await navigator.serviceWorker.ready;
-    st.textContent = ('periodicSync' in reg)
-      ? 'Проверка идёт в фоне примерно раз в несколько часов (если приложение установлено).'
-      : 'Новые приложения проверяются при каждом открытии.';
-  } else if (Notification.permission === 'denied') {
-    btn.disabled = true; st.textContent = 'Уведомления запрещены в настройках браузера.';
+  if (Notification.permission === 'denied') { btn.disabled = true; st.textContent = 'Уведомления запрещены в настройках браузера.'; return; }
+  const reg = await navigator.serviceWorker.ready;
+  const sub = await reg.pushManager.getSubscription();
+  if (sub && Notification.permission === 'granted') {
+    btn.textContent = 'Push включены'; btn.disabled = true;
+    st.textContent = 'Это устройство подписано.';
+    showSubscription(sub);
   }
 }
 $('notif').onclick = async () => {
-  const p = await Notification.requestPermission();
-  if (p === 'granted') {
+  try {
+    const p = await Notification.requestPermission();
+    if (p !== 'granted') { notifStatus(); return; }
     const reg = await navigator.serviceWorker.ready;
-    if ('periodicSync' in reg) {
-      try { await reg.periodicSync.register('feed-check', { minInterval: 3 * 60 * 60 * 1000 }); } catch { /* не установлено как приложение */ }
-    }
+    const sub = await reg.pushManager.getSubscription() ||
+      await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64uToBytes(VAPID_PUBLIC) });
+    showSubscription(sub);
     await setMeta('notified', feed.events[0]?.date || new Date().toISOString());
-    toast('Готово: сообщу о новых приложениях');
-  }
+    toast('Подписка создана, осталось добавить код в GitHub');
+  } catch (err) { $('notif-st').textContent = 'Не удалось подписаться: ' + err.message; }
   notifStatus();
+};
+$('sub-copy').onclick = async () => {
+  try { await navigator.clipboard.writeText($('sub-json').value); toast('Код скопирован'); }
+  catch { $('sub-json').select(); document.execCommand('copy'); toast('Код скопирован'); }
+};
+$('sub-test').onclick = async () => {
+  const reg = await navigator.serviceWorker.ready;
+  reg.showNotification('Проверка уведомлений', { body: 'Так будет выглядеть сообщение о новом приложении.', icon: 'icons/icon-192.png', data: { url: './?tab=feed' } });
 };
 // Первый визит: всё, что уже есть в ленте, считаем просмотренным, чтобы бейдж показывал только новое.
 async function initSeen() {

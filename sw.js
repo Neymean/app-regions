@@ -1,5 +1,5 @@
 'use strict';
-const VERSION = 'v3';
+const VERSION = 'v4';
 const SHELL = 'shell-' + VERSION;
 const DATA = 'data';
 const SHELL_FILES = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png'];
@@ -66,11 +66,27 @@ async function checkFeed() {
 self.addEventListener('periodicsync', e => { if (e.tag === 'feed-check') e.waitUntil(checkFeed()); });
 self.addEventListener('message', e => { if (e.data === 'check-feed') e.waitUntil(checkFeed()); });
 
+/* ---- Web Push от сервера (GitHub Action) ---- */
+self.addEventListener('push', e => {
+  let p = {};
+  try { p = e.data ? e.data.json() : {}; } catch { p = { title: 'Новое приложение', body: e.data?.text() }; }
+  e.waitUntil((async () => {
+    if (self.navigator.setAppBadge) self.navigator.setAppBadge().catch(() => {});
+    await self.registration.showNotification(p.title || 'Новое приложение', {
+      body: p.body || '', tag: p.tag, renotify: true,
+      icon: p.icon || 'icons/icon-192.png', badge: 'icons/icon-192.png',
+      data: { url: p.url || './?tab=feed' }
+    });
+  })());
+});
+
 self.addEventListener('notificationclick', e => {
   e.notification.close();
   const target = new URL(e.notification.data?.url || './', self.registration.scope).href;
+  const inScope = target.startsWith(self.registration.scope);
   e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
-    for (const c of list) if ('focus' in c) { c.navigate(target); return c.focus(); }
+    // ссылки на App Store открываем напрямую — iOS сразу переключится в App Store
+    if (inScope) for (const c of list) if ('focus' in c) { c.navigate(target); return c.focus(); }
     return self.clients.openWindow(target);
   }));
 });

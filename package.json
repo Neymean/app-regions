@@ -1,0 +1,7 @@
+{
+  "name": "app-regions",
+  "private": true,
+  "type": "module",
+  "scripts": { "track": "node scripts/track.mjs" },
+  "dependencies": { "web-push": "^3.6.7" }
+}

@@ -45,6 +45,7 @@
           <div id="dv" class="muted"></div>
           <div id="ver" class="muted small"></div>
         </div>
+        <a id="store" class="store-btn" target="_blank" rel="noopener">App Store</a>
         <button id="share" class="ghost" type="button" title="Скопировать ссылку на результат">Поделиться</button>
       </div>
       <div id="sum" class="sum"></div>
@@ -66,15 +67,26 @@
   <!-- Новые -->
   <section id="tab-feed" class="tab" hidden>
     <h1>Новые приложения</h1>
-    <p class="lead">Лента обновляется автоматически каждый час: новые записи в каталоге, приложения, которые появились или пропали в российском App Store, и выход новых версий.</p>
+    <p class="lead">Проверка каждые 5 минут: каталог приложений, Telegram-каналы и топ российского App Store. О новинке сразу приходит push-уведомление, нажатие открывает приложение в App Store.</p>
     <div class="notify">
-      <button id="notif" type="button">Включить уведомления</button>
+      <button id="notif" type="button">Включить push-уведомления</button>
       <span id="notif-st" class="muted small"></span>
+    </div>
+    <div id="sub-box" class="sub-box" hidden>
+      <p><b>Последний шаг:</b> чтобы сервер мог присылать уведомления на это устройство, добавь код подписки в секрет репозитория <code>PUSH_SUBSCRIPTIONS</code>. Для нескольких устройств коды объединяются в массив <code>[…, …]</code>.</p>
+      <textarea id="sub-json" readonly rows="4"></textarea>
+      <div class="row">
+        <button id="sub-copy" type="button" class="ghost">Скопировать код</button>
+        <a class="ghost" href="https://github.com/Neymean/app-regions/settings/secrets/actions" target="_blank" rel="noopener">Открыть секреты GitHub</a>
+        <button id="sub-test" type="button" class="ghost">Тестовое уведомление</button>
+      </div>
     </div>
     <div class="tools">
       <div class="seg" role="group" id="feed-f">
         <button class="on" data-f="all">Всё</button>
         <button data-f="added">В каталоге</button>
+        <button data-f="tg">Telegram</button>
+        <button data-f="chart">Топ RU</button>
         <button data-f="appeared">Появились</button>
         <button data-f="removed">Пропали</button>
         <button data-f="version">Версии</button>
