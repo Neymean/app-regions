@@ -2,7 +2,7 @@ name: Отслеживание новых приложений
 
 on:
   schedule:
-    - cron: '17 */3 * * *'   # каждые 3 часа
+    - cron: '17 * * * *'   # каждый час
   workflow_dispatch:
 
 permissions:

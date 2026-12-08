@@ -213,9 +213,10 @@ function renderFeed() {
   for (const e of list) {
     const day = new Date(e.date).toLocaleDateString('ru', { day: 'numeric', month: 'long', year: 'numeric' });
     if (day !== lastDay) { html += `<li class="day">${esc(day)}</li>`; lastDay = day; }
-    const sub = [e.cat, e.t === 'version' && e.ver ? (e.prev ? e.prev + ' → ' : '') + e.ver : e.dev].filter(Boolean).join(' · ');
+    const gone = !e.icon && !e.dev;
+    const sub = [e.cat, e.t === 'version' && e.ver ? (e.prev ? e.prev + ' → ' : '') + e.ver : e.dev, gone && 'уже удалено из App Store'].filter(Boolean).join(' · ');
     html += `<li class="ev${s && e.date > s ? ' unseen' : ''}" data-id="${esc(e.id)}">` +
-      (e.icon ? `<img src="${esc(e.icon)}" alt="" loading="lazy">` : '<span class="ph"></span>') +
+      (e.icon ? `<img src="${esc(e.icon)}" alt="" loading="lazy">` : `<span class="ph">${esc((e.name || '?').trim()[0])}</span>`) +
       `<span class="t"><b>${esc(e.name)}</b><small>${esc(sub)}</small></span><span class="tag ${esc(e.t)}">${TAG[e.t] || e.t}</span></li>`;
   }
   $('feed').innerHTML = html;

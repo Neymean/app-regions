@@ -67,6 +67,7 @@ h1{font-size:clamp(22px,5vw,30px);line-height:1.15;margin:4px 0 8px}
 .ev{display:flex;align-items:center;gap:12px;padding:10px;border-radius:12px;background:var(--card);border:1px solid var(--line);margin-bottom:6px;cursor:pointer}
 .ev.unseen{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}
 .ev img,.ev .ph{width:44px;height:44px;border-radius:10px;flex:none;background:var(--line)}
+.ev .ph,.it .ph{display:grid;place-items:center;font-weight:700;font-size:20px;color:var(--mut)}
 .ev .t{flex:1;min-width:0}.ev b{display:block;overflow-wrap:anywhere}
 .ev small{color:var(--mut)}
 .tag{font-size:12px;font-weight:700;padding:3px 8px;border-radius:999px;white-space:nowrap}

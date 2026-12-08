@@ -11,6 +11,8 @@ const MAX_EVENTS = 600;
 const MISSES_TO_REMOVE = 2;        // столько проверок подряд без ответа = «пропало»
 const SEED_DAYS = 45;              // при первом запуске показать добавленные за последние N дней
 const SEED_COMMITS = 50;
+const ICON_STORES = ['us', 'kz', 'by', 'am', 'ge', 'uz', 'kg', 'tr', 'ae', 'de', 'gb', 'ca', 'au', 'rs', 'cy'];
+const ICON_TRIES = 3;
 
 const readJson = async (name, fallback) => { try { return JSON.parse(await readFile(new URL(name, DIR), 'utf8')); } catch { return fallback; } };
 const writeJson = (name, data) => writeFile(new URL(name, DIR), JSON.stringify(data, null, 1) + '\n');
@@ -81,6 +83,7 @@ async function main() {
   const firstRun = Object.keys(state.apps).length === 0;
   const now = new Date().toISOString();
   const events = [];
+  let changed = false;
   const history = firstRun ? await catalogHistory() : new Map();
 
   const info = new Map(); const failed = new Set();
@@ -93,14 +96,22 @@ async function main() {
   }
   console.log('found in', COUNTRY, ':', info.size, 'failed:', failed.size);
 
-  // Иконки для тех, кого нет в основном магазине: берём из US (только для картинки и разработчика)
+  // Иконки для тех, кого нет в основном магазине: ищем по другим странам (только картинка и разработчик).
+  // Удалённые Apple приложения нигде не находятся, поэтому на каждое даём ограниченное число попыток.
   const extra = new Map();
-  const noIcon = catalog.filter(a => !info.has(a.id) && !failed.has(a.id) && !state.apps[a.id]?.icon).map(a => a.id);
-  for (let i = 0; i < noIcon.length; i += 150) {
-    const out = await lookup(noIcon.slice(i, i + 150), 'us');
-    for (const a of out || []) extra.set(String(a.trackId), a);
-    await sleep(1500);
+  let noIcon = catalog.filter(a => !info.has(a.id) && !failed.has(a.id) && !state.apps[a.id]?.icon
+    && (state.apps[a.id]?.iconTries || 0) < ICON_TRIES).map(a => a.id);
+  console.log('icon search for', noIcon.length);
+  for (const c of ICON_STORES) {
+    if (!noIcon.length) break;
+    for (let i = 0; i < noIcon.length; i += 150) {
+      const out = await lookup(noIcon.slice(i, i + 150), c);
+      for (const a of out || []) extra.set(String(a.trackId), a);
+      await sleep(800);
+    }
+    noIcon = noIcon.filter(id => !extra.has(id));
   }
+  const iconTried = new Set(noIcon);
 
   for (const app of catalog) {
     const prev = state.apps[app.id];
@@ -115,7 +126,8 @@ async function main() {
     const cur = {
       name: app.name, cat: app.cat, icon: base.icon || null, dev: base.dev || null,
       ru: !!a, ver: a?.version || prev?.ver || null, misses: a ? 0 : (prev?.misses || 0) + 1,
-      since: prev?.since || now
+      since: prev?.since || now,
+      iconTries: base.icon ? 0 : (prev?.iconTries || 0) + (iconTried.has(app.id) ? 1 : 0)
     };
 
     if (!prev) {
@@ -139,7 +151,13 @@ async function main() {
   const inCatalog = new Set(catalog.map(a => a.id));
   for (const id of Object.keys(state.apps)) if (!inCatalog.has(id)) delete state.apps[id];
 
-  if (events.length) {
+  // дописать иконки к старым событиям, если они нашлись позже
+  for (const e of feed.events) {
+    const s = state.apps[e.id];
+    if (!e.icon && s?.icon) { e.icon = s.icon; e.dev = e.dev || s.dev; changed = true; }
+  }
+
+  if (events.length || changed) {
     feed.events = [...events, ...feed.events].sort((x, y) => y.date.localeCompare(x.date)).slice(0, MAX_EVENTS);
     feed.updated = now;
   }
