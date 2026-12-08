@@ -4,100 +4,142 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Регионы App Store</title>
-<meta name="description" content="В каких странах App Store доступно приложение, и какие приложения появились недавно.">
-<meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+<meta name="description" content="Новые приложения в App Store: уведомления сразу после выхода и проверка, в каких странах доступно приложение.">
+<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f2f3f7" media="(prefers-color-scheme: light)">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Регионы">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="bar">
-  <div class="brand"><img src="icons/icon.svg" alt="" width="28" height="28"><span>Регионы App Store</span></div>
-  <nav class="tabs" role="tablist">
-    <button role="tab" data-tab="check" class="on">Проверка</button>
-    <button role="tab" data-tab="feed">Новые<span id="badge" class="badge" hidden></span></button>
-  </nav>
-</header>
 
-<main>
-  <!-- Проверка -->
-  <section id="tab-check" class="tab">
-    <h1>В каких странах есть приложение</h1>
-    <p class="lead">Вставь ссылку из App Store, номер приложения или название. Проверка идёт сразу по всем 175 магазинам.</p>
-    <form id="form" class="search">
-      <input id="q" type="text" inputmode="url" autocomplete="off" placeholder="https://apps.apple.com/app/id… или название">
-      <button type="submit">Проверить</button>
-    </form>
-    <p class="hint">Ссылка или ID надёжнее названия: по названию может найтись другое приложение.</p>
-    <p id="err" class="err" role="alert"></p>
-    <div id="pick"></div>
-
-    <div id="result" hidden>
-      <div class="app">
-        <img id="ic" alt="">
-        <div class="app-meta">
-          <h2 id="nm"></h2>
-          <div id="dv" class="muted"></div>
-          <div id="ver" class="muted small"></div>
-        </div>
-        <a id="store" class="store-btn" target="_blank" rel="noopener">App Store</a>
-        <button id="share" class="ghost" type="button" title="Скопировать ссылку на результат">Поделиться</button>
-      </div>
-      <div id="sum" class="sum"></div>
-      <div class="progress"><i id="bar"></i></div>
-      <div id="key" class="key"></div>
-      <div class="tools">
-        <div class="seg" role="group">
-          <button class="on" data-m="all">Все</button>
-          <button data-m="ok">Есть</button>
-          <button data-m="no">Нет</button>
-        </div>
-        <input id="cf" type="search" placeholder="Найти страну…">
-      </div>
-      <div id="grid" class="grid"></div>
+<!-- ============ Новинки ============ -->
+<section class="view" id="v-feed" aria-labelledby="h-feed">
+  <header class="head">
+    <div>
+      <p class="eyebrow" id="live"><span class="dot"></span><span id="live-text">Слежение активно</span></p>
+      <h1 id="h-feed">Новинки</h1>
     </div>
-    <p class="foot">Наличие в магазине страны не гарантирует установку: ещё влияют версия iOS и возрастные ограничения. Данные запрашиваются у Apple напрямую.</p>
-  </section>
+    <button class="icon-btn" id="refresh" type="button" aria-label="Обновить">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </header>
 
-  <!-- Новые -->
-  <section id="tab-feed" class="tab" hidden>
-    <h1>Новые приложения</h1>
-    <p class="lead">Проверка каждые 5 минут: каталог приложений, Telegram-каналы и топ российского App Store. О новинке сразу приходит push-уведомление, нажатие открывает приложение в App Store.</p>
-    <div class="notify">
-      <button id="notif" type="button">Включить push-уведомления</button>
-      <span id="notif-st" class="muted small"></span>
-    </div>
-    <div id="sub-box" class="sub-box" hidden>
-      <p><b>Последний шаг:</b> чтобы сервер мог присылать уведомления на это устройство, добавь код подписки в секрет репозитория <code>PUSH_SUBSCRIPTIONS</code>. Для нескольких устройств коды объединяются в массив <code>[…, …]</code>.</p>
-      <textarea id="sub-json" readonly rows="4"></textarea>
-      <div class="row">
-        <button id="sub-copy" type="button" class="ghost">Скопировать код</button>
-        <a class="ghost" href="https://github.com/Neymean/app-regions/settings/secrets/actions" target="_blank" rel="noopener">Открыть секреты GitHub</a>
-        <button id="sub-test" type="button" class="ghost">Тестовое уведомление</button>
+  <div id="cta" class="cta" hidden></div>
+
+  <div class="chips" id="chips" role="tablist" aria-label="Фильтр ленты"></div>
+  <div id="feed" class="feed" aria-live="polite"></div>
+</section>
+
+<!-- ============ Проверка ============ -->
+<section class="view" id="v-check" aria-labelledby="h-check" hidden>
+  <header class="head"><div><p class="eyebrow">175 магазинов App Store</p><h1 id="h-check">Где доступно</h1></div></header>
+
+  <form id="form" class="search" autocomplete="off">
+    <svg class="s-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="q" type="search" enterkeyhint="search" placeholder="Ссылка, ID или название">
+    <button type="submit" class="btn primary">Найти</button>
+  </form>
+  <p class="hint">Ссылка из App Store или ID точнее, чем название.</p>
+  <p id="err" class="err" role="alert"></p>
+  <div id="pick" class="list"></div>
+
+  <div id="result" hidden>
+    <div class="app-card">
+      <img id="ic" class="app-ic" alt="">
+      <div class="app-meta">
+        <h2 id="nm"></h2>
+        <p id="dv" class="muted"></p>
+        <p id="ver" class="muted small"></p>
       </div>
     </div>
+    <div class="actions">
+      <a id="store" class="btn primary" target="_blank" rel="noopener">Открыть в App Store</a>
+      <button id="share" class="btn" type="button">Поделиться</button>
+    </div>
+
+    <div class="summary">
+      <div><b id="sum-n">0</b><span id="sum-t">стран</span></div>
+      <div id="key" class="ru-key"></div>
+    </div>
+    <div class="progress"><i id="bar"></i></div>
+
     <div class="tools">
-      <div class="seg" role="group" id="feed-f">
-        <button class="on" data-f="all">Всё</button>
-        <button data-f="added">В каталоге</button>
-        <button data-f="tg">Telegram</button>
-        <button data-f="chart">Топ RU</button>
-        <button data-f="appeared">Появились</button>
-        <button data-f="removed">Пропали</button>
-        <button data-f="version">Версии</button>
+      <div class="seg" role="tablist" aria-label="Фильтр стран">
+        <button type="button" class="on" data-m="all">Все</button>
+        <button type="button" data-m="ok">Есть</button>
+        <button type="button" data-m="no">Нет</button>
       </div>
+      <input id="cf" type="search" placeholder="Страна…" aria-label="Найти страну">
     </div>
-    <div id="feed-upd" class="muted small"></div>
-    <ol id="feed" class="feed"></ol>
-  </section>
-</main>
+    <div id="grid" class="grid"></div>
+  </div>
+  <p class="foot">Наличие в магазине страны не гарантирует установку: влияют версия iOS и возрастные ограничения.</p>
+</section>
 
-<div id="toast" class="toast" hidden></div>
+<!-- ============ Настройки ============ -->
+<section class="view" id="v-settings" aria-labelledby="h-set" hidden>
+  <header class="head"><div><p class="eyebrow">Регионы App Store</p><h1 id="h-set">Настройки</h1></div></header>
+
+  <h3 class="group-t">Уведомления</h3>
+  <div class="group" id="push-card"></div>
+
+  <h3 class="group-t">Приложение</h3>
+  <div class="group" id="install-card"></div>
+
+  <h3 class="group-t">Откуда новинки</h3>
+  <div class="group">
+    <div class="row"><span class="src-ic s-cat">К</span><div><b>Каталог приложений</b><p class="muted small">Новые записи, появление и пропажа в российском App Store, новые версии.</p></div></div>
+    <div class="row"><span class="src-ic s-tg">T</span><div><b>Telegram</b><p class="muted small">Свежие ссылки на App Store в канале t.me/krohobortv.</p></div></div>
+    <div class="row"><span class="src-ic s-top">★</span><div><b>Топ App Store Россия</b><p class="muted small">Приложения не старше 7 дней, попавшие в топ бесплатных: общий и «Финансы».</p></div></div>
+    <div class="row"><span class="src-ic s-time">⏱</span><div><b>Каждые 5 минут</b><p class="muted small" id="last-run">Проверка идёт на сервере, даже когда приложение закрыто.</p></div></div>
+  </div>
+  <p class="foot">Данные о приложениях берутся из открытого API Apple. <a href="https://github.com/Neymean/app-regions" target="_blank" rel="noopener">Исходный код</a></p>
+</section>
+
+<!-- ============ Нижняя панель ============ -->
+<nav class="tabbar" aria-label="Разделы">
+  <button type="button" data-tab="feed" class="on">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>Новинки</span><i id="badge" class="badge" hidden></i>
+  </button>
+  <button type="button" data-tab="check">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+    <span>Где доступно</span>
+  </button>
+  <button type="button" data-tab="settings">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+    <span>Настройки</span>
+  </button>
+</nav>
+
+<!-- Карточка приложения -->
+<dialog id="sheet" class="sheet" aria-labelledby="sh-name">
+  <div class="grab" aria-hidden="true"></div>
+  <div class="sh-top">
+    <img id="sh-ic" class="sh-ic" alt="">
+    <span id="sh-ph" class="sh-ic ph" hidden></span>
+    <div class="sh-meta">
+      <h2 id="sh-name"></h2>
+      <p id="sh-dev" class="muted"></p>
+      <p id="sh-tag"></p>
+    </div>
+  </div>
+  <dl id="sh-info" class="sh-info"></dl>
+  <div class="sh-actions">
+    <a id="sh-store" class="btn primary big" target="_blank" rel="noopener">Открыть в App Store</a>
+    <button id="sh-check" class="btn big" type="button">Где доступно</button>
+    <button id="sh-share" class="btn big" type="button">Поделиться</button>
+  </div>
+  <button class="sh-close" id="sh-close" type="button" aria-label="Закрыть">✕</button>
+</dialog>
+
+<div id="toast" class="toast" role="status" hidden></div>
 <script src="app.js" defer></script>
 </body>
 </html>
