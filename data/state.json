@@ -1,0 +1,5614 @@
+{
+ "apps": {
+  "313877526": {
+   "name": "Яндекс Карты",
+   "cat": "Транспорт и путешествия",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/4b/75/ee/4b75ee87-f2e5-9d3f-2cd9-d702c3239e9a/AppIcon-0-0-1x_U007epad-0-1-85-220.png/100x100bb.jpg",
+   "dev": "Direct Cursus Computer Systems Trading",
+   "ru": true,
+   "ver": "32.0.0",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "353127685": {
+   "name": "Альфа-Банк (Оригинал)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "387272416": {
+   "name": "Яндекс Электрички и ЖД билеты",
+   "cat": "Транспорт и путешествия",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/03/75/29/03752962-ad5b-802b-a813-3c9421cda632/AppIcon-0-0-1x_U007epad-0-1-0-0-sRGB-85-220.png/100x100bb.jpg",
+   "dev": "Direct Cursus Computer Systems Trading",
+   "ru": true,
+   "ver": "3.52.0",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "398465290": {
+   "name": "Одноклассники",
+   "cat": "Мессенджеры и соцсети",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "407804998": {
+   "name": "Ozon (Озон)",
+   "cat": "Маркетплейсы и магазины",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/42/0f/97/420f974b-b53f-54ad-e454-5f8c4a710385/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/100x100bb.jpg",
+   "dev": "OZON.ru",
+   "ru": true,
+   "ver": "19.47.0",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "417281773": {
+   "name": "Авито",
+   "cat": "Маркетплейсы и магазины",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "441785419": {
+   "name": "Яндекс Почта",
+   "cat": "Другое",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/e1/84/ab/e184abb0-1424-5ce0-612e-154b9d6bda8f/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/100x100bb.jpg",
+   "dev": "Direct Cursus Computer Systems Trading",
+   "ru": true,
+   "ver": "5.17.1",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "448868000": {
+   "name": "Okko",
+   "cat": "Кино, музыка, книги",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "455652438": {
+   "name": "Тинькофф (Оригинал)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "455705533": {
+   "name": "Иви",
+   "cat": "Кино, музыка, книги",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/12/de/c3/12dec3a8-c7d1-26d1-1de1-f0b27b8304cb/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/100x100bb.jpg",
+   "dev": "Ivi.ru LLC",
+   "ru": true,
+   "ver": "26.12.3",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "472650686": {
+   "name": "Яндекс Go",
+   "cat": "Транспорт и путешествия",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/60/88/4a/60884ab4-5aae-132f-5339-5480175b573b/AppIcon-0-0-1x_U007emarketing-0-6-0-0-85-220.png/100x100bb.jpg",
+   "dev": "Mikromobilnost doo",
+   "ru": true,
+   "ver": "700.171.0",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "474500851": {
+   "name": "Яндекс Навигатор",
+   "cat": "Транспорт и путешествия",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/62/70/7b/62707b58-4d99-5ff5-17e0-d5a91083561c/AppIcon-0-0-1x_U007epad-0-1-85-220.png/100x100bb.jpg",
+   "dev": "Direct Cursus Computer Systems Trading",
+   "ru": true,
+   "ver": "31.9.1",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "477718890": {
+   "name": "Кинопоиск",
+   "cat": "Кино, музыка, книги",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/72/e4/4c/72e44c4e-06bb-0c20-10ee-d01b84b1a3f5/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/100x100bb.jpg",
+   "dev": "Direct Cursus Computer Systems Trading",
+   "ru": true,
+   "ver": "8.75.0",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "481627348": {
+   "name": "2ГИС",
+   "cat": "Транспорт и путешествия",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/d7/b6/ef/d7b6efb0-23d9-3273-46df-55b5e06e65d9/MainAppIcon-0-0-1x_U007epad-0-1-0-85-220.png/100x100bb.jpg",
+   "dev": "LLC \"DoubleGIS\"",
+   "ru": true,
+   "ver": "7.32",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "483693909": {
+   "name": "Яндекс Браузер",
+   "cat": "Другое",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/db/81/7c/db817ce3-0f28-c154-3e91-700df10e02c9/Icon-0-0-1x_U007epad-0-1-0-85-220.png/100x100bb.jpg",
+   "dev": "Direct Cursus Computer Systems Trading",
+   "ru": true,
+   "ver": "26.12.0.3299",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "492224193": {
+   "name": "СберБанк Онлайн (Оригинал)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "502808508": {
+   "name": "АЗС Газпромнефть",
+   "cat": "Транспорт и путешествия",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "502838820": {
+   "name": "HeadHunter",
+   "cat": "Другое",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/f8/91/65/f89165e6-10fb-5f63-8f51-5e6a1059ea9d/AppIcon-0-0-1x_U007epad-0-1-85-220.png/100x100bb.jpg",
+   "dev": "HeadHunter",
+   "ru": true,
+   "ver": "26.46",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "507760450": {
+   "name": "Auto.ru",
+   "cat": "Маркетплейсы и магазины",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/ed/a4/d1/eda4d1b3-d87b-c018-9b48-d70bd13df1fd/AutoRu-AppIcon-0-0-1x_U007epad-0-1-85-220.png/100x100bb.jpg",
+   "dev": "OQTOPY TECHNOLOGY L.L.C",
+   "ru": true,
+   "ver": "26.46.0",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "511310430": {
+   "name": "Почта Mail.ru",
+   "cat": "Мессенджеры и соцсети",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "520797969": {
+   "name": "Яндекс Музыка",
+   "cat": "Кино, музыка, книги",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/2b/8b/83/2b8b8350-fcda-f209-b2e7-716e291e0186/AppIcon-0-0-1x_U007epad-0-1-0-0-sRGB-85-220.png/100x100bb.jpg",
+   "dev": "Direct Cursus Computer Systems Trading",
+   "ru": true,
+   "ver": "8.24",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "531096347": {
+   "name": "Банк Санкт-Петербург (БСПБ)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "552920434": {
+   "name": "S7 Airlines",
+   "cat": "Транспорт и путешествия",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "553266487": {
+   "name": "Яндекс Диск",
+   "cat": "Другое",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/f5/ba/be/f5babe8e-d8eb-0ba5-6033-637f1176be81/AppIconDisk-0-0-1x_U007epad-0-1-sRGB-85-220.png/100x100bb.jpg",
+   "dev": "Direct Cursus Computer Systems Trading",
+   "ru": true,
+   "ver": "6.25.0",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "557857165": {
+   "name": "Райффайзен Банк",
+   "cat": "Банки",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/14/15/8c/14158cb9-5a45-9c8d-147e-81a119984017/raif-icon-0-0-1x_U007epad-0-1-0-0-sRGB-GLES2_U002c0-85-220.png/100x100bb.jpg",
+   "dev": "Raiffeisenbank Russia",
+   "ru": true,
+   "ver": "7.78",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "561683423": {
+   "name": "Битрикс24",
+   "cat": "Другое",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/40/47/3e/40473ebf-efea-c3f3-0049-bac9738911f3/Bitrix24AppIconBubble-0-0-1x_U007epad-0-1-sRGB-85-220.png/100x100bb.jpg",
+   "dev": "Bitrix Inc.",
+   "ru": true,
+   "ver": "5.6.1600",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "564177498": {
+   "name": "ВКонтакте (VK)",
+   "cat": "Мессенджеры и соцсети",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "569251594": {
+   "name": "Билайн",
+   "cat": "Связь и интернет",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/47/ba/70/47ba7008-23be-3aad-cb8a-8cf34bcfa02e/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/100x100bb.jpg",
+   "dev": "PJSC VimpelCom",
+   "ru": true,
+   "ver": "5.52.7",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "570400364": {
+   "name": "Еаптека",
+   "cat": "Здоровье",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "579961527": {
+   "name": "Столото",
+   "cat": "Другое",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "580243869": {
+   "name": "Аэрофлот",
+   "cat": "Транспорт и путешествия",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "584291439": {
+   "name": "Яндекс Переводчик",
+   "cat": "Другое",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/c5/02/d3/c502d315-c428-d71a-969e-788117bcc4b2/AppIcon-0-0-1x_U007epad-0-9-0-0-85-220.png/100x100bb.jpg",
+   "dev": "Direct Cursus Computer Systems Trading",
+   "ru": true,
+   "ver": "26.20.0",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "593427256": {
+   "name": "Примсоцбанк",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "597880187": {
+   "name": "Wildberries",
+   "cat": "Маркетплейсы и магазины",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/34/0b/ed/340bed6d-1002-8798-412c-465dd89d32a9/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/100x100bb.jpg",
+   "dev": "Wildberries OOO",
+   "ru": true,
+   "ver": "7.9.2001",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "598556821": {
+   "name": "Мой Мир",
+   "cat": "Мессенджеры и соцсети",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "685836335": {
+   "name": "Банк Авангард",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "695094274": {
+   "name": "Amediateka",
+   "cat": "Кино, музыка, книги",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/fc/61/fc/fc61fc30-4afe-09de-320c-5b5d91f14598/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/100x100bb.jpg",
+   "dev": "A serial LLC",
+   "ru": true,
+   "ver": "4.65.0",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "696551382": {
+   "name": "Облако Mail",
+   "cat": "Мессенджеры и соцсети",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "700569948": {
+   "name": "Едадил",
+   "cat": "Продукты, еда и доставка",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/fa/e5/d0/fae5d003-9dcb-76ba-d20d-7863b0df12b0/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/100x100bb.jpg",
+   "dev": "Direct Cursus Computer Systems Trading",
+   "ru": true,
+   "ver": "26.49.0",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "719432321": {
+   "name": "Челябинвестбанк (InvestPay)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "771700826": {
+   "name": "Почта России",
+   "cat": "Госсервисы",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/bc/df/e2/bcdfe215-7caf-fdfa-c2ad-29d9961e9fc1/ApplicationIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.jpg",
+   "dev": "Russian Post",
+   "ru": true,
+   "ver": "7.8.7",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "777645417": {
+   "name": "Lamoda",
+   "cat": "Маркетплейсы и магазины",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/e4/e7/45/e4e7450a-cd65-abfa-e048-1993eec26870/AppIcon-0-0-1x_U007epad-0-1-85-220.png/100x100bb.jpg",
+   "dev": "Lamoda",
+   "ru": true,
+   "ver": "5.56.0",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "778681735": {
+   "name": "Мегафон",
+   "cat": "Связь и интернет",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/95/fb/51/95fb516b-eefa-ad40-283a-1b30cf59c731/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/100x100bb.jpg",
+   "dev": "PJSC MegaFon",
+   "ru": true,
+   "ver": "4.68.0",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "783128921": {
+   "name": "Подслушано",
+   "cat": "Мессенджеры и соцсети",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "799358248": {
+   "name": "Дом.ру",
+   "cat": "Связь и интернет",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "871741640": {
+   "name": "Yota",
+   "cat": "Связь и интернет",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "881463973": {
+   "name": "Магнит",
+   "cat": "Продукты, еда и доставка",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/86/af/50/86af504a-e9fc-e223-7ecb-88ba650b45a1/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.jpg",
+   "dev": "ЗАО Тандер",
+   "ru": true,
+   "ver": "8.133.0",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "894649641": {
+   "name": "Додо Пицца",
+   "cat": "Продукты, еда и доставка",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/20/c1/fb/20c1fb33-6e0e-678c-c8a5-d62d295836cf/prod-0-0-1x_U007ephone-0-1-0-85-220.png/100x100bb.jpg",
+   "dev": "Dodo Brands International DMCC",
+   "ru": true,
+   "ver": "26.24.0",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "896111038": {
+   "name": "Вкусно и точка",
+   "cat": "Продукты, еда и доставка",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/11/46/66/11466649-58f3-cf68-fe7f-cd419c952ad5/AppIcon-2-0-0-1x_U007ephone-0-0-0-1-0-0-85-220.png/100x100bb.jpg",
+   "dev": "TEKHNOLOGII-I TOCHKA, OOO",
+   "ru": true,
+   "ver": "15.1.0",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "896354843": {
+   "name": "Лемана Про",
+   "cat": "Маркетплейсы и магазины",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/0e/79/4d/0e794d05-6636-ad13-2741-aeb95c0f17b9/AppIcon-0-0-1x_U007epad-0-1-0-P3-85-220.png/100x100bb.jpg",
+   "dev": "Leroy Merlin",
+   "ru": true,
+   "ver": "6.11.0",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "904606459": {
+   "name": "Rutube Kids",
+   "cat": "Мессенджеры и соцсети",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "918296526": {
+   "name": "Азбука вкуса",
+   "cat": "Продукты, еда и доставка",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/dd/6d/3d/dd6d3df8-69aa-84d1-7a11-42acdb1645e3/AppIcon-0-0-1x_U007ephone-0-1-0-sRGB-85-220.png/100x100bb.jpg",
+   "dev": "Azbuka Vkusa ooo",
+   "ru": true,
+   "ver": "4.77.1",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "933816701": {
+   "name": "Красное&Белое",
+   "cat": "Продукты, еда и доставка",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/05/f0/19/05f01994-0c8c-1818-3892-fc48241643a7/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.jpg",
+   "dev": "ООО \"Килобайт\"",
+   "ru": true,
+   "ver": "3.0.6",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "957324816": {
+   "name": "Яндекс ID",
+   "cat": "Другое",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/0e/ee/9e/0eee9e04-1fd3-f025-6a14-cd7ef34b6b2c/AppIcon-0-0-1x_U007emarketing-0-7-0-85-220.png/100x100bb.jpg",
+   "dev": "Direct Cursus Computer Systems Trading",
+   "ru": true,
+   "ver": "5.11.0",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "959900548": {
+   "name": "АЗС Лукойл",
+   "cat": "Транспорт и путешествия",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "963087214": {
+   "name": "ВсеИнструменты.ру",
+   "cat": "Маркетплейсы и магазины",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/d5/d8/e4/d5d8e4da-e3b5-3cdf-6d86-1589779c11b9/AppIcon-0-0-1x_U007ephone-0-1-0-85-220.png/100x100bb.jpg",
+   "dev": "ВсеИнструменты.ру",
+   "ru": true,
+   "ver": "2.87.3",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "963153237": {
+   "name": "Яндекс Заправки",
+   "cat": "Транспорт и путешествия",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/ac/df/2a/acdf2aa1-2576-04ba-0eef-99bf16e519f4/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.jpg",
+   "dev": "Mikromobilnost doo",
+   "ru": true,
+   "ver": "526.0.0",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "966511294": {
+   "name": "Rutube",
+   "cat": "Мессенджеры и соцсети",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "979116495": {
+   "name": "Почта Банк (Оригинал)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1010648429": {
+   "name": "T2",
+   "cat": "Связь и интернет",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/02/79/be/0279be5f-867b-25a9-5847-c137093b82ea/AppIcon-0-0-1x_U007emarketing-0-6-0-85-220.png/100x100bb.jpg",
+   "dev": "T2 MOBILE, LLC",
+   "ru": true,
+   "ver": "6.55.0",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1016489154": {
+   "name": "Юла",
+   "cat": "Маркетплейсы и магазины",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1020247568": {
+   "name": "Яндекс Недвижимость",
+   "cat": "Другое",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/9d/c7/43/9dc74340-e5ec-dcb0-942c-8ae8a19c2d8b/AppIcon-0-0-1x_U007emarketing-0-8-0-0-85-220.png/100x100bb.jpg",
+   "dev": "Direct Cursus Computer Systems Trading",
+   "ru": true,
+   "ver": "7.18",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1033882791": {
+   "name": "БКС",
+   "cat": "Инвестиции и страхование",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1039418352": {
+   "name": "АльфаСтрахование",
+   "cat": "Инвестиции и страхование",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1041008044": {
+   "name": "Яндекс Погода",
+   "cat": "Другое",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/a7/09/09/a7090946-cd8c-b0ce-9759-5dad38a637ae/AppIcon-0-0-1x_U007ephone-0-1-0-0-85-220.png/100x100bb.jpg",
+   "dev": "Direct Cursus Computer Systems Trading",
+   "ru": true,
+   "ver": "26.12.10",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1050704155": {
+   "name": "Яндекс",
+   "cat": "Другое",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/4c/15/77/4c157789-8138-22e3-082b-2449ec2a65d7/YandexAppIcon-0-0-1x_U007epad-0-11-0-85-220.png/100x100bb.jpg",
+   "dev": "Direct Cursus Computer Systems Trading",
+   "ru": true,
+   "ver": "26.12.0.3303",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1052681694": {
+   "name": "Перекресток",
+   "cat": "Продукты, еда и доставка",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/64/4c/11/644c11dd-6b20-489a-6b92-a2b5e0fe9735/AppIcon-0-0-1x_U007ephone-0-1-0-85-220.png/100x100bb.jpg",
+   "dev": "X5 Retail Group",
+   "ru": true,
+   "ver": "4.4.1",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1053139327": {
+   "name": "Яндекс Клавиатура",
+   "cat": "Другое",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/12/14/de/1214de99-6009-5e47-d549-f1f7e1a745a4/AppIcon-0-0-1x_U007ephone-0-6-0-85-220.png/100x100bb.jpg",
+   "dev": "Direct Cursus Computer Systems Trading",
+   "ru": true,
+   "ver": "26.20.1",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1053164084": {
+   "name": "НТВ-Плюс",
+   "cat": "Кино, музыка, книги",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1054372220": {
+   "name": "ВК Музыка (VK Музыка)",
+   "cat": "Мессенджеры и соцсети",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1062550132": {
+   "name": "Кион Музыка",
+   "cat": "Кино, музыка, книги",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/c4/95/ea/c495ea50-a820-1dbe-ade1-89e207d9694e/RUAppIcon-0-0-1x_U007emarketing-0-8-0-sRGB-85-220.png/100x100bb.jpg",
+   "dev": "Mobile TeleSystems Public Joint Stock Company",
+   "ru": true,
+   "ver": "9.85.0",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1068124428": {
+   "name": "Шереметьево",
+   "cat": "Транспорт и путешествия",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1069871095": {
+   "name": "Мой МТС",
+   "cat": "Связь и интернет",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/e7/a8/54/e7a85421-75fc-5028-43d5-c2b32b0df874/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/100x100bb.jpg",
+   "dev": "Mobile TeleSystems Public Joint Stock Company",
+   "ru": true,
+   "ver": "6.82.0",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1074266177": {
+   "name": "Rostic's",
+   "cat": "Продукты, еда и доставка",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/54/ef/54/54ef54bc-914d-4703-7aed-6c287b3dbf47/AppIcon-0-0-1x_U007epad-0-1-85-220.png/100x100bb.jpg",
+   "dev": "Unirest Technologies LLC",
+   "ru": true,
+   "ver": "11.11.0",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1078986931": {
+   "name": "Яндекс Еда",
+   "cat": "Продукты, еда и доставка",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/19/ca/b7/19cab7ce-b0b4-67af-0a78-07ccb930c23d/AppIcon-0-0-1x_U007ephone-0-1-0-0-85-220.png/100x100bb.jpg",
+   "dev": "Mikromobilnost doo",
+   "ru": true,
+   "ver": "26.46.0",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1081336048": {
+   "name": "Спортмастер",
+   "cat": "Маркетплейсы и магазины",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/46/14/81/461481d6-992d-80e5-a441-0f29a7b51ada/AppIcon-0-0-1x_U007ephone-0-1-0-85-220.png/100x100bb.jpg",
+   "dev": "ООО \"Спортмастер\"",
+   "ru": true,
+   "ver": "4.105.0",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1083085558": {
+   "name": "Банк Ренессанс",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1087812169": {
+   "name": "О'Кей",
+   "cat": "Продукты, еда и доставка",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/16/97/e5/1697e579-923b-24e2-2194-ac07f3ac6109/AppIcon-0-0-1x_U007emarketing-0-7-0-85-220.png/100x100bb.jpg",
+   "dev": "ООО \"О'КЕЙ\"",
+   "ru": true,
+   "ver": "4.36.2",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1089560311": {
+   "name": "ЦУМ",
+   "cat": "Маркетплейсы и магазины",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/91/74/b2/9174b2fb-48b1-7ee4-45b9-1493b4bfb3ca/AppIcon-0-0-1x_U007emarketing-0-8-0-sRGB-85-220.png/100x100bb.jpg",
+   "dev": "Tsum",
+   "ru": true,
+   "ver": "5.21",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1093863903": {
+   "name": "Авиакомпания Победа",
+   "cat": "Транспорт и путешествия",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1114726642": {
+   "name": "Metro",
+   "cat": "Продукты, еда и доставка",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/e8/2d/47/e82d47b4-7cb7-2335-768a-bed56c1b1b38/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.jpg",
+   "dev": "METRO Cash and Carry, OOO",
+   "ru": true,
+   "ver": "7.9.0",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1117521209": {
+   "name": "Сицилия",
+   "cat": "Продукты, еда и доставка",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/41/f2/a9/41f2a956-d2dc-8f3f-5478-db01027e4b21/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/100x100bb.jpg",
+   "dev": "Сицилия",
+   "ru": true,
+   "ver": "26.11.1",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1117817509": {
+   "name": "Россельхозбанк (Оригинал)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1119361771": {
+   "name": "Яндекс Афиша",
+   "cat": "Кино, музыка, книги",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/5c/56/07/5c5607e5-d718-cb51-7bb8-e7b1a1862f3b/AppIcon-prod-0-0-1x_U007ephone-0-1-0-sRGB-85-220.png/100x100bb.jpg",
+   "dev": "Direct Cursus Computer Systems Trading",
+   "ru": true,
+   "ver": "3.79.1",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1121518319": {
+   "name": "Мой Дом-Электронный Город",
+   "cat": "Госсервисы",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/33/db/13/33db1300-9d46-4c76-8078-e388b45310c8/AppIcon_NTK-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.jpg",
+   "dev": "NOVOTELECOM OOO",
+   "ru": true,
+   "ver": "9.1.5",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1124487701": {
+   "name": "Яндекс Мессенджер",
+   "cat": "Мессенджеры и соцсети",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1127606875": {
+   "name": "Hoff",
+   "cat": "Маркетплейсы и магазины",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/d6/b6/96/d6b6965f-cdb7-0b0e-6457-1168c49b7c7e/AppIcon-NY26-27-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.jpg",
+   "dev": "Hoff",
+   "ru": true,
+   "ver": "9.207.0",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1128315486": {
+   "name": "AmoCRM",
+   "cat": "Другое",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/95/d8/55/95d85550-b9a4-3e8e-bf2a-425810058beb/AmoCRMAppIcon-0-0-1x_U007ephone-0-1-0-sRGB-85-220.png/100x100bb.jpg",
+   "dev": "amoCRM",
+   "ru": true,
+   "ver": "2.13.34",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1146857772": {
+   "name": "Альфа-Капитал (Альфа-Капитал. Инвестиции)",
+   "cat": "Инвестиции и страхование",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1149268260": {
+   "name": "К врачу",
+   "cat": "Здоровье",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1154436683": {
+   "name": "Золотое Яблоко",
+   "cat": "Маркетплейсы и магазины",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/3e/40/92/3e4092ee-8449-7b63-24e4-f2558bd65ed8/AppIcon-0-0-1x_U007ephone-0-11-0-85-220.png/100x100bb.jpg",
+   "dev": "Парфюмерный супермаркет «Золотое Яблоко»",
+   "ru": true,
+   "ver": "6.22.1",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1156838088": {
+   "name": "Лэтуаль",
+   "cat": "Маркетплейсы и магазины",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/f1/69/99/f1699933-e0e3-e29a-a44f-7094d37c3890/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/100x100bb.jpg",
+   "dev": "ALKOR & CO LLC",
+   "ru": true,
+   "ver": "2.67.0",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1182936894": {
+   "name": "Центр-Инвест Заявка на кредит",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1184367593": {
+   "name": "МТС Банк",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1195015982": {
+   "name": "РЖД Пассажирам",
+   "cat": "Транспорт и путешествия",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1200838800": {
+   "name": "24ТВ",
+   "cat": "Кино, музыка, книги",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/48/61/ce/4861cee6-ef8c-6d7e-9489-645558739964/AppIcon-0-0-1x_U007emarketing-0-6-0-sRGB-85-220.png/100x100bb.jpg",
+   "dev": "24H.TV",
+   "ru": true,
+   "ver": "3.3.71",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1202653519": {
+   "name": "Пенсионный Фонд России (СФР)",
+   "cat": "Госсервисы",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1208055056": {
+   "name": "Совкомбанк (Оригинал)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1212049348": {
+   "name": "Сбер Заправить авто",
+   "cat": "Транспорт и путешествия",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1222500908": {
+   "name": "Налоги ИП",
+   "cat": "Госсервисы",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/94/80/3b/94803b35-d966-93bf-c17a-58e9890b24c4/AppIcon-Release-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.jpg",
+   "dev": "ГНИВЦ, АО",
+   "ru": true,
+   "ver": "1.87.2",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1226994609": {
+   "name": "Цифра банк",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1237660125": {
+   "name": "ДОМ.РФ Аренда жилья",
+   "cat": "Другое",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1241282589": {
+   "name": "ВСК Страхование",
+   "cat": "Инвестиции и страхование",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1246154462": {
+   "name": "Петрович",
+   "cat": "Маркетплейсы и магазины",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/2d/67/5d/2d675dd4-fa1c-6ac6-4744-e09aa5463262/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/100x100bb.jpg",
+   "dev": "ООО \"СТД Петрович\"",
+   "ru": true,
+   "ver": "2.19",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1257821028": {
+   "name": "Бургер Кинг",
+   "cat": "Продукты, еда и доставка",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/1d/44/d9/1d44d9cf-587f-aeee-3fc1-a00e14dd062d/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.jpg",
+   "dev": "Бургер Кинг Россия",
+   "ru": true,
+   "ver": "11.14.0",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1264479292": {
+   "name": "Ак Барс Онлайн",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1269267649": {
+   "name": "Авто Финанс Банк",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1286819946": {
+   "name": "Налоги ФЛ",
+   "cat": "Госсервисы",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/4f/32/42/4f3242ca-9efd-473b-a5de-d84d0b53c3c8/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/100x100bb.jpg",
+   "dev": "ГНИВЦ, АО",
+   "ru": true,
+   "ver": "1.91",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1291823741": {
+   "name": "Челябинвестбанк (МУП ПОВВ)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1294366633": {
+   "name": "Wink",
+   "cat": "Кино, музыка, книги",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/70/25/38/702538c8-30fc-4e0b-2bde-e57a61fa9d9b/AppIcon-0-0-1x_U007epad-0-1-85-220.png/100x100bb.jpg",
+   "dev": "RESTRIM MEDIA, OOO",
+   "ru": true,
+   "ver": "2026.23.1",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1295021523": {
+   "name": "Райффайзен Бизнес",
+   "cat": "Банки",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/a3/04/02/a3040251-3a3d-0734-313e-8ed63718fdc8/AppIcon-0-0-1x_U007ephone-0-1-0-85-220.png/100x100bb.jpg",
+   "dev": "Raiffeisenbank Russia",
+   "ru": true,
+   "ver": "4.97.6",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1296603934": {
+   "name": "Мой ЗСД",
+   "cat": "Транспорт и путешествия",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/27/7f/10/277f1035-ebc2-7a31-55e1-4bab4529c438/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/100x100bb.jpg",
+   "dev": "Erekhinskiy Maxim",
+   "ru": true,
+   "ver": "4.3.3",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1329931637": {
+   "name": "М.Видео",
+   "cat": "Маркетплейсы и магазины",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/4e/2a/b3/4e2ab3ce-616f-474a-a0d1-e65234411807/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/100x100bb.jpg",
+   "dev": "MVideo",
+   "ru": true,
+   "ver": "3.137.0",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1334187043": {
+   "name": "Premier",
+   "cat": "Кино, музыка, книги",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1343242452": {
+   "name": "Дзен",
+   "cat": "Мессенджеры и соцсети",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1349402658": {
+   "name": "Lovit",
+   "cat": "Маркетплейсы и магазины",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1352346712": {
+   "name": "Юрент",
+   "cat": "Транспорт и путешествия",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/cf/9f/c3/cf9fc35d-435a-7570-e3fc-f9d8428a261c/UrentSweaterApplicationIcon-0-0-1x_U007ephone-0-0-0-1-0-0-sRGB-85-220.png/100x100bb.jpg",
+   "dev": "Urent",
+   "ru": true,
+   "ver": "2.10.0",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1352895878": {
+   "name": "Бристоль",
+   "cat": "Продукты, еда и доставка",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/ae/a5/03/aea50395-1402-ee84-7db7-c9a6f7840903/prodAppIcon-0-0-1x_U007epad-0-1-0-85-220.jpeg/100x100bb.jpg",
+   "dev": "ALBION-2002",
+   "ru": true,
+   "ver": "9.0.9",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1367959794": {
+   "name": "Госуслуги",
+   "cat": "Госсервисы",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/d3/5b/49/d35b496d-6398-4c74-12fd-e6694dd70c1e/AppIcon-0-1x_U007epad-0-1-85-220-0.png/100x100bb.jpg",
+   "dev": "Минкомсвязь РФ",
+   "ru": true,
+   "ver": "28.0.1",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1369890634": {
+   "name": "Яндекс Маркет",
+   "cat": "Маркетплейсы и магазины",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/b3/73/fe/b373fe7f-887f-b4dd-73b4-35e4e61a57ab/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/100x100bb.jpg",
+   "dev": "Mikromobilnost doo",
+   "ru": true,
+   "ver": "2026.48.9",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1384376966": {
+   "name": "СДЭК",
+   "cat": "Транспорт и путешествия",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/5c/9a/e3/5c9ae38e-431a-ddf4-982b-910e8935b79a/app-0-0-1x_U007ephone-0-1-0-sRGB-GLES2_U002c0-85-220.png/100x100bb.jpg",
+   "dev": "СДЭК Глобал",
+   "ru": true,
+   "ver": "5.17.0",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1384472881": {
+   "name": "БКС (Инвестиции 101)",
+   "cat": "Инвестиции и страхование",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1398801304": {
+   "name": "Челябинвестбанк (Город 74)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1400723804": {
+   "name": "Честный знак",
+   "cat": "Госсервисы",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/af/9a/4a/af9a4a6d-a1be-9dc5-9c3c-af08c17160e3/AppIcon-0-0-1x_U007ephone-0-1-0-85-220.jpeg/100x100bb.jpg",
+   "dev": "Markirovka",
+   "ru": true,
+   "ver": "4.80.1",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1401500803": {
+   "name": "Самокат",
+   "cat": "Продукты, еда и доставка",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/cc/54/06/cc5406bf-8db5-ac14-a125-ebd07e07a172/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/100x100bb.jpg",
+   "dev": "RSA Ltd",
+   "ru": true,
+   "ver": "4.26.1",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1402487076": {
+   "name": "Челябинвестбанк Бизнес (Инвест-Бизнес Онлайн)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1411447398": {
+   "name": "Дикси",
+   "cat": "Продукты, еда и доставка",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/5b/4a/4d/5b4a4def-379c-0a13-afdc-f99e740e0839/AppIcon-main-0-0-1x_U007emarketing-0-11-0-85-220.png/100x100bb.jpg",
+   "dev": "DIXY",
+   "ru": true,
+   "ver": "4.19.0+1241",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1418412616": {
+   "name": "Whoosh",
+   "cat": "Транспорт и путешествия",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/8c/2c/c2/8c2cc2b4-91fc-12a3-c20e-6a8907130990/appIcon-0-0-1x_U007ephone-0-1-85-220.png/100x100bb.jpg",
+   "dev": "Whoosh Ltd.",
+   "ru": true,
+   "ver": "4.3.0",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1428483930": {
+   "name": "ББР Онлайн",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1432315456": {
+   "name": "Система Город Оренбург (ОФИС.Mobile)",
+   "cat": "Госсервисы",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1435000710": {
+   "name": "Иль Де Боте",
+   "cat": "Маркетплейсы и магазины",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/9f/7d/89/9f7d89f5-72a2-b6a5-50f7-d41f621868ca/AppIcon-0-0-1x_U007ephone-0-1-0-85-220.png/100x100bb.jpg",
+   "dev": "ILE DE BEAUTE, AO",
+   "ru": true,
+   "ver": "3.0.103",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1435905858": {
+   "name": "Лента",
+   "cat": "Продукты, еда и доставка",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1437192340": {
+   "name": "Атол (QR-Bonus)",
+   "cat": "Другое",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple113/v4/9c/72/be/9c72bed0-37ad-d4d0-3eeb-d653279724e1/AppIcon-0-1x_U007emarketing-0-0-GLES2_U002c0-512MB-sRGB-0-0-0-85-220-0-0-0-10.png/100x100bb.jpg",
+   "dev": "Alexander Bolshakov",
+   "ru": true,
+   "ver": "1.3",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1437243949": {
+   "name": "Солид Банк (СолидБанк.Переводы)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1437518854": {
+   "name": "Мой налог",
+   "cat": "Госсервисы",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/62/e5/6f/62e56f14-f419-82df-930c-772a1f038d2c/AppIcon-0-1x_U007emarketing-0-8-0-sRGB-85-220-0.jpeg/100x100bb.jpg",
+   "dev": "ГНИВЦ, АО",
+   "ru": true,
+   "ver": "4.10.2",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1438092935": {
+   "name": "РН-Карт",
+   "cat": "Транспорт и путешествия",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1438554015": {
+   "name": "Привет Мир (Привет!)",
+   "cat": "Платежи и кошельки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1438856489": {
+   "name": "Мегамаркет",
+   "cat": "Маркетплейсы и магазины",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/2d/10/a9/2d10a9a8-b5c8-b824-bfb6-ecbc51162f0b/AppIcon-0-0-1x_U007ephone-0-1-0-sRGB-85-220.png/100x100bb.jpg",
+   "dev": "MARKETPLACE LLC",
+   "ru": true,
+   "ver": "3.80",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1440581696": {
+   "name": "Банк Санкт-Петербург Бизнес",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1440976872": {
+   "name": "Синара Банк",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1441659687": {
+   "name": "ВК Мессенджер (VK Messenger)",
+   "cat": "Мессенджеры и соцсети",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1444328363": {
+   "name": "Детский мир",
+   "cat": "Маркетплейсы и магазины",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/23/54/23/23542311-bde9-afce-c48a-9e245c10d72c/AppIconRu-0-0-1x_U007ephone-0-1-85-220.png/100x100bb.jpg",
+   "dev": "DM LLC",
+   "ru": true,
+   "ver": "25.1.0",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1446878085": {
+   "name": "Аптека Апрель",
+   "cat": "Здоровье",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/13/ce/0e/13ce0ed4-b617-68f8-e035-d82d2f5c8a88/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/100x100bb.jpg",
+   "dev": "ООО «Семейная аптека «Апрель»",
+   "ru": true,
+   "ver": "3.37.1",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1449742070": {
+   "name": "Атол Плюс",
+   "cat": "Другое",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple116/v4/58/1b/e4/581be47d-efd5-6243-a0ad-5e57b8d90a09/AppIcon-0-0-1x_U007emarketing-0-7-0-0-85-220.png/100x100bb.jpg",
+   "dev": "Alexander Bolshakov",
+   "ru": true,
+   "ver": "2.8.8",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1451514669": {
+   "name": "Уралсиб (Deliver-ЭТН)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1451612172": {
+   "name": "Кион",
+   "cat": "Кино, музыка, книги",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/b3/e8/67/b3e867aa-eadc-5184-b678-d8ead793b64b/AppIcon_Release-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/100x100bb.jpg",
+   "dev": "Mobile TeleSystems Public Joint Stock Company",
+   "ru": true,
+   "ver": "5.25.1(21092124)",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1454511432": {
+   "name": "Банк Хлынов",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1459096573": {
+   "name": "ВК Workspace (VK Teams)",
+   "cat": "Мессенджеры и соцсети",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1460007771": {
+   "name": "FixPrice",
+   "cat": "Маркетплейсы и магазины",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/bd/60/1c/bd601cf9-9001-3e85-1134-71f424833b2f/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/100x100bb.jpg",
+   "dev": "FixPrice Russia",
+   "ru": true,
+   "ver": "4.32.0",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1467153357": {
+   "name": "Квартплата+",
+   "cat": "Другое",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/81/83/22/818322eb-8e78-a114-64a8-500adc0e59fd/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.jpg",
+   "dev": "BILLINGOVYI CENTER",
+   "ru": true,
+   "ver": "2609.0.0",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1467701468": {
+   "name": "Авито (Аукцион Au.ru)",
+   "cat": "Маркетплейсы и магазины",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1467719381": {
+   "name": "Маруся",
+   "cat": "Мессенджеры и соцсети",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1470393181": {
+   "name": "Пикабу",
+   "cat": "Мессенджеры и соцсети",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1474384585": {
+   "name": "Restore",
+   "cat": "Маркетплейсы и магазины",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/52/3f/d9/523fd9e0-a333-b1ca-7f11-dc86c52406ef/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/100x100bb.jpg",
+   "dev": "LLC reStore",
+   "ru": true,
+   "ver": "7.2.3",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1477603193": {
+   "name": "Haraba",
+   "cat": "Маркетплейсы и магазины",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1478264893": {
+   "name": "ВСК Аукцион",
+   "cat": "Инвестиции и страхование",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1479195238": {
+   "name": "Центр-Инвест Мобильный банк",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1480827353": {
+   "name": "Банк Санкт-Петербург (БСПБ 2022)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1481827466": {
+   "name": "МСТ Татнефть",
+   "cat": "Транспорт и путешествия",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1482920931": {
+   "name": "O'Stin",
+   "cat": "Маркетплейсы и магазины",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/08/5e/33/085e33f6-f8a0-dfcc-ee20-99a35054ffd0/AppIcon-0-0-1x_U007ephone-0-1-0-85-220.png/100x100bb.jpg",
+   "dev": "OSTIN, OOO",
+   "ru": true,
+   "ver": "1.102.0",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1484380810": {
+   "name": "Банк Русский Стандарт Телемед",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1497865709": {
+   "name": "Автодор",
+   "cat": "Транспорт и путешествия",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1497875223": {
+   "name": "Kari",
+   "cat": "Маркетплейсы и магазины",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/c1/b6/ce/c1b6ce7b-0853-ba8b-e06f-07ffb00d58c5/default-1x_U007ephone-0-1-0-85-220-0.png/100x100bb.jpg",
+   "dev": "KARI OOO",
+   "ru": true,
+   "ver": "1.61.2",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1504330345": {
+   "name": "Витрина ТВ",
+   "cat": "Кино, музыка, книги",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1511897367": {
+   "name": "Автотека",
+   "cat": "Маркетплейсы и магазины",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1513175603": {
+   "name": "Яндекс Чаевые",
+   "cat": "Платежи и кошельки",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/50/ac/6e/50ac6e72-c4c3-3fd7-6c26-d88575791766/AppIcon-0-0-1x_U007emarketing-0-6-0-85-220.png/100x100bb.jpg",
+   "dev": "Yandex LLC",
+   "ru": true,
+   "ver": "3.0.11",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1514207975": {
+   "name": "АЗС Татнефть",
+   "cat": "Транспорт и путешествия",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1515819287": {
+   "name": "Яндекс Лавка",
+   "cat": "Продукты, еда и доставка",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/91/ad/10/91ad10cb-320a-18e4-d462-a2af199b9e0f/AppIcon-0-0-1x_U007ephone-0-1-0-0-85-220.png/100x100bb.jpg",
+   "dev": "Mikromobilnost doo",
+   "ru": true,
+   "ver": "2.48.0",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1516448015": {
+   "name": "Госуслуги Решаем вместе",
+   "cat": "Госсервисы",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/06/9f/33/069f3305-650a-9631-b2e4-bcc9f720fcf7/AppIcon-0-0-1x_U007ephone-0-0-0-1-0-0-85-220.png/100x100bb.jpg",
+   "dev": "Минкомсвязь РФ",
+   "ru": true,
+   "ver": "3.1.0",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1516785397": {
+   "name": "IDpay",
+   "cat": "Платежи и кошельки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1519754362": {
+   "name": "Челябинвестбанк (InvestPay 2.0)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1523861947": {
+   "name": "Аверс Онлайн 2.0",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1524746044": {
+   "name": "Солид Банк (SolidPAY)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1526501534": {
+   "name": "Смотрим",
+   "cat": "Кино, музыка, книги",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/40/95/57/4095571c-af8f-3920-b7d3-003b45380c01/AppIcon-0-0-1x_U007epad-0-1-85-220.png/100x100bb.jpg",
+   "dev": "CONTENT LINE AUDIO AND VIDEO TRADING L.L.C",
+   "ru": true,
+   "ver": "26.50",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1527737302": {
+   "name": "Яндекс Телемост",
+   "cat": "Мессенджеры и соцсети",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/cc/59/de/cc59ded4-eea7-fce4-7609-8bf1ecb4be75/Telemost-0-0-1x_U007epad-0-1-0-85-220.png/100x100bb.jpg",
+   "dev": "Direct Cursus Computer Systems Trading",
+   "ru": true,
+   "ver": "3.43.0",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1528939760": {
+   "name": "Ситилинк",
+   "cat": "Маркетплейсы и магазины",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/71/14/2f/71142f57-de65-4646-1f99-0e0599fdcd97/AppIcon-0-0-1x_U007ephone-0-1-0-85-220.png/100x100bb.jpg",
+   "dev": "CITILINK, LLC",
+   "ru": true,
+   "ver": "2.4.3",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1531713996": {
+   "name": "Холодильник.ру",
+   "cat": "Маркетплейсы и магазины",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/18/d9/29/18d92965-cd27-699a-0c29-52be038f38c4/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/100x100bb.jpg",
+   "dev": "HOLODILNIK.RU",
+   "ru": true,
+   "ver": "9.18.1",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1535767566": {
+   "name": "ЮMoney",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1535791151": {
+   "name": "Ozon Пункт",
+   "cat": "Маркетплейсы и магазины",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/df/de/3b/dfde3b81-f16d-eb82-91e2-da02e5e25d71/AppIcon-0-0-1x_U007epad-0-1-sRGB-85-220.png/100x100bb.jpg",
+   "dev": "OZON.ru",
+   "ru": true,
+   "ver": "3.68.0",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1537760789": {
+   "name": "Эльдорадо",
+   "cat": "Маркетплейсы и магазины",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/d5/ea/b7/d5eab7de-eb59-a1df-0765-b083bd9fb992/AppIcon-0-0-1x_U007ephone-0-1-0-sRGB-85-220.png/100x100bb.jpg",
+   "dev": "MVideo",
+   "ru": true,
+   "ver": "1.73.2",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1538601072": {
+   "name": "Invitro",
+   "cat": "Здоровье",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/60/7b/bf/607bbf87-f3ef-93e8-3222-36a6b8c231e3/AppIcon-0-0-1x_U007ephone-0-1-0-85-220.jpeg/100x100bb.jpg",
+   "dev": "INVITRO Laboratory",
+   "ru": true,
+   "ver": "3.15.0",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1545163483": {
+   "name": "Челябинвестбанк (ЧТЗ Онлайн)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1550919685": {
+   "name": "Юг-Инвестбанк Бизнес",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1551309048": {
+   "name": "Кубань Кредит Бизнес",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1553926438": {
+   "name": "Аверс Бизнес",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1554070820": {
+   "name": "Кубань Кредит QRpay",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1555864470": {
+   "name": "Транспортная карта Алга",
+   "cat": "Транспорт и путешествия",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1557442849": {
+   "name": "Райффайзен Инвестиции",
+   "cat": "Инвестиции и страхование",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/15/1c/e0/151ce00d-8994-3e81-b87b-2240bab69613/AppIcon-0-0-1x_U007ephone-0-11-0-85-220.png/100x100bb.jpg",
+   "dev": "Raiffeisenbank Russia",
+   "ru": true,
+   "ver": "7.48",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1561321728": {
+   "name": "CloudTips",
+   "cat": "Платежи и кошельки",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/e6/7c/59/e67c59d1-1a45-3a8e-07d1-93678d0c2b9b/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/100x100bb.jpg",
+   "dev": "CloudPayments LLC",
+   "ru": true,
+   "ver": "2.40",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1563137117": {
+   "name": "Банк Ставр",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1563419339": {
+   "name": "ВК Почта (VK Mail)",
+   "cat": "Мессенджеры и соцсети",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1566096745": {
+   "name": "Госключ",
+   "cat": "Госсервисы",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a5/2d/69/a52d692c-7b26-4b1a-2402-db3ae4f18d3a/AppIcon-0-0-1x_U007epad-0-1-85-220.png/100x100bb.jpg",
+   "dev": "Минкомсвязь РФ",
+   "ru": true,
+   "ver": "2.24.0",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1566122910": {
+   "name": "Ашан",
+   "cat": "Продукты, еда и доставка",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/2c/22/1c/2c221c7f-beed-79ca-e9b1-ede2eb1447f2/AppIcon-1x_U007emarketing-0-8-0-85-220-0.png/100x100bb.jpg",
+   "dev": "АШАН Россия",
+   "ru": true,
+   "ver": "4.1.3",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1567511367": {
+   "name": "Госуслуги Авто",
+   "cat": "Госсервисы",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/e4/73/d8/e473d8b8-6cca-e8c8-9711-c3dcb9fb8fd4/appIconStandart-0-0-1x_U007emarketing-0-11-0-85-220.png/100x100bb.jpg",
+   "dev": "Минкомсвязь РФ",
+   "ru": true,
+   "ver": "12.0.2",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1570303634": {
+   "name": "Россельхозбанк ЦОС",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1573601724": {
+   "name": "ББР Онлайн",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1574648369": {
+   "name": "СБПэй Система Быстрых Платежей",
+   "cat": "Платежи и кошельки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1575375696": {
+   "name": "Лукойл для бизнеса",
+   "cat": "Транспорт и путешествия",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1576058453": {
+   "name": "Gloria Jeans",
+   "cat": "Маркетплейсы и магазины",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/3a/a4/28/3aa42834-3df7-2d61-7b4a-e9897ac02a53/AppIcon-0-0-1x_U007emarketing-0-7-0-85-220.png/100x100bb.jpg",
+   "dev": "Gloria Jeans Corporation",
+   "ru": true,
+   "ver": "4.0.0",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1581753846": {
+   "name": "Алкотека",
+   "cat": "Продукты, еда и доставка",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/81/d6/64/81d664c7-3d78-2c63-de0a-3d548aee83b8/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.jpg",
+   "dev": "ООО \"Февраль\"",
+   "ru": true,
+   "ver": "3.6.27",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1581979387": {
+   "name": "Госуслуги Культура",
+   "cat": "Госсервисы",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/d5/30/ee/d530ee1e-11e2-5007-1444-1cda5006774a/AppIcon-1x_U007ephone-0-1-85-220-0.png/100x100bb.jpg",
+   "dev": "Минкомсвязь РФ",
+   "ru": true,
+   "ver": "2.33.0",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1582170163": {
+   "name": "Челябинвестбанк (Регион+)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1582641552": {
+   "name": "БКС (Мои инвестиции UPB)",
+   "cat": "Инвестиции и страхование",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1582810683": {
+   "name": "Яндекс Дом с Алисой",
+   "cat": "Другое",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/34/44/76/34447629-3661-ffa0-3a3f-465e0d204dec/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/100x100bb.jpg",
+   "dev": "Direct Cursus Computer Systems Trading",
+   "ru": true,
+   "ver": "126.24.1525100",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1584831916": {
+   "name": "СберСтрахование",
+   "cat": "Инвестиции и страхование",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1585796093": {
+   "name": "Финуслуги",
+   "cat": "Инвестиции и страхование",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1586976311": {
+   "name": "Татнефть Сотрудник",
+   "cat": "Транспорт и путешествия",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1591602076": {
+   "name": "МедТочка",
+   "cat": "Банки",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/01/b8/ca/01b8ca1e-14fb-c221-d7e8-46700f134741/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.jpg",
+   "dev": "LLC MEDROCKET",
+   "ru": true,
+   "ver": "2.91.2",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1604205783": {
+   "name": "Чижик",
+   "cat": "Продукты, еда и доставка",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/68/e1/b5/68e1b5ac-f918-af2f-bcf1-457f85b1e789/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.jpg",
+   "dev": "X5 Retail Group",
+   "ru": true,
+   "ver": "2.5.0",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1616550510": {
+   "name": "Госуслуги Дом",
+   "cat": "Госсервисы",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/88/52/0a/88520ab8-3865-c590-a7a5-67c815888497/icon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.jpg",
+   "dev": "Оператор информационной системы",
+   "ru": true,
+   "ver": "5.1.0",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1619776260": {
+   "name": "Сбер Умный дом (Салют! Умный дом)",
+   "cat": "Другое",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1619978403": {
+   "name": "Boosty",
+   "cat": "Мессенджеры и соцсети",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/ac/ef/2a/acef2a42-8c14-d688-6c9a-d3ba817a0875/Boosty_Logo-0-0-1x_U007epad-0-1-85-220.png/100x100bb.jpg",
+   "dev": "Zaya Solutions Limited",
+   "ru": true,
+   "ver": "3.33",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1621707689": {
+   "name": "ВТБ (Прайм баланс Юником)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1621754282": {
+   "name": "РЖЗ 174",
+   "cat": "Другое",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1622348767": {
+   "name": "Банк ДОМ.РФ",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1622633822": {
+   "name": "Пятерочка",
+   "cat": "Продукты, еда и доставка",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/71/17/05/71170552-c5bd-1a3d-b549-dc7261fc6cbf/AppIcon-0-0-1x_U007ephone-0-1-0-85-220.png/100x100bb.jpg",
+   "dev": "Пятёрочка",
+   "ru": true,
+   "ver": "4.5.0",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1624747850": {
+   "name": "Торги АСВ",
+   "cat": "Инвестиции и страхование",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1624895766": {
+   "name": "ВТБ Бизнес (Орбита Центр-Бизнес Лайт)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1626988399": {
+   "name": "Совкомбанк (ВсеКарты MDS)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1629869891": {
+   "name": "Ozon Банк",
+   "cat": "Банки",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/41/01/75/41017552-195d-ca9f-d8e7-fecc61a4c62a/AppIconBank-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.jpg",
+   "dev": "OZON MARKETPLEIS KAZAKHSTAN, TOO",
+   "ru": true,
+   "ver": "19.27.0",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1631810724": {
+   "name": "СберБанк Онлайн (СБОЛ)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1631881739": {
+   "name": "ВТБ Инвестиции (Орбита)",
+   "cat": "Инвестиции и страхование",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1631974915": {
+   "name": "Центр-Инвест Бизнес",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1631986876": {
+   "name": "УБРиР (UB Финанс)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1632443454": {
+   "name": "Яндекс Путешествия",
+   "cat": "Транспорт и путешествия",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/3e/2a/cf/3e2acfa8-13c6-4e9c-71a4-dfd4904c6b84/AppIcon-0-0-1x_U007ephone-0-1-85-220.jpeg/100x100bb.jpg",
+   "dev": "Direct Cursus Computer Systems Trading",
+   "ru": true,
+   "ver": "2.33.0",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1633409806": {
+   "name": "Альфа-Банк (Деньги пришли)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1633410383": {
+   "name": "Банк 131. Цифровая подпись",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1634033712": {
+   "name": "Центральная ППК",
+   "cat": "Транспорт и путешествия",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1634185342": {
+   "name": "Альфа-Бизнес (Просто Бизнес)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1634422317": {
+   "name": "Яндекс Пэй",
+   "cat": "Платежи и кошельки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1634765737": {
+   "name": "Every Lounge (EVERY)",
+   "cat": "Транспорт и путешествия",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1640213769": {
+   "name": "Zarina",
+   "cat": "Маркетплейсы и магазины",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/7c/ab/1a/7cab1aef-3494-d0c1-0eea-3b194d4030d8/Release_App-0-0-1x_U007ephone-0-1-85-220.png/100x100bb.jpg",
+   "dev": "Melon Fashion Group",
+   "ru": true,
+   "ver": "3.0.14",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1640247254": {
+   "name": "Persona.aero",
+   "cat": "Транспорт и путешествия",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/ea/28/87/ea28878a-6ad7-e968-4a99-a4870bc007dc/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.jpg",
+   "dev": "PERSONA TRAVEL",
+   "ru": true,
+   "ver": "2.0.49",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1641088465": {
+   "name": "МКБ (К Деньгам)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1641287030": {
+   "name": "СберБизнес (Поддержка Бизнеса)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1641722305": {
+   "name": "Челябинвестбанк (МУП КСВВ)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1642521953": {
+   "name": "Альфа-Бизнес (Я в деле)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1643479233": {
+   "name": "Сибсоцбанк Онлайн",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1659652420": {
+   "name": "Utair (Уютное небо)",
+   "cat": "Транспорт и путешествия",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1660762523": {
+   "name": "ДомКлик (ДКлик)",
+   "cat": "Другое",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1662440448": {
+   "name": "Альфа-Инвестиции (Visionary)",
+   "cat": "Инвестиции и страхование",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1665129691": {
+   "name": "КПАС (КРД Билет)",
+   "cat": "Другое",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/8a/0e/4f/8a0e4f08-860c-6d63-e6c4-5565bdaf79bf/AppIcon-0-0-1x_U007ephone-0-1-0-sRGB-85-220.jpeg/100x100bb.jpg",
+   "dev": "Roman Sprinjunas",
+   "ru": true,
+   "ver": "2.5",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1665892408": {
+   "name": "ВТБ (Браузер Луна)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1668947265": {
+   "name": "АЗС Teboil",
+   "cat": "Транспорт и путешествия",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1672206897": {
+   "name": "Новикомбанк (НовАктив)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "1673509494": {
+   "name": "ВТБ (Все просто)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6744530604": {
+   "name": "WB Банк Бизнес",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6760996101": {
+   "name": "Ак Барс Онлайн (Татарстан Читает)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6795951330": {
+   "name": "Ак Барс Онлайн (Все Учтено)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6444695749": {
+   "name": "Альфа-Банк (Деньги всем)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6449499210": {
+   "name": "Альфа-Банк (Cashliner)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6449542227": {
+   "name": "Альфа-Банк (MoneySplit)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6462336276": {
+   "name": "Альфа-Банк (Деньги есть)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6737874912": {
+   "name": "Альфа-Банк (ФинМентор)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6739035108": {
+   "name": "Альфа-Банк (Поровну)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6755534634": {
+   "name": "Альфа-Банк (Альфото)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6755510943": {
+   "name": "Альфа-Банк (А-Интерьер)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6746730236": {
+   "name": "Альфа-Банк (Kluch)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6764576497": {
+   "name": "Альфа-Банк (Холдер)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6774584229": {
+   "name": "Альфа-Банк (Апгрейд)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6462882954": {
+   "name": "Альфа-Бизнес (Курс Бизнеса)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6456481293": {
+   "name": "Альфа-Бизнес (Business Start)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6740761952": {
+   "name": "Альфа-Бизнес (Активный Бизнес)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6741105552": {
+   "name": "Альфа-Бизнес (Бизнес в цифрах)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6744524077": {
+   "name": "Альфа-Бизнес (Курс на дело)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6748381989": {
+   "name": "Альфа-Бизнес (Бизнес как есть)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6759642222": {
+   "name": "Альфа-Бизнес (Бизнес-треки)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6819707864": {
+   "name": "Альфа-Бизнес (Бизнес помощь)",
+   "cat": "Банки",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/e2/69/fa/e269fad5-68c9-6b51-9507-b11efd35e063/AppIcon-0-0-1x_U007epad-0-1-85-220.jpeg/100x100bb.jpg",
+   "dev": "Clifton Jaxson Atterbury",
+   "ru": true,
+   "ver": "1.2.0",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6745810545": {
+   "name": "Банк 131 Онлайн",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6747419726": {
+   "name": "Банк ДОМ.РФ (SmartDocs)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6499341355": {
+   "name": "Банк Зенит (YourMoney-Wallet)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6751586970": {
+   "name": "Банк Зенит (MyCompanion)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6756575673": {
+   "name": "Банк Зенит (DriveFlow)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6759723138": {
+   "name": "Банк Зенит (TimeToTravel)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6774559056": {
+   "name": "Банк Зенит (MySaveSpot)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6446702225": {
+   "name": "Банк Русский Стандарт",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6759281643": {
+   "name": "Банк Русский Стандарт (Ритм Онлайн)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6443793248": {
+   "name": "Банк Ставр Бизнес",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6744246516": {
+   "name": "ББР Бизнес (Бизнес ПРО)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6743850447": {
+   "name": "БКС Банк (Magic Touch Консьерж Сервис)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6741317261": {
+   "name": "БКС Банк (УК Сигма Сервис)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6478844048": {
+   "name": "Бланк Банк (Монт Бланк)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6749962031": {
+   "name": "ВТБ (Сириус)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6755773033": {
+   "name": "ВТБ (Алтай)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6444621460": {
+   "name": "ВТБ Бизнес (Бизнес Импульс)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6753586094": {
+   "name": "ВТБ Бизнес (Presento)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6482108284": {
+   "name": "ВТБ Бизнес (ИмпульсДело)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6755754616": {
+   "name": "ВТБ Бизнес (Motivaro)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6760258038": {
+   "name": "ВТБ Бизнес (Athleo Pro)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6482298042": {
+   "name": "Газпромбанк (Спутник по вопросам)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6648796739": {
+   "name": "Газпромбанк (В балансе)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6738935433": {
+   "name": "Газпромбанк (YourShopper)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6742747677": {
+   "name": "Газпромбанк (Sphere Browser)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6746754412": {
+   "name": "Газпромбанк (До вершины)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6739004924": {
+   "name": "Газпромбанк (CashHunter)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6756115455": {
+   "name": "Газпромбанк (GiftMate)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6755891115": {
+   "name": "Газпромбанк (Цифровой сейф)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6447520567": {
+   "name": "Газпромбанк Инвестиции (Investum)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6451416876": {
+   "name": "Газпромбанк Инвестиции (Profitum)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6759081770": {
+   "name": "Газпромбанк Инвестиции (AirsoftNavTeam)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6759976509": {
+   "name": "Газпромбанк Инвестиции (BillFO)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6752891369": {
+   "name": "Газпромбанк Инвестиции (ИвентГо)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6483302566": {
+   "name": "Датабанк (МШК)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6745002046": {
+   "name": "ДОМ.РФ (Генератор слов)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6754283810": {
+   "name": "ДОМ.РФ (Home Ключи)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6798219417": {
+   "name": "ДОМ.РФ (Room Assist)",
+   "cat": "Банки",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/c4/9b/93/c49b93b2-4759-5527-3563-2670b3c1fa68/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/100x100bb.jpg",
+   "dev": "Filip Peric",
+   "ru": true,
+   "ver": "1.0.2",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6472707378": {
+   "name": "Кубань Кредит",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6733241962": {
+   "name": "Локо-Банк (PocketCard)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6740571593": {
+   "name": "Локо-Банк (CardPack)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6467386775": {
+   "name": "Металлинвестбанк (МИБОН)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6759909091": {
+   "name": "Металлинвестбанк (АВК Гид)",
+   "cat": "Банки",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/b7/50/5b/b7505bd9-3239-715e-5288-58c686e461cc/AppIcon-0-0-1x_U007epad-0-1-85-220.png/100x100bb.jpg",
+   "dev": "OOO AVK-GRUPP",
+   "ru": true,
+   "ver": "6.24.0",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6639618389": {
+   "name": "МКБ (М Старт)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6740999029": {
+   "name": "МКБ (SaveLoyal)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6449224169": {
+   "name": "МКБ Бизнес (Делу время)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6578443325": {
+   "name": "Модульбанк (Coffee Mood)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6745097862": {
+   "name": "МТС Банк (Дом йоги)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6744692203": {
+   "name": "МТС Банк (Кофе в Кармане)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6746536606": {
+   "name": "Новикомбанк (PDF Мастер)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6752381465": {
+   "name": "Новикомбанк (Uchet)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6764754827": {
+   "name": "Новикомбанк (LunarCode)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6472044666": {
+   "name": "Почта Банк (Почта Рядом)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6739418806": {
+   "name": "Почта Банк (Моя Почта)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6749086754": {
+   "name": "Почта Банк (Эко Патруль)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6443545473": {
+   "name": "ПСБ (Афина бюджет)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6453890399": {
+   "name": "ПСБ (Наличность)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6754325353": {
+   "name": "ПСБ (Наливаем кофе)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6754700095": {
+   "name": "ПСБ (Чайная церемония)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6758045372": {
+   "name": "ПСБ Бизнес (Основание)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6784150278": {
+   "name": "ПСБ Бизнес (Бархат)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6748531308": {
+   "name": "Рокетбанк (Аут)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6761483805": {
+   "name": "Рокетбанк (Лукич)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6789509535": {
+   "name": "Рокетбанк (Блум)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6819623958": {
+   "name": "Рокетбанк (BallTempo)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6446368818": {
+   "name": "Россельхозбанк (Берегу)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6503945824": {
+   "name": "Россельхозбанк (Свои Финансы)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6740397100": {
+   "name": "Россельхозбанк (Учет надоя)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6754039506": {
+   "name": "Россельхозбанк (Ягодный фест)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6756363114": {
+   "name": "Россельхозбанк (АгроСкан)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6760112867": {
+   "name": "Россельхозбанк (Pro Зерно)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6761167558": {
+   "name": "Россельхозбанк (ПРО Жарка)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6763329618": {
+   "name": "Россельхозбанк (Бычок Каберне)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6817277802": {
+   "name": "Россельхозбанк (Любовь и гуси)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6741426629": {
+   "name": "Россельхозбанк Бизнес (ПРОкурочка)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6761844867": {
+   "name": "Россельхозбанк Бизнес (Тракторный Клуб)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6502390530": {
+   "name": "Россельхозбанк ЦОС (Офис в цифре)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6473541769": {
+   "name": "СберБанк Онлайн (Учёт Онлайн)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6478108541": {
+   "name": "СберБанк Онлайн (Умный Онлайн)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6636482626": {
+   "name": "СберБанк Онлайн (Бюджет Онлайн)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6499320220": {
+   "name": "СберБанк Онлайн (Бюджет Онлайн)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6742457200": {
+   "name": "СберБанк Онлайн (Активы Онлайн)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6749261529": {
+   "name": "СберБанк Онлайн (Финансы Онлайн)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6769745089": {
+   "name": "СберБанк Онлайн (Семейный Онлайн)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6836889555": {
+   "name": "Вслед",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6497877442": {
+   "name": "СберБизнес (Бизнес-трекер)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6739614208": {
+   "name": "СберБизнес (Бизнес-паспорт)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6744931917": {
+   "name": "СберБизнес (Бизнес-поток)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6755140000": {
+   "name": "СберБизнес (Firma)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6762198617": {
+   "name": "СберБизнес (AI dente)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6443653379": {
+   "name": "Сибсоцбанк Бизнес",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6749371518": {
+   "name": "Синара Банк (SingleWallet)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6760891253": {
+   "name": "Синара Банк (Grino)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6502664656": {
+   "name": "Совкомбанк (Еще Карты)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6523438248": {
+   "name": "Совкомбанк (Карты Плюс)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6474597053": {
+   "name": "Совкомбанк (Домашний Бюджет)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6736403320": {
+   "name": "Совкомбанк (Бонус Карты)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6737838839": {
+   "name": "Совкомбанк (Еще карты+)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6670317115": {
+   "name": "Совкомбанк (Смарт Бюджет)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6743214681": {
+   "name": "Совкомбанк (Мой Бюджет+)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6745510393": {
+   "name": "Совкомбанк (MoneyTrack)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6748080126": {
+   "name": "Совкомбанк (Тратиум)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6754170588": {
+   "name": "Совкомбанк (Мой отзыв)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6755602284": {
+   "name": "Совкомбанк (Сравни)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6758455334": {
+   "name": "Совкомбанк (Финграм)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6760401373": {
+   "name": "Совкомбанк (СКБ. Скидки. Купоны. Бонусы)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6793069530": {
+   "name": "Совкомбанк (Синоптик+)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6803087901": {
+   "name": "Совкомбанк (SCB Notes)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6476965022": {
+   "name": "Совкомбанк Бизнес (Мобайл Чек)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6756668099": {
+   "name": "Совкомбанк Инвестиции (OTJ)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6449536033": {
+   "name": "Совкомбанк Страхование (PRO Здоровье-ЭФА)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6744011402": {
+   "name": "Сургутнефтегазбанк (BNG)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6776650255": {
+   "name": "Сургутнефтегазбанк (Черника Онлайн)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6476151601": {
+   "name": "Т-Банк (T-Start)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6743628763": {
+   "name": "Т-Банк (FreelanceCase)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6748913132": {
+   "name": "Т-Банк (EasyCatch Sounder)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6751548294": {
+   "name": "Т-Банк (Clanstrix)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6751416092": {
+   "name": "Т-Банк (U Wheels)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6751124587": {
+   "name": "Т-Банк (VibroGym App)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6753805477": {
+   "name": "Т-Банк (The Birds Voices)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6755148640": {
+   "name": "Т-Банк (Craft Angle)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6755186305": {
+   "name": "Т-Банк (GlossFlow)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6760469916": {
+   "name": "Т-Банк (Drive Transit App)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6774629936": {
+   "name": "Т-Банк (Toastmas)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6778332772": {
+   "name": "Т-Банк (Air Pilot Log)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6785551921": {
+   "name": "Т-Банк (8PRO)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6756064549": {
+   "name": "Т-Банк (Craftersy)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6755181069": {
+   "name": "Т-Банк (Spotluma)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6782032088": {
+   "name": "Т-Банк ИИ Ассистент (Тая ИИ)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6745817143": {
+   "name": "Т-Бизнес (ИТ-Предсказания)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6752256965": {
+   "name": "Т-Бизнес (Дневник Грибника)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6759092552": {
+   "name": "ТелеПорт Банк",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6466398434": {
+   "name": "Точка Банк (YourPlanB)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6748306805": {
+   "name": "Точка Банк (Breathio)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6754563452": {
+   "name": "УБРиР (РУбли)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6447505026": {
+   "name": "Уралсиб (QRal)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6480298953": {
+   "name": "Уралсиб (My Little Wishlist)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6759003891": {
+   "name": "Цифра банк (Цифра.Банк)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6737691358": {
+   "name": "Челябинвестбанк (Биллинг ЖКХ)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6751717035": {
+   "name": "Юг-Инвестбанк Натив",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6474523183": {
+   "name": "ЮMoney (Urania Time)",
+   "cat": "Банки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6468820116": {
+   "name": "Альфа-Инвестиции (My Fresh Ideas)",
+   "cat": "Инвестиции и страхование",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6476162162": {
+   "name": "Альфа-Инвестиции (Совпало)",
+   "cat": "Инвестиции и страхование",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6479983451": {
+   "name": "Альфа-Инвестиции (Forward!)",
+   "cat": "Инвестиции и страхование",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6747703692": {
+   "name": "Альфа-Инвестиции (My Products)",
+   "cat": "Инвестиции и страхование",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6757861605": {
+   "name": "Альфа-Инвестиции (ToRefresh)",
+   "cat": "Инвестиции и страхование",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6760697957": {
+   "name": "Альфа-Инвестиции (Инвестпоток)",
+   "cat": "Инвестиции и страхование",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6806143347": {
+   "name": "Альфа-Инвестиции (Ход вверх)",
+   "cat": "Инвестиции и страхование",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6767516632": {
+   "name": "Альфа-Капитал (Школа инвестора)",
+   "cat": "Инвестиции и страхование",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6756132649": {
+   "name": "АльфаСтрахование (HealthFlow)",
+   "cat": "Инвестиции и страхование",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6468808114": {
+   "name": "ББР Брокер",
+   "cat": "Инвестиции и страхование",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6755385973": {
+   "name": "ВТБ Инвестиции (Artemida)",
+   "cat": "Инвестиции и страхование",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6504093824": {
+   "name": "ВТБ Инвестиции (Ferrum)",
+   "cat": "Инвестиции и страхование",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6762623518": {
+   "name": "ВТБ Инвестиции (Astero)",
+   "cat": "Инвестиции и страхование",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6761362784": {
+   "name": "ВТБ Инвестиции (Agnia)",
+   "cat": "Инвестиции и страхование",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6760404176": {
+   "name": "ВТБ Инвестиции (Kronum)",
+   "cat": "Инвестиции и страхование",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6775435476": {
+   "name": "ВТБ Инвестиции (GetQuot)",
+   "cat": "Инвестиции и страхование",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6803519628": {
+   "name": "ВТБ Инвестиции (Kafario)",
+   "cat": "Инвестиции и страхование",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6738474449": {
+   "name": "Ингосстрах (Task Manager)",
+   "cat": "Инвестиции и страхование",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6744680809": {
+   "name": "Ингосстрах (iManager)",
+   "cat": "Инвестиции и страхование",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6443989999": {
+   "name": "СберИнвестиции (Новый Инвестор)",
+   "cat": "Инвестиции и страхование",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6479963271": {
+   "name": "СберИнвестиции (Сфера Инвестиции)",
+   "cat": "Инвестиции и страхование",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6741842732": {
+   "name": "СберИнвестиции (Стратегия)",
+   "cat": "Инвестиции и страхование",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6748446597": {
+   "name": "СберИнвестиции (DriveInvest)",
+   "cat": "Инвестиции и страхование",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6756063815": {
+   "name": "СберИнвестиции (Petfolio)",
+   "cat": "Инвестиции и страхование",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6759408046": {
+   "name": "СберИнвестиции (Состояние)",
+   "cat": "Инвестиции и страхование",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6770613706": {
+   "name": "СберИнвестиции (Актив)",
+   "cat": "Инвестиции и страхование",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6771044537": {
+   "name": "СберИнвестиции (Сияние)",
+   "cat": "Инвестиции и страхование",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6830844004": {
+   "name": "СберИнвестиции (Горизонт познания)",
+   "cat": "Инвестиции и страхование",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6762561161": {
+   "name": "СберСтрахование (Часы защиты)",
+   "cat": "Инвестиции и страхование",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6741814286": {
+   "name": "СберСтрахование по часам (Страховые часы)",
+   "cat": "Инвестиции и страхование",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6448322800": {
+   "name": "СОГАЗ (Здоровье и страхование)",
+   "cat": "Инвестиции и страхование",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/df/cf/30/dfcf30cd-97a9-afc2-38fb-efec11c5a834/AppIcon-0-0-1x_U007epad-0-1-85-220.png/100x100bb.jpg",
+   "dev": "KAZROSGROUP, TOO",
+   "ru": true,
+   "ver": "3.13.2",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6633434017": {
+   "name": "Т-Инвестиции (Точка Профита)",
+   "cat": "Инвестиции и страхование",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6503053483": {
+   "name": "Т-Инвестиции (TeaTime)",
+   "cat": "Инвестиции и страхование",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6473534105": {
+   "name": "Т-Инвестиции (Календарь Инвестора)",
+   "cat": "Инвестиции и страхование",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6744675945": {
+   "name": "Т-Инвестиции (Шах и Мат)",
+   "cat": "Инвестиции и страхование",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6744684419": {
+   "name": "Т-Инвестиции (Office-Capital)",
+   "cat": "Инвестиции и страхование",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6742496173": {
+   "name": "Т-Инвестиции (Твоя Стратегия)",
+   "cat": "Инвестиции и страхование",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6755315686": {
+   "name": "Т-Инвестиции (Финансист)",
+   "cat": "Инвестиции и страхование",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6756877753": {
+   "name": "Т-Инвестиции (Active Lab)",
+   "cat": "Инвестиции и страхование",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6759036480": {
+   "name": "Т-Инвестиции (Накопи Фест)",
+   "cat": "Инвестиции и страхование",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6774562548": {
+   "name": "Т-Инвестиции (EatsRate)",
+   "cat": "Инвестиции и страхование",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6763549416": {
+   "name": "Т-Инвестиции (SilentFund)",
+   "cat": "Инвестиции и страхование",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6799090729": {
+   "name": "Т-Инвестиции (FuelInTime)",
+   "cat": "Инвестиции и страхование",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6618155756": {
+   "name": "Финуслуги (Финсервисы)",
+   "cat": "Инвестиции и страхование",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6748720749": {
+   "name": "Финуслуги (Финкомпас)",
+   "cat": "Инвестиции и страхование",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6758009043": {
+   "name": "Финуслуги (Фкошелек)",
+   "cat": "Инвестиции и страхование",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6772982238": {
+   "name": "Финуслуги (MyHabitTrack)",
+   "cat": "Инвестиции и страхование",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6477600291": {
+   "name": "Dengi.ru",
+   "cat": "Платежи и кошельки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6754071902": {
+   "name": "МТС Деньги (Пять монет)",
+   "cat": "Платежи и кошельки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6447003820": {
+   "name": "МТС Pay (Без наличных)",
+   "cat": "Платежи и кошельки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6444128766": {
+   "name": "Цифровой ключ",
+   "cat": "Платежи и кошельки",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6743647596": {
+   "name": "Госуслуги Волонтер",
+   "cat": "Госсервисы",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/8c/a3/ee/8ca3eecf-b917-5e06-af0f-2e53805b4766/AppIcon-1x_U007emarketing-0-11-0-85-220-0.png/100x100bb.jpg",
+   "dev": "Минкомсвязь РФ",
+   "ru": true,
+   "ver": "1.0.10",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6444009263": {
+   "name": "Госуслуги Карта болельщика",
+   "cat": "Госсервисы",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/1f/9e/01/1f9e01b7-3b39-b68e-635f-720a41cc68dc/AppIconRelease-0-0-1x_U007ephone-0-1-85-220.png/100x100bb.jpg",
+   "dev": "Минкомсвязь РФ",
+   "ru": true,
+   "ver": "1.11.0",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6670786037": {
+   "name": "Госуслуги Моя школа",
+   "cat": "Госсервисы",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/76/bc/fd/76bcfd8d-88d6-97c9-5178-4580c37129a6/AppIconRelease-0-0-1x_U007ephone-0-1-85-220.png/100x100bb.jpg",
+   "dev": "Минкомсвязь РФ",
+   "ru": true,
+   "ver": "5.3.0",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6739963622": {
+   "name": "Единый ЦУПИС (Fast Task Planner)",
+   "cat": "Госсервисы",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6446168288": {
+   "name": "Карта Жителя Татарстана",
+   "cat": "Госсервисы",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6760892177": {
+   "name": "Rutube (Starship Battle: Commander)",
+   "cat": "Мессенджеры и соцсети",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6766530710": {
+   "name": "Rutube (SlicingDices)",
+   "cat": "Мессенджеры и соцсети",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6801144026": {
+   "name": "Rutube Studio (RStudio)",
+   "cat": "Мессенджеры и соцсети",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6447614666": {
+   "name": "ВК Видео (VK Video)",
+   "cat": "Мессенджеры и соцсети",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6444361252": {
+   "name": "ВК Видео Live (VK Live)",
+   "cat": "Мессенджеры и соцсети",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6449036810": {
+   "name": "ВК Знакомства (VK Знакомства)",
+   "cat": "Мессенджеры и соцсети",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6805045741": {
+   "name": "ВК Музыка (VK Аудиотропа)",
+   "cat": "Мессенджеры и соцсети",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6812868768": {
+   "name": "ВКонтакте (Вкусняшка: гуляем вместе)",
+   "cat": "Мессенджеры и соцсети",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6801574428": {
+   "name": "ВКонтакте (Во дворе)",
+   "cat": "Мессенджеры и соцсети",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6739530834": {
+   "name": "Макс (Max)",
+   "cat": "Мессенджеры и соцсети",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6636493710": {
+   "name": "ОК Знакомства",
+   "cat": "Мессенджеры и соцсети",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6812428354": {
+   "name": "Макс (Yaqin Messenger)",
+   "cat": "Мессенджеры и соцсети",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6760170997": {
+   "name": "Au.ru (Барахолка 24)",
+   "cat": "Маркетплейсы и магазины",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6450819523": {
+   "name": "DNS-Shop",
+   "cat": "Маркетплейсы и магазины",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/3a/67/f3/3a67f347-6616-ab64-cbf4-1d8f1a37c1dd/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/100x100bb.jpg",
+   "dev": "DNS Retail, LLC.",
+   "ru": true,
+   "ver": "2.9.0",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6759052688": {
+   "name": "Ozon Travel Экстранет",
+   "cat": "Маркетплейсы и магазины",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/da/4b/1e/da4b1e20-b0d9-7300-a0ae-3c2a7777e38d/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/100x100bb.jpg",
+   "dev": "OZON.ru",
+   "ru": true,
+   "ver": "1.9.0",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6478118390": {
+   "name": "Ozon Вози",
+   "cat": "Маркетплейсы и магазины",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/99/ce/b8/99ceb84a-05c4-a68e-2901-016103b5d6be/AppIcon-0-0-1x_U007ephone-0-1-sRGB-85-220.png/100x100bb.jpg",
+   "dev": "OZON.ru",
+   "ru": true,
+   "ver": "1.68.0",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6458101936": {
+   "name": "Ozon Курьер Экспресс",
+   "cat": "Маркетплейсы и магазины",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/59/a0/ff/59a0ffe5-f2ed-4431-9f51-8bf0ea631bcf/AppIcon-0-0-1x_U007ephone-0-1-85-220.jpeg/100x100bb.jpg",
+   "dev": "OZON.ru",
+   "ru": true,
+   "ver": "1.96.0",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6745216294": {
+   "name": "Ozon Селект",
+   "cat": "Маркетплейсы и магазины",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/9a/d6/67/9ad6679c-64a2-fdfa-7e24-aae2f2481bb6/Select_AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/100x100bb.jpg",
+   "dev": "OZON.ru",
+   "ru": true,
+   "ver": "19.46.0",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6615071026": {
+   "name": "RBT.ru",
+   "cat": "Маркетплейсы и магазины",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/9a/fc/9d/9afc9d63-e283-46d7-3637-bb63f2839c57/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.jpg",
+   "dev": "Цифровые технологии, ООО (Челябинск)",
+   "ru": true,
+   "ver": "1.62.3",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6786287240": {
+   "name": "Авито (Anero)",
+   "cat": "Маркетплейсы и магазины",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6769063290": {
+   "name": "Авито (PatrolKit)",
+   "cat": "Маркетплейсы и магазины",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6449184793": {
+   "name": "Аскона",
+   "cat": "Маркетплейсы и магазины",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/9b/04/90/9b0490e3-d069-f664-e86f-6f67e5d526fc/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/100x100bb.jpg",
+   "dev": "ASKONA, LLC",
+   "ru": true,
+   "ver": "8.14.3",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6505025679": {
+   "name": "Купер",
+   "cat": "Продукты, еда и доставка",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6744357761": {
+   "name": "Купер (Velo)",
+   "cat": "Продукты, еда и доставка",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6762630283": {
+   "name": "Купер (Купер-доставка супер)",
+   "cat": "Продукты, еда и доставка",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6764573805": {
+   "name": "Лента (Utkonos)",
+   "cat": "Продукты, еда и доставка",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6773338874": {
+   "name": "Лента (Л.Доставка)",
+   "cat": "Продукты, еда и доставка",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6789156920": {
+   "name": "Лента (Легко)",
+   "cat": "Продукты, еда и доставка",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6797494251": {
+   "name": "Лента (Быстро Продукты)",
+   "cat": "Продукты, еда и доставка",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6796680119": {
+   "name": "Лента (Лесента)",
+   "cat": "Продукты, еда и доставка",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6816046522": {
+   "name": "Лента (Лучше Онлайн)",
+   "cat": "Продукты, еда и доставка",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6759153035": {
+   "name": "Своё Родное (Самые Сливки)",
+   "cat": "Продукты, еда и доставка",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6781311617": {
+   "name": "Своё Родное (Ярмарка Дома)",
+   "cat": "Продукты, еда и доставка",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6450411829": {
+   "name": "Yota (Atoy)",
+   "cat": "Связь и интернет",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/b3/8a/f6/b38af65f-b5bf-e9d4-cea8-db9ec3e36c90/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/100x100bb.jpg",
+   "dev": "SIBIRSKIE TSIFROVYE SISTEMY",
+   "ru": true,
+   "ver": "1.0",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6747660359": {
+   "name": "Дом.ру (Интернет Дом)",
+   "cat": "Связь и интернет",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6754636283": {
+   "name": "Дом.ру (ПроСкорость)",
+   "cat": "Связь и интернет",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6759156206": {
+   "name": "Дом.ру Бизнес (Корпоративный кабинет бизнеса)",
+   "cat": "Связь и интернет",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/9d/7b/ca/9d7bca6e-ac03-7d97-1df9-5e32a64df311/com.b2bdom.b2bdom-AppIcon-0-1x_U007emarketing-0-11-0-0-GLES2_U002c0-85-220-0.png/100x100bb.jpg",
+   "dev": "Andrei Zinskii",
+   "ru": true,
+   "ver": "1.4.7",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6748470428": {
+   "name": "СберМобайл (Карта вышек)",
+   "cat": "Связь и интернет",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6760995523": {
+   "name": "СберМобайл (Фокус: Цифровой детокс)",
+   "cat": "Связь и интернет",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6763622616": {
+   "name": "СберМобайл (Мобио)",
+   "cat": "Связь и интернет",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6462643679": {
+   "name": "ТрансТелеКом",
+   "cat": "Связь и интернет",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6762205316": {
+   "name": "Яндекс Сим",
+   "cat": "Связь и интернет",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/91/5e/61/915e612d-e29b-c9a7-e808-2ce6cde9f3ff/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/100x100bb.jpg",
+   "dev": "Direct Cursus Computer Systems Trading",
+   "ru": true,
+   "ver": "1.10.1",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6505146134": {
+   "name": "Premier (One)",
+   "cat": "Кино, музыка, книги",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6773297506": {
+   "name": "Premier (PianoWave)",
+   "cat": "Кино, музыка, книги",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6802238031": {
+   "name": "Premier (ZooDelivery)",
+   "cat": "Кино, музыка, книги",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/ea/a9/29/eaa929a8-4ed8-c63a-e2bf-8c6a2ae1f25b/AppIcon-0-0-1x_U007epad-0-1-85-220.png/100x100bb.jpg",
+   "dev": "Ivan Pecta",
+   "ru": true,
+   "ver": "1.1.0",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6472437731": {
+   "name": "Wink Музыка",
+   "cat": "Кино, музыка, книги",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6443779583": {
+   "name": "СберЗвук (Мой Звук)",
+   "cat": "Кино, музыка, книги",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6744154094": {
+   "name": "СберЗвук (Сила Звука)",
+   "cat": "Кино, музыка, книги",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6833381573": {
+   "name": "СберЗвук (MyFlow: Endless Music)",
+   "cat": "Кино, музыка, книги",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6443391664": {
+   "name": "Яндекс Книги",
+   "cat": "Кино, музыка, книги",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/2d/6e/58/2d6e58e3-f79f-6779-c053-20deb57d0759/ProductionAppIcon-0-0-1x_U007epad-0-1-0-85-220.png/100x100bb.jpg",
+   "dev": "Direct Cursus Computer Systems Trading",
+   "ru": true,
+   "ver": "2.96.0",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6449881964": {
+   "name": "Every Lounge (Phoenix Pass)",
+   "cat": "Транспорт и путешествия",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/8e/94/3c/8e943c18-a4e3-cb71-8459-d1fcecadd0cd/AppIcon-phoenix-0-0-1x_U007emarketing-0-11-0-85-220.png/100x100bb.jpg",
+   "dev": "Pavel Permyakov",
+   "ru": true,
+   "ver": "3.7.20",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6754330991": {
+   "name": "HippoparkingRu (Tagapp Auto)",
+   "cat": "Транспорт и путешествия",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6746844981": {
+   "name": "S7 Airlines (Учебник Путешествий)",
+   "cat": "Транспорт и путешествия",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6755426632": {
+   "name": "S7 Airlines (Узнай Сибирь)",
+   "cat": "Транспорт и путешествия",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6796619816": {
+   "name": "Авиакомпания АЛРОСА (Алмазная Миля)",
+   "cat": "Транспорт и путешествия",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/6a/c5/30/6ac530ff-8ce4-3b45-4a9c-d67202d07666/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.jpg",
+   "dev": "Ruslan Grigorev",
+   "ru": true,
+   "ver": "2.1.42",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6748080215": {
+   "name": "АЗС Газпромнефть (Нам по пути)",
+   "cat": "Транспорт и путешествия",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6756371742": {
+   "name": "АЗС Газпромнефть (Бак+Бонус)",
+   "cat": "Транспорт и путешествия",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6702018451": {
+   "name": "АЗС Teboil (Teboil Pro)",
+   "cat": "Транспорт и путешествия",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6472266488": {
+   "name": "Водитель Татнефть",
+   "cat": "Транспорт и путешествия",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6804635291": {
+   "name": "Карта Стрелка (Стрелка Поехали!)",
+   "cat": "Транспорт и путешествия",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/b5/e4/f6/b5e4f64b-cd50-9718-0c75-d40839c12f27/AppIcon-0-0-1x_U007emarketing-0-8-0-sRGB-85-220.png/100x100bb.jpg",
+   "dev": "Moscow Region Government",
+   "ru": true,
+   "ver": "1.0",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6738042774": {
+   "name": "РН-Карт для бизнеса",
+   "cat": "Транспорт и путешествия",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6752884875": {
+   "name": "Такси Maxim",
+   "cat": "Транспорт и путешествия",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/23/a8/17/23a817c3-5eb5-3ffd-5868-9b7ed460fb16/AppIcon-local-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/100x100bb.jpg",
+   "dev": "MAXIM.PLATFORM LLC",
+   "ru": true,
+   "ver": "3.231",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6742250754": {
+   "name": "Еаптека (Неаптека)",
+   "cat": "Здоровье",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6745974640": {
+   "name": "Еаптека (Еаптечка)",
+   "cat": "Здоровье",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6444027668": {
+   "name": "СберЗдоровье (Здоровье Плюс)",
+   "cat": "Здоровье",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6449133349": {
+   "name": "Ситилаб",
+   "cat": "Здоровье",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/fe/3a/34/fe3a346d-1444-3408-59c9-da1cbc09ba2e/AppIcon-0-0-1x_U007ephone-0-1-0-85-220.png/100x100bb.jpg",
+   "dev": "СИТИЛАБ",
+   "ru": true,
+   "ver": "1.3.8",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6758136708": {
+   "name": "Avanpost Authenticator",
+   "cat": "Другое",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/26/21/f4/2621f439-8eb9-07a6-be1a-e7832cc6ba6d/epassporticon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.jpg",
+   "dev": "Alexandr Makhnovskiy",
+   "ru": true,
+   "ver": "2.4.0",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6751318954": {
+   "name": "GigaChat (G8AI)",
+   "cat": "Другое",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6448745076": {
+   "name": "YPlaces",
+   "cat": "Другое",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6742458786": {
+   "name": "ДомКлик (Power Place)",
+   "cat": "Другое",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6744403281": {
+   "name": "ДомКлик (Путь до дома)",
+   "cat": "Другое",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6746125149": {
+   "name": "ДомКлик (Дом Лака)",
+   "cat": "Другое",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6755679069": {
+   "name": "ДомКлик (Дом счастья)",
+   "cat": "Другое",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6756063248": {
+   "name": "ДомКлик (Дом Гид)",
+   "cat": "Другое",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6760753007": {
+   "name": "ДомКлик (Дом семьи)",
+   "cat": "Другое",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6742818619": {
+   "name": "ДЭВУ (Poizon)",
+   "cat": "Другое",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/fe/2b/35/fe2b358e-3201-eacb-cb32-307be8c24236/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.jpg",
+   "dev": "PRO NEW WORD (Hong Kong) Limited",
+   "ru": true,
+   "ver": "6.06.000",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6479297650": {
+   "name": "Квадратный метр/М2 (Сделка)",
+   "cat": "Другое",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6751321043": {
+   "name": "ПИК (Домоключ)",
+   "cat": "Другое",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6739949076": {
+   "name": "СберДиск (Диск)",
+   "cat": "Другое",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6746786886": {
+   "name": "СберДиск (Календарь: Умный помощник)",
+   "cat": "Другое",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6743345077": {
+   "name": "СберKids (KID5)",
+   "cat": "Другое",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6752469817": {
+   "name": "СберKids (Пулп)",
+   "cat": "Другое",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6760183578": {
+   "name": "СберKids (Smart Quiz)",
+   "cat": "Другое",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6789069556": {
+   "name": "СберKids (Speakaboo)",
+   "cat": "Другое",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6784657360": {
+   "name": "СберKids (BookTracker)",
+   "cat": "Другое",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6472732558": {
+   "name": "Сбер Умный дом  (Homuz)",
+   "cat": "Другое",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6754561392": {
+   "name": "Сбер Умный дом (Domly)",
+   "cat": "Другое",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6766808407": {
+   "name": "Сбер Умный дом (Умный дом KZ)",
+   "cat": "Другое",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6758650796": {
+   "name": "Своё Жилье (Идеальный дом)",
+   "cat": "Другое",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6443686328": {
+   "name": "Связь с Windows",
+   "cat": "Другое",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/7a/fd/e4/7afde4d0-5909-e224-738b-4e73e21e689c/AppIcon-0-0-1x_U007ephone-0-1-0-85-220.png/100x100bb.jpg",
+   "dev": "Microsoft Corporation",
+   "ru": true,
+   "ver": "1.26111.64.0",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6755774447": {
+   "name": "Столото (Stolotto New Year)",
+   "cat": "Другое",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6751057503": {
+   "name": "Т-Учебник (Как Жить)",
+   "cat": "Другое",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6803843641": {
+   "name": "Учи.Ру (Учимся словам)",
+   "cat": "Другое",
+   "icon": null,
+   "dev": null,
+   "ru": false,
+   "ver": null,
+   "misses": 2,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6621272550": {
+   "name": "Яндекс Алиса AI",
+   "cat": "Другое",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/a3/72/00/a37200d9-bb95-2dc7-7990-2677d01a8f69/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/100x100bb.jpg",
+   "dev": "Direct Cursus Computer Systems Trading",
+   "ru": true,
+   "ver": "26.33.1",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6756872255": {
+   "name": "Яндекс Интернетометр",
+   "cat": "Другое",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/f5/8e/25/f58e256c-a887-6142-ba9f-59ee07bf5443/AppIcon-0-0-1x_U007epad-0-1-85-220.png/100x100bb.jpg",
+   "dev": "Direct Cursus Computer Systems Trading",
+   "ru": true,
+   "ver": "1.1.1",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  },
+  "6449738595": {
+   "name": "Яндекс Смена",
+   "cat": "Другое",
+   "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/eb/cb/ec/ebcbece9-1a3f-1f6b-2bc2-663cd84abb83/AppIconBlueCollars-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.jpg",
+   "dev": "Mikromobilnost doo",
+   "ru": true,
+   "ver": "96.24.03",
+   "misses": 0,
+   "since": "2026-12-08T19:47:07.400Z"
+  }
+ }
+}

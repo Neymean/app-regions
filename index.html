@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Регионы App Store</title>
+<meta name="description" content="В каких странах App Store доступно приложение, и какие приложения появились недавно.">
+<meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Регионы">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+  <div class="brand"><img src="icons/icon.svg" alt="" width="28" height="28"><span>Регионы App Store</span></div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="check" class="on">Проверка</button>
+    <button role="tab" data-tab="feed">Новые<span id="badge" class="badge" hidden></span></button>
+  </nav>
+</header>
+
+<main>
+  <!-- Проверка -->
+  <section id="tab-check" class="tab">
+    <h1>В каких странах есть приложение</h1>
+    <p class="lead">Вставь ссылку из App Store, номер приложения или название. Проверка идёт сразу по всем 175 магазинам.</p>
+    <form id="form" class="search">
+      <input id="q" type="text" inputmode="url" autocomplete="off" placeholder="https://apps.apple.com/app/id… или название">
+      <button type="submit">Проверить</button>
+    </form>
+    <p class="hint">Ссылка или ID надёжнее названия: по названию может найтись другое приложение.</p>
+    <p id="err" class="err" role="alert"></p>
+    <div id="pick"></div>
+
+    <div id="result" hidden>
+      <div class="app">
+        <img id="ic" alt="">
+        <div class="app-meta">
+          <h2 id="nm"></h2>
+          <div id="dv" class="muted"></div>
+          <div id="ver" class="muted small"></div>
+        </div>
+        <button id="share" class="ghost" type="button" title="Скопировать ссылку на результат">Поделиться</button>
+      </div>
+      <div id="sum" class="sum"></div>
+      <div class="progress"><i id="bar"></i></div>
+      <div id="key" class="key"></div>
+      <div class="tools">
+        <div class="seg" role="group">
+          <button class="on" data-m="all">Все</button>
+          <button data-m="ok">Есть</button>
+          <button data-m="no">Нет</button>
+        </div>
+        <input id="cf" type="search" placeholder="Найти страну…">
+      </div>
+      <div id="grid" class="grid"></div>
+    </div>
+    <p class="foot">Наличие в магазине страны не гарантирует установку: ещё влияют версия iOS и возрастные ограничения. Данные запрашиваются у Apple напрямую.</p>
+  </section>
+
+  <!-- Новые -->
+  <section id="tab-feed" class="tab" hidden>
+    <h1>Новые приложения</h1>
+    <p class="lead">Лента обновляется автоматически каждые 3 часа: новые записи в каталоге, приложения, которые появились или пропали в российском App Store, и выход новых версий.</p>
+    <div class="notify">
+      <button id="notif" type="button">Включить уведомления</button>
+      <span id="notif-st" class="muted small"></span>
+    </div>
+    <div class="tools">
+      <div class="seg" role="group" id="feed-f">
+        <button class="on" data-f="all">Всё</button>
+        <button data-f="added">В каталоге</button>
+        <button data-f="appeared">Появились</button>
+        <button data-f="removed">Пропали</button>
+        <button data-f="version">Версии</button>
+      </div>
+    </div>
+    <div id="feed-upd" class="muted small"></div>
+    <ol id="feed" class="feed"></ol>
+  </section>
+</main>
+
+<div id="toast" class="toast" hidden></div>
+<script src="app.js" defer></script>
+</body>
+</html>
