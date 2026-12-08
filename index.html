@@ -16,7 +16,24 @@
 <meta name="apple-mobile-web-app-title" content="Регионы">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="booting">
+
+<!-- ============ Вход ============ -->
+<section id="auth" class="auth" hidden>
+  <div class="auth-box">
+    <img src="icons/icon.svg" alt="" width="64" height="64" class="auth-logo">
+    <h1 id="auth-title">Вход</h1>
+    <p id="auth-sub" class="muted">Приложение доступно только по приглашению.</p>
+    <form id="auth-form" novalidate>
+      <label id="f-email-l"><span>Почта</span><input id="f-email" type="email" autocomplete="username" inputmode="email" required></label>
+      <label id="f-pass-l"><span id="f-pass-t">Пароль</span><input id="f-pass" type="password" autocomplete="current-password" minlength="8" required></label>
+      <label id="f-pass2-l" hidden><span>Повтори пароль</span><input id="f-pass2" type="password" autocomplete="new-password" minlength="8"></label>
+      <p id="auth-err" class="err" role="alert"></p>
+      <button id="auth-btn" class="btn primary big" type="submit">Войти</button>
+    </form>
+    <button id="auth-alt" class="link-btn" type="button">Забыли пароль?</button>
+  </div>
+</section>
 
 <!-- ============ Новинки ============ -->
 <section class="view" id="v-feed" aria-labelledby="h-feed">
@@ -86,6 +103,23 @@
 <section class="view" id="v-settings" aria-labelledby="h-set" hidden>
   <header class="head"><div><p class="eyebrow">Регионы App Store</p><h1 id="h-set">Настройки</h1></div></header>
 
+  <h3 class="group-t">Аккаунт</h3>
+  <div class="group">
+    <div class="row"><div><b id="me-email"></b><p class="muted small" id="me-role"></p></div><button class="btn" type="button" id="signout">Выйти</button></div>
+  </div>
+
+  <div id="admin" hidden>
+    <h3 class="group-t">Пригласить</h3>
+    <div class="group">
+      <form class="row invite" id="invite-form">
+        <input id="invite-email" type="email" inputmode="email" placeholder="почта@пример.ru" required aria-label="Почта приглашаемого">
+        <button class="btn primary" type="submit" id="invite-btn">Пригласить</button>
+      </form>
+      <p class="muted small pad">Человеку придёт письмо со ссылкой: по ней он сам задаст пароль.</p>
+      <div id="users"></div>
+    </div>
+  </div>
+
   <h3 class="group-t">Уведомления</h3>
   <div class="group" id="push-card"></div>
 
@@ -140,6 +174,7 @@
 </dialog>
 
 <div id="toast" class="toast" role="status" hidden></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.min.js"></script>
 <script src="app.js" defer></script>
 </body>
 </html>

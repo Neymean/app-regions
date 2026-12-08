@@ -1,5 +1,5 @@
 'use strict';
-const VERSION = 'v5';
+const VERSION = 'v6';
 const SHELL = 'shell-' + VERSION;
 const DATA = 'data';
 const SHELL_FILES = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png'];
@@ -18,7 +18,15 @@ self.addEventListener('activate', e => {
 
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
-  if (e.request.method !== 'GET' || url.origin !== location.origin) return; // Apple, GitHub API, флаги — напрямую
+  if (e.request.method !== 'GET') return;
+  if (url.hostname === 'cdn.jsdelivr.net') { // библиотека Supabase: версия зафиксирована, поэтому сначала кэш
+    e.respondWith(caches.match(e.request).then(hit => hit || fetch(e.request).then(r => {
+      if (r.ok) { const copy = r.clone(); caches.open(SHELL).then(c => c.put(e.request, copy)); }
+      return r;
+    })));
+    return;
+  }
+  if (url.origin !== location.origin) return; // Apple, Supabase, флаги — напрямую
   const isData = url.pathname.includes('/data/');
   // сначала сеть (с проверкой свежести), без сети — кэш
   e.respondWith(fetch(e.request, { cache: 'no-cache' }).then(r => {

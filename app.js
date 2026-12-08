@@ -1,6 +1,19 @@
 'use strict';
 
 /* =========================================================
+   Supabase (ключ публичный, доступ к данным закрыт правилами RLS)
+   ========================================================= */
+const SUPABASE_URL = 'https://sdzyfcmwetetrzivbyce.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_l1g-9lF0G1T0X5o6dyEoEA_P2D5x99c';
+// тип ссылки из письма (приглашение или сброс пароля) — запоминаем до того, как клиент разберёт адрес
+const LINK_TYPE = new URLSearchParams(location.hash.slice(1)).get('type');
+const LINK_ERROR = new URLSearchParams(location.hash.slice(1)).get('error_description');
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+  auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'implicit' }
+});
+let me = null; // { id, email, is_admin }
+
+/* =========================================================
    Общее
    ========================================================= */
 const $ = id => document.getElementById(id);
@@ -84,11 +97,16 @@ let feed = null, feedFilter = store.get('feedFilter') || 'news', shown = 60;
 const SEEN = 'seenAt';
 const seenAt = () => store.get(SEEN) || '';
 
+const fromRow = r => ({ t: r.t, id: r.app_id, name: r.name, dev: r.dev, icon: r.icon, cat: r.cat, src: r.src, ver: r.ver, prev: r.prev, date: new Date(r.date).toISOString() });
 async function loadFeed() {
-  try {
-    const r = await fetch('data/feed.json', { cache: 'no-cache' });
-    if (r.ok) feed = await r.json();
-  } catch { /* офлайн — service worker отдаст копию */ }
+  if (!me) return;
+  const { data, error } = await sb.from('events').select('*').order('date', { ascending: false }).limit(600);
+  if (!error) {
+    feed = { events: data.map(fromRow) };
+    store.set('feedCache', JSON.stringify(feed));
+  } else if (!feed) {
+    try { feed = JSON.parse(store.get('feedCache')); } catch { /* нет копии */ }
+  }
   feed ||= { events: [] };
   if (!seenAt() && feed.events[0]) store.set(SEEN, feed.events[0].date); // первый визит: старое не считаем новым
   if (tab === 'feed') renderFeed();
@@ -167,21 +185,27 @@ function scheduleSeen() {
 }
 
 /* ---- статус слежения: время последней проверки на сервере ---- */
-let lastRun = (() => { try { return JSON.parse(store.get('lastRun')); } catch { return null; } })();
+let lastRun = null;
 async function loadStatus() {
-  // у API GitHub лимит 60 запросов в час на IP — спрашиваем не чаще раза в 3 минуты
-  const asked = +(store.get('lastRunAsked') || 0);
-  if (Date.now() - asked > 3 * 60000) {
-    store.set('lastRunAsked', Date.now());
-    try {
-      const r = await fetch(`https://api.github.com/repos/${REPO}/actions/workflows/track.yml/runs?per_page=1&status=completed`, { cache: 'no-store' });
-      if (r.ok) {
-        const run = (await r.json()).workflow_runs?.[0];
-        if (run) { lastRun = { at: run.updated_at, ok: run.conclusion === 'success' }; store.set('lastRun', JSON.stringify(lastRun)); }
-      }
-    } catch { /* лимит API или офлайн */ }
-  }
+  if (!me) return;
+  const { data } = await sb.from('kv').select('value').eq('key', 'status').maybeSingle();
+  if (data?.value?.at) lastRun = { at: data.value.at, ok: data.value.ok !== false };
   renderStatus();
+}
+// новые события приходят сразу, пока приложение открыто
+let live = null;
+function subscribeLive() {
+  if (live) return;
+  live = sb.channel('events-live')
+    .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'events' }, ({ new: row }) => {
+      const e = fromRow(row);
+      if (!feed || feed.events.some(x => x.t === e.t && x.id === e.id && x.date === e.date)) return;
+      feed.events.unshift(e);
+      if (NEWS.has(e.t)) toast('Новое: ' + e.name);
+      if (tab === 'feed') renderFeed();
+      updateBadge();
+    })
+    .subscribe();
 }
 function renderStatus() {
   const el = $('live'), txt = $('live-text');
@@ -255,6 +279,21 @@ async function pushState() {
   } catch { /* нет SW */ }
   return { s: 'off' };
 }
+// подписка этого устройства хранится в базе за текущим пользователем — сервер шлёт push всем подписанным
+async function saveSub(sub) {
+  if (!me || !sub) return;
+  const { error } = await sb.from('push_subs').upsert(
+    { user_id: me.id, endpoint: sub.endpoint, sub: sub.toJSON(), ua: navigator.userAgent.slice(0, 200) },
+    { onConflict: 'endpoint' });
+  if (error) throw new Error(error.message);
+}
+async function dropSub() {
+  try {
+    const reg = await navigator.serviceWorker.ready;
+    const sub = await reg.pushManager.getSubscription();
+    if (sub) { await sb.from('push_subs').delete().eq('endpoint', sub.endpoint); await sub.unsubscribe(); }
+  } catch { /* нечего удалять */ }
+}
 async function enablePush() {
   try {
     const p = await Notification.requestPermission();
@@ -262,7 +301,7 @@ async function enablePush() {
     const reg = await navigator.serviceWorker.ready;
     const sub = await reg.pushManager.getSubscription() ||
       await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64uToBytes(VAPID_PUBLIC) });
-    store.set('subEndpoint', sub.endpoint);
+    await saveSub(sub);
     toast('Уведомления включены');
   } catch (err) { toast('Не удалось включить: ' + err.message); }
   renderPush();
@@ -275,13 +314,8 @@ async function renderPush() {
   if (st.s === 'on') {
     card.innerHTML = `
       <div class="row"><div><b>Push-уведомления</b><p class="muted small">Новинка придёт на это устройство в течение нескольких минут. Нажатие откроет её в App Store.</p></div><span class="state on">Включены</span></div>
-      <div class="row"><div><b>Проверить</b><p class="muted small">Показать пример уведомления.</p></div><button class="btn" type="button" id="p-test">Тест</button></div>
-      <details class="code"><summary>Код подписки этого устройства</summary>
-        <p class="muted small">Сервер присылает уведомления только устройствам, чей код добавлен в секрет <b>PUSH_SUBSCRIPTIONS</b> репозитория. Для нового телефона добавь его код (несколько кодов: JSON-массив).</p>
-        <textarea readonly rows="4" id="p-code">${esc(JSON.stringify(st.sub))}</textarea>
-        <div class="row-btns"><button class="btn" type="button" id="p-copy">Скопировать</button>
-        <a class="btn" href="https://github.com/${REPO}/settings/secrets/actions" target="_blank" rel="noopener">Секреты GitHub</a></div>
-      </details>`;
+      <div class="row"><div><b>Проверить</b><p class="muted small">Показать пример уведомления.</p></div><button class="btn" type="button" id="p-test">Тест</button></div>`;
+    saveSub(st.sub).catch(() => {}); // на случай, если подписка обновилась или была сделана до входа
   } else if (st.s === 'off') {
     card.innerHTML = `<div class="row"><div><b>Push-уведомления</b><p class="muted small">Узнавай о новых приложениях сразу после выхода.</p></div><button class="btn primary" type="button" id="p-on">Включить</button></div>`;
   } else if (st.s === 'install') {
@@ -295,10 +329,6 @@ async function renderPush() {
   $('p-test') && ($('p-test').onclick = async () => {
     const reg = await navigator.serviceWorker.ready;
     reg.showNotification('Пример: новое приложение', { body: 'Так выглядит уведомление о новинке. Нажатие откроет App Store.', icon: 'icons/icon-192.png', tag: 'test', data: { url: './' } });
-  });
-  $('p-copy') && ($('p-copy').onclick = async () => {
-    try { await navigator.clipboard.writeText($('p-code').value); } catch { $('p-code').select(); document.execCommand('copy'); }
-    toast('Код скопирован');
   });
 
   // баннер в ленте
@@ -387,9 +417,12 @@ function parseId(s) {
   return m ? m[1] : null;
 }
 
-let catalog = [];
-fetch('data/catalog.json').then(r => r.ok ? r.json() : {}).then(d => { catalog = d.apps || []; }).catch(() => {});
-const searchCatalog = q => { q = q.toLowerCase(); return catalog.filter(a => (a.name + ' ' + (a.kw || '') + ' ' + (a.cat || '')).toLowerCase().includes(q)).slice(0, 8); };
+async function searchCatalog(q) {
+  const s = q.replace(/[%_,()]/g, ' ').trim();
+  if (!s) return [];
+  const { data } = await sb.from('catalog').select('id,name,cat,icon').or(`name.ilike.%${s}%,kw.ilike.%${s}%,cat.ilike.%${s}%`).limit(8);
+  return data || [];
+}
 
 const rows = STORES.map(c => ({ c, n: countryName(c), r: null, price: '', err: false }));
 let filter = 'all', runId = 0, checked = 0, currentId = null;
@@ -457,7 +490,7 @@ async function check(id) {
   if (failed > rows.length / 2) $('err').textContent = 'Apple ответил не на все запросы. Попробуй ещё раз чуть позже.';
   else if (!rows.some(x => x.r)) {
     $('err').textContent = 'Приложение не найдено ни в одной стране: возможно, его уже удалили.';
-    const known = catalog.find(a => a.id === id) || feed?.events.find(e => e.id === id);
+    const known = feed?.events.find(e => e.id === id) || (await sb.from('catalog').select('name').eq('id', id).maybeSingle()).data;
     $('nm').textContent = known ? known.name : 'ID ' + id;
   } else if (failed) $('err').textContent = `В ${failed} странах Apple не ответил, они отмечены как «нет». Повтори проверку.`;
   render();
@@ -480,7 +513,8 @@ async function searchByName(term) {
     } catch { /* пропускаем страну */ }
   }));
   if (my !== runId) return;
-  const fromCat = searchCatalog(term);
+  const fromCat = await searchCatalog(term);
+  if (my !== runId) return;
   const catIds = new Set(fromCat.map(a => a.id));
   const fromStore = [...found.values()].filter(a => !catIds.has(String(a.trackId))).slice(0, 12);
   box.innerHTML = '';
@@ -508,26 +542,131 @@ $('share').onclick = () => {
 };
 
 /* =========================================================
+   Вход, пароль, аккаунт
+   ========================================================= */
+let authMode = 'login'; // login | reset | setpw
+function showAuth(mode, msg = '') {
+  authMode = mode;
+  document.body.classList.remove('booting'); document.body.classList.add('locked');
+  $('auth').hidden = false;
+  const T = {
+    login: ['Вход', 'Приложение доступно только по приглашению.', 'Войти', 'Забыли пароль?'],
+    reset: ['Сброс пароля', 'Пришлю на почту ссылку, по которой можно задать новый пароль.', 'Отправить ссылку', 'Вернуться ко входу'],
+    setpw: ['Придумай пароль', 'Не короче 8 символов. Им ты будешь входить в приложение.', 'Сохранить и войти', '']
+  }[mode];
+  $('auth-title').textContent = T[0]; $('auth-sub').textContent = T[1]; $('auth-btn').textContent = T[2];
+  $('auth-alt').textContent = T[3]; $('auth-alt').hidden = !T[3];
+  $('f-email-l').hidden = mode === 'setpw';
+  $('f-pass-l').hidden = mode === 'reset';
+  $('f-pass2-l').hidden = mode !== 'setpw';
+  $('f-pass-t').textContent = mode === 'setpw' ? 'Новый пароль' : 'Пароль';
+  $('f-pass').autocomplete = mode === 'setpw' ? 'new-password' : 'current-password';
+  $('auth-err').textContent = msg;
+  setTimeout(() => (mode === 'setpw' ? $('f-pass') : $('f-email')).focus(), 50);
+}
+$('auth-alt').onclick = () => showAuth(authMode === 'login' ? 'reset' : 'login');
+const AUTH_ERRORS = {
+  'Invalid login credentials': 'Неверная почта или пароль.',
+  'Email not confirmed': 'Почта не подтверждена: открой ссылку из письма.',
+  'New password should be different from the old password.': 'Новый пароль должен отличаться от старого.'
+};
+$('auth-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const btn = $('auth-btn'), err = $('auth-err'); err.textContent = '';
+  const email = $('f-email').value.trim(), pass = $('f-pass').value;
+  if (authMode !== 'setpw' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = 'Введи почту.'; return; }
+  if (authMode !== 'reset' && pass.length < (authMode === 'setpw' ? 8 : 1)) { err.textContent = authMode === 'setpw' ? 'Пароль не короче 8 символов.' : 'Введи пароль.'; return; }
+  if (authMode === 'setpw' && pass !== $('f-pass2').value) { err.textContent = 'Пароли не совпадают.'; return; }
+  btn.disabled = true;
+  try {
+    if (authMode === 'login') {
+      const { error } = await sb.auth.signInWithPassword({ email, password: pass });
+      if (error) throw error;
+    } else if (authMode === 'reset') {
+      const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
+      if (error) throw error;
+      showAuth('login'); toast('Ссылка отправлена, проверь почту');
+    } else {
+      const { error } = await sb.auth.updateUser({ password: pass });
+      if (error) throw error;
+      toast('Пароль сохранён');
+      history.replaceState(null, '', location.pathname + location.search);
+      await enter();
+    }
+  } catch (ex) { err.textContent = AUTH_ERRORS[ex.message] || ex.message || 'Не получилось, попробуй ещё раз.'; }
+  btn.disabled = false;
+});
+
+let entered = false;
+async function enter() {
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) { showAuth('login'); return; }
+  const { data: prof } = await sb.from('profiles').select('is_admin,email').eq('id', session.user.id).maybeSingle();
+  me = { id: session.user.id, email: session.user.email, is_admin: !!prof?.is_admin };
+  $('auth').hidden = true;
+  document.body.classList.remove('booting', 'locked');
+  $('me-email').textContent = me.email;
+  $('me-role').textContent = me.is_admin ? 'Администратор' : 'Участник';
+  $('admin').hidden = !me.is_admin;
+  if (entered) { loadFeed(); return; }
+  entered = true;
+  const params = new URLSearchParams(location.search);
+  const startId = parseId(params.get('id') || '');
+  const startTab = startId ? 'check' : (['check', 'settings'].includes(params.get('tab')) ? params.get('tab') : 'feed');
+  switchTab(startTab, { keepUrl: true });
+  if (startId) { $('q').value = startId; check(startId); }
+  await loadFeed();
+  loadStatus(); renderPush(); renderInstall(); subscribeLive();
+  if (me.is_admin) loadUsers();
+}
+$('signout').onclick = async () => {
+  if (!confirm('Выйти из аккаунта? Уведомления на этом устройстве перестанут приходить.')) return;
+  await dropSub();
+  await sb.auth.signOut();
+  location.replace(location.pathname);
+};
+
+async function loadUsers() {
+  const { data } = await sb.from('profiles').select('email,is_admin,created_at').order('created_at');
+  $('users').innerHTML = (data || []).map(u => `<div class="user"><span>${esc(u.email)}</span><span class="muted">${u.is_admin ? 'админ' : new Date(u.created_at).toLocaleDateString('ru')}</span></div>`).join('');
+}
+$('invite-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const email = $('invite-email').value.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { toast('Введи почту'); return; }
+  $('invite-btn').disabled = true;
+  const { data, error } = await sb.functions.invoke('invite', { body: { email } });
+  $('invite-btn').disabled = false;
+  let msg = data?.error;
+  if (error) { try { msg = (await error.context.json()).error; } catch { msg = error.message; } }
+  if (msg) { toast(msg); return; }
+  $('invite-email').value = ''; toast('Приглашение отправлено на ' + email); loadUsers();
+});
+
+/* =========================================================
    Запуск
    ========================================================= */
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js').catch(() => {});
   navigator.serviceWorker.addEventListener('message', e => { if (e.data === 'feed-updated') loadFeed(); });
 }
-const params = new URLSearchParams(location.search);
-const startId = parseId(params.get('id') || '');
-const startTab = startId ? 'check' : (['check', 'settings'].includes(params.get('tab')) ? params.get('tab') : 'feed');
-switchTab(startTab, { keepUrl: true });
-if (startId) { $('q').value = startId; check(startId); }
-loadFeed();
-loadStatus();
-renderPush();
-renderInstall();
+sb.auth.onAuthStateChange((event, session) => {
+  if (event === 'PASSWORD_RECOVERY') { setTimeout(() => showAuth('setpw'), 0); return; }
+  if (event === 'SIGNED_IN' && !entered && LINK_TYPE !== 'invite' && LINK_TYPE !== 'recovery') setTimeout(enter, 0);
+  if (event === 'SIGNED_OUT') { me = null; entered = false; showAuth('login'); }
+});
+(async () => {
+  await sb.auth.getSession(); // разбирает токен из ссылки письма, если он есть
+  if (LINK_ERROR) { showAuth('login', 'Ссылка из письма недействительна или устарела. Попроси новое приглашение или сбрось пароль.'); history.replaceState(null, '', location.pathname); return; }
+  if (LINK_TYPE === 'invite' || LINK_TYPE === 'recovery') {
+    const { data: { session } } = await sb.auth.getSession();
+    if (session) { showAuth('setpw'); return; }
+  }
+  enter();
+})();
 document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState !== 'visible') return;
-  loadFeed(); renderPush();
-  if (!lastRun || Date.now() - Date.parse(lastRun.at) > 4 * 60000) loadStatus();
+  if (document.visibilityState !== 'visible' || !me) return;
+  loadFeed(); renderPush(); loadStatus();
   if (tab === 'feed') scheduleSeen();
 });
-setInterval(() => { if (document.visibilityState === 'visible') { loadFeed(); renderStatus(); } }, 60000);
-setInterval(() => { if (document.visibilityState === 'visible') loadStatus(); }, 5 * 60000);
+setInterval(() => { if (document.visibilityState === 'visible' && me) { loadFeed(); loadStatus(); } }, 60000);
