@@ -1,6 +1,6 @@
 // Приглашение нового пользователя по почте. Вызывать может только администратор.
 // Пользователь получает письмо со ссылкой и сам задаёт пароль на сайте.
-import { createClient } from 'npm:@supabase/supabase-js@2.45.4';
+import { createClient } from 'npm:@supabase/supabase-js@2.119.2';
 
 const SITE = Deno.env.get('SITE_URL') ?? 'https://neymean.github.io/app-regions/';
 const cors = {

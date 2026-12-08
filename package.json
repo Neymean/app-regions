@@ -6,7 +6,7 @@
     "track": "node scripts/track.mjs"
   },
   "dependencies": {
-    "@supabase/supabase-js": "^2.45.4",
+    "@supabase/supabase-js": "^2.119.2",
     "web-push": "^3.6.7"
   }
 }
