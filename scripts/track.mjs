@@ -11,7 +11,7 @@ const env = process.env;
 const CATALOG_REPO = env.CATALOG_REPO || 'krohoborapp/krohobor';
 const CATALOG_PATH = env.CATALOG_PATH || 'catalog.txt';
 const COUNTRY = env.COUNTRY || 'ru';
-const TG_CHANNELS = (env.TG_CHANNELS ?? 'krohobortv').split(',').map(s => s.trim()).filter(Boolean);
+const TG_CHANNELS = (env.TG_CHANNELS ?? 'krohobortv,appbankRU,concertzaal,Romancev768').split(',').map(s => s.trim()).filter(Boolean);
 const CHART_FEEDS = (env.CHART_FEEDS ?? 'topfreeapplications/limit=200,topfreeapplications/limit=200/genre=6015').split(',').filter(Boolean);
 const CHART_MAX_AGE_DAYS = +(env.CHART_MAX_AGE_DAYS || 7);   // «новинка» в чарте — вышла не раньше N дней назад
 const TG_MAX_AGE_DAYS = +(env.TG_MAX_AGE_DAYS || 90);        // из Telegram берём только недавно вышедшие
@@ -118,16 +118,37 @@ async function charts() {
 }
 
 /* ---------------- Telegram ---------------- */
-async function telegramIds() {
-  const out = new Map(); // id -> канал
+const SHORTENERS = /^https?:\/\/(u\.to|clck\.ru|bit\.ly|vk\.cc|tinyurl\.com|goo\.su|cutt\.ly|t\.ly|is\.gd|apple\.co)\//i;
+const APP_ID_RE = /apps\.apple\.com\/[^"'<>\s]*?\bid(\d{6,})/;
+// Возвращает Map<канал, Set<id>>. Короткие ссылки раскрываются один раз и запоминаются в state.short.
+async function telegramIds(state) {
+  const out = new Map();
+  state.short ||= {};
+  let resolved = 0;
   for (const ch of TG_CHANNELS) {
+    const ids = new Set();
     try {
       const r = await fetch(`https://t.me/s/${encodeURIComponent(ch)}`, { headers: { 'User-Agent': 'Mozilla/5.0 (app-regions-tracker)' } });
       if (!r.ok) { console.warn('tg', ch, r.status); continue; }
       const html = await r.text();
-      for (const m of html.matchAll(/apps\.apple\.com\/[^"'<>\s]*?\bid(\d{6,})/g)) if (!out.has(m[1])) out.set(m[1], ch);
-    } catch (e) { console.warn('tg', ch, e.message); }
+      for (const m of html.matchAll(new RegExp(APP_ID_RE.source, 'g'))) ids.add(m[1]);
+      const shorts = new Set([...html.matchAll(/href="(https?:\/\/[^"]+)"/g)].map(m => m[1].replace(/&amp;/g, '&')).filter(u => SHORTENERS.test(u)));
+      for (const u of shorts) {
+        if (!(u in state.short) && resolved < 25) {
+          resolved++;
+          try {
+            const rr = await fetch(u, { redirect: 'follow', headers: { 'User-Agent': 'Mozilla/5.0' }, signal: AbortSignal.timeout(8000) });
+            state.short[u] = rr.url.match(APP_ID_RE)?.[1] || null;
+          } catch { state.short[u] = null; }
+        }
+        if (state.short[u]) ids.add(state.short[u]);
+      }
+    } catch (e) { console.warn('tg', ch, e.message); continue; }
+    out.set(ch, ids);
   }
+  // не даём кэшу коротких ссылок расти бесконечно
+  const keys = Object.keys(state.short);
+  if (keys.length > 2000) for (const k of keys.slice(0, keys.length - 2000)) delete state.short[k];
   return out;
 }
 
@@ -214,10 +235,21 @@ async function main() {
 
   /* 2. Telegram */
   if (TG_CHANNELS.length) {
-    const tg = await telegramIds();
+    const byChannel = await telegramIds(state);
+    const tg = new Map(); // id -> канал (только каналы, которые уже читали раньше)
+    for (const [ch, ids] of byChannel) {
+      const key = 'tg:' + ch;
+      if (!state.sources[key] && !(ch === 'krohobortv' && state.sources.tg)) {
+        // новый канал: всё, что в нём уже есть, считаем старым — без уведомлений
+        ids.forEach(id => { state.seen[id] ||= now; });
+        state.sources[key] = now; console.log('tg: новый канал', ch, ids.size);
+        continue;
+      }
+      state.sources[key] ||= now;
+      for (const id of ids) if (!tg.has(id)) tg.set(id, ch);
+    }
     const fresh = [...tg.keys()].filter(id => !state.seen[id] && !inCatalog.has(id));
-    if (!state.sources.tg) { fresh.forEach(id => { state.seen[id] = now; }); state.sources.tg = now; console.log('tg: первичная инициализация', fresh.length); }
-    else if (fresh.length) {
+    if (fresh.length) {
       const { map } = await lookupMany(fresh);
       const rest = fresh.filter(id => !map.has(id));
       if (rest.length) (await lookupMany(rest, 'us')).map.forEach((v, k) => map.set(k, v));
