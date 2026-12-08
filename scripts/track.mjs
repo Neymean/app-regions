@@ -263,6 +263,7 @@ async function main() {
   });
 
   if (!firstRun) await sendPush(events);
+  if (env.TEST_PUSH) await sendPush([{ t: 'added', id: '1629869891', name: 'Тест с сервера', dev: 'GitHub Actions: ключи в порядке' }]);
 }
 
 main().catch(e => { console.error(e); process.exit(1); });

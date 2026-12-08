@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: '*/5 * * * *'   # каждые 5 минут (минимум GitHub; фактически запуск бывает с задержкой)
   workflow_dispatch:
+    inputs:
+      test_push:
+        description: 'Отправить тестовое уведомление'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -29,6 +34,7 @@ jobs:
           VAPID_PUBLIC_KEY: BJ1JRXpElXb3zHFPT8Yyy3LT4KghjqK-fS8Iqv-7p1yiSzVHou3wFMwgH6KKkjRBHqf_ZtsCOwddqWuaOEt799k
           VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
           PUSH_SUBSCRIPTIONS: ${{ secrets.PUSH_SUBSCRIPTIONS }}
+          TEST_PUSH: ${{ inputs.test_push && '1' || '' }}
       - name: Сохранить изменения
         run: |
           if [ -n "$(git status --porcelain data)" ]; then
