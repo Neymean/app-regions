@@ -613,6 +613,26 @@ $('share').onclick = () => {
 };
 
 /* =========================================================
+   Переход из уведомления: открыть карточку приложения
+   ========================================================= */
+let pendingApp = null;
+async function openAppCard(id) {
+  id = String(id);
+  // убираем ?app= из адреса, чтобы при обновлении страницы карточка не открывалась снова
+  const u = new URL(location.href); u.searchParams.delete('app'); history.replaceState(null, '', u);
+  if (tab !== 'feed') switchTab('feed');
+  if (!feed?.events.some(e => e.id === id)) await loadFeed(); // уведомление могло прийти раньше, чем обновилась лента
+  let ev = feed?.events.find(e => e.id === id);
+  if (!ev) {
+    const { data } = await sb.from('events').select('*').eq('app_id', id).order('date', { ascending: false }).limit(1);
+    if (data?.[0]) ev = fromRow(data[0]);
+  }
+  if (ev) { closeSheet(); openSheet(ev); return; }
+  // приложения нет в ленте (например, тестовое уведомление) — показываем, где оно доступно
+  switchTab('check'); $('q').value = id; check(id);
+}
+
+/* =========================================================
    Вход, пароль, аккаунт
    ========================================================= */
 let authMode = 'login'; // login | reset | setpw
@@ -690,7 +710,10 @@ async function doEnter() {
   switchTab(startTab, { keepUrl: true });
   if (startId) { $('q').value = startId; check(startId); }
   await loadFeed();
+  const startApp = (params.get('app') || '').replace(/\D/g, '');
+  if (startApp) openAppCard(startApp);
   loadStatus(); renderPush(); renderInstall(); subscribeLive(); loadChannels();
+  if (pendingApp) { openAppCard(pendingApp); pendingApp = null; }
   if (me.is_admin) loadUsers();
 }
 
@@ -762,7 +785,10 @@ $('invite-form').addEventListener('submit', async e => {
    ========================================================= */
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js').catch(() => {});
-  navigator.serviceWorker.addEventListener('message', e => { if (e.data === 'feed-updated') loadFeed(); });
+  navigator.serviceWorker.addEventListener('message', e => {
+    if (e.data === 'feed-updated') loadFeed();
+    if (e.data?.type === 'open-app') { if (me) openAppCard(e.data.id); else pendingApp = e.data.id; }
+  });
 }
 sb.auth.onAuthStateChange((event, session) => {
   if (event === 'PASSWORD_RECOVERY') { setTimeout(() => showAuth('setpw'), 0); return; }

@@ -1,5 +1,5 @@
 'use strict';
-const VERSION = 'v16';
+const VERSION = 'v17';
 const SHELL = 'shell-' + VERSION;
 const DATA = 'data';
 const SHELL_FILES = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png'];
@@ -45,7 +45,7 @@ self.addEventListener('push', e => {
     await self.registration.showNotification(p.title || 'Новое приложение', {
       body: p.body || '', tag: p.tag, renotify: true,
       icon: p.icon || 'icons/icon-192.png', badge: 'icons/icon-192.png',
-      data: { url: p.url || './' }
+      data: { url: p.url || './', app: p.app || null }
     });
     // открытые окна обновят ленту сразу
     for (const c of await self.clients.matchAll({ type: 'window' })) c.postMessage('feed-updated');
@@ -56,9 +56,16 @@ self.addEventListener('notificationclick', e => {
   e.notification.close();
   const target = new URL(e.notification.data?.url || './', self.registration.scope).href;
   const inScope = target.startsWith(self.registration.scope);
-  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
-    // ссылка на App Store открывается напрямую — iOS сразу переключится в App Store
-    if (inScope) for (const c of list) if ('focus' in c) { c.navigate(target); return c.focus(); }
-    return self.clients.openWindow(target);
+  const app = e.notification.data?.app || new URL(target).searchParams.get('app');
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(async list => {
+    // приложение уже открыто: показываем в нём нужную карточку, без перезагрузки
+    if (inScope) for (const c of list) {
+      if (!('focus' in c)) continue;
+      await c.focus();
+      if (app) c.postMessage({ type: 'open-app', id: app }); else c.navigate(target);
+      return;
+    }
+    // закрыто: запускаем наше приложение сразу на этой карточке
+    return self.clients.openWindow(inScope ? target : self.registration.scope);
   }));
 });

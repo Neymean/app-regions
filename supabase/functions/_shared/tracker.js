@@ -76,9 +76,10 @@ export async function runTracker({ env, createClient, loadWebPush, log = console
     }
     const webpush = await loadWebPush();
     webpush.setVapidDetails(SITE, env.VAPID_PUBLIC_KEY, env.VAPID_PRIVATE_KEY);
-    const store = id => `https://apps.apple.com/${COUNTRY}/app/id${id}`;
+    // нажатие открывает наше приложение сразу на карточке этого приложения
+    const card = id => `${SITE}?app=${encodeURIComponent(id)}`;
     const payloads = fresh.length <= 4
-      ? fresh.map(e => ({ title: e.name, body: `${TITLES[e.t] || ''}${e.dev ? ' · ' + e.dev : ''}\nНажми, чтобы открыть в App Store`, icon: e.icon, url: store(e.id), tag: 'app-' + e.id }))
+      ? fresh.map(e => ({ title: e.name, body: `${TITLES[e.t] || ''}${e.dev ? ' · ' + e.dev : ''}`, icon: e.icon, url: card(e.id), app: String(e.id), tag: 'app-' + e.id }))
       : [{ title: `Новых приложений: ${fresh.length}`, body: fresh.slice(0, 5).map(e => e.name).join(', '), url: SITE, tag: 'feed' }];
     let sent = 0;
     for (const [endpoint, sub] of subs) for (const p of payloads) {
@@ -93,7 +94,12 @@ export async function runTracker({ env, createClient, loadWebPush, log = console
   }
 
   if (test) {
-    const sent = await sendPush([{ t: 'added', id: '1629869891', name: 'Проверка уведомлений', dev: 'Сервер работает' }], test.userId);
+    // тест ведёт на настоящую карточку: берём самое свежее приложение из ленты
+    const { data: last } = await sb.from('events').select('app_id,name,icon').in('t', ['added', 'tg', 'chart', 'appeared'])
+      .order('date', { ascending: false }).limit(1);
+    const ev = last?.[0];
+    const sent = await sendPush([{ t: 'added', id: ev?.app_id || '1629869891', name: 'Проверка: ' + (ev?.name || 'уведомления работают'),
+      dev: 'нажми, чтобы открыть карточку', icon: ev?.icon }], test.userId);
     return { test: true, sent };
   }
 
