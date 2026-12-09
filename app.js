@@ -29,11 +29,6 @@ function toast(text) {
 }
 const HOME = 'ru';
 const storeUrl = id => `https://apps.apple.com/${HOME}/app/id${encodeURIComponent(id)}`;
-const REPO = (() => {
-  const owner = location.hostname.endsWith('.github.io') ? location.hostname.split('.')[0] : 'neymean';
-  const repo = location.hostname.endsWith('.github.io') ? (location.pathname.split('/').filter(Boolean)[0] || 'app-regions') : 'app-regions';
-  return owner + '/' + repo;
-})();
 const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const standalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 
@@ -70,7 +65,7 @@ function switchTab(name, { keepUrl } = {}) {
     history.replaceState(null, '', u);
   }
   if (name === 'feed') { renderFeed(); scheduleSeen(); }
-  if (name === 'settings') { renderPush(); renderInstall(); loadChannels(); loadApple(); }
+  if (name === 'settings') { renderPush(); renderInstall(); loadChannels(); }
   $('nav-title').textContent = { feed: 'Новинки', check: 'Где доступно', settings: 'Настройки' }[name];
   $('scroller').scrollTo({ top: 0 });
   onScroll();
@@ -291,7 +286,6 @@ function openSheet(e) {
   $('sh-note').hidden = !gone;
   $('sh-note').textContent = gone ? 'Похоже, Apple уже удалила это приложение: его нет ни в одном магазине. Ссылка может не открыться.' : '';
   $('sh-store').href = storeUrl(e.id);
-  updateSheetGet(e);
   const dlg = $('sheet');
   if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
   dlg.scrollTop = 0;
@@ -313,7 +307,6 @@ async function shareLink(title, url) {
    ========================================================= */
 const VAPID_PUBLIC = 'BJ1JRXpElXb3zHFPT8Yyy3LT4KghjqK-fS8Iqv-7p1yiSzVHou3wFMwgH6KKkjRBHqf_ZtsCOwddqWuaOEt799k';
 const b64uToBytes = s => { const b = atob((s + '='.repeat((4 - s.length % 4) % 4)).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(b, c => c.charCodeAt(0)); };
-const SHARE_ICON = '<svg class="ios-share" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 async function pushState() {
   if (isIOS && !standalone()) return { s: 'install' };
@@ -687,7 +680,7 @@ async function doEnter() {
   switchTab(startTab, { keepUrl: true });
   if (startId) { $('q').value = startId; check(startId); }
   await loadFeed();
-  loadStatus(); renderPush(); renderInstall(); subscribeLive(); loadChannels(); loadApple();
+  loadStatus(); renderPush(); renderInstall(); subscribeLive(); loadChannels();
   if (me.is_admin) loadUsers();
 }
 
@@ -786,128 +779,6 @@ setInterval(() => { if (document.visibilityState === 'visible' && me) { loadFeed
 const isTextField = el => el && (el.tagName === 'TEXTAREA' || (el.tagName === 'INPUT' && !['button', 'submit', 'checkbox', 'radio'].includes(el.type)));
 document.addEventListener('focusin', e => { if (isTextField(e.target)) document.body.classList.add('kb'); });
 document.addEventListener('focusout', () => setTimeout(() => { if (!isTextField(document.activeElement)) document.body.classList.remove('kb'); }, 50));
-
-/* =========================================================
-   Apple ID: подключение и автополучение бесплатных приложений
-   ========================================================= */
-let appleAcc = null, appleBuys = new Map();
-const COUNTRY_NAME = c => c ? countryName(c) : 'неизвестна';
-const BUY_TEXT = { ok: 'Получено', owned: 'Уже было', paid: 'Платное, пропущено', failed: 'Не вышло', expired: 'Сессия истекла' };
-
-// вызов серверной функции: возвращает данные или бросает ошибку с понятным текстом
-async function callFn(name, body) {
-  const { data, error } = await sb.functions.invoke(name, { body });
-  if (error) { let msg = error.message; try { msg = (await error.context.json()).error || msg; } catch { /* текст как есть */ } throw new Error(msg); }
-  if (data?.error) throw new Error(data.error);
-  return data;
-}
-
-async function loadApple() {
-  if (!me) return;
-  const { data } = await sb.from('apple_accounts').select('*').eq('user_id', me.id).maybeSingle();
-  appleAcc = data || null;
-  const { data: buys } = appleAcc ? await sb.from('apple_purchases').select('app_id,name,icon,status,message,auto,at').eq('user_id', me.id).order('at', { ascending: false }).limit(50) : { data: [] };
-  appleBuys = new Map((buys || []).map(b => [b.app_id, b]));
-  renderApple(buys || []);
-}
-function renderApple(buys) {
-  const card = $('apple-card'), foot = $('apple-foot'), hist = $('apple-history');
-  const icon = `<span class="ri" style="--c:var(--green)"><svg><use href="#i-download"/></svg></span>`;
-  if (!appleAcc) {
-    card.innerHTML = `<button class="row link-row" type="button" id="ap-open">${icon}<div class="row-main"><b>Подключить Apple ID</b><p>Бесплатные новинки сами окажутся в покупках</p></div><svg class="chev"><use href="#i-chev"/></svg></button>`;
-    foot.textContent = 'Лучше подключить второй Apple ID той страны, где выходят нужные приложения (например, Россия).';
-    hist.innerHTML = '';
-    $('ap-open').onclick = openAppleDlg;
-    return;
-  }
-  const expired = appleAcc.status !== 'ok';
-  card.innerHTML = `
-    <div class="row">${icon}<div class="row-main"><b>${esc(appleAcc.apple_id)}</b><p>Страна магазина: ${esc(COUNTRY_NAME(appleAcc.country))}</p></div></div>
-    ${expired ? `<button class="row link-row warn-row" type="button" id="ap-reconnect"><span class="ri" style="--c:var(--red)"><svg><use href="#i-refresh"/></svg></span><div class="row-main"><b>Нужно войти заново</b><p>${esc(appleAcc.status_msg || 'Сессия Apple ID истекла')}</p></div><svg class="chev"><use href="#i-chev"/></svg></button>` : ''}
-    <div class="row"><span class="ri" style="--c:var(--blue)"><svg><use href="#i-bell"/></svg></span><div class="row-main"><b>Получать новинки сами</b></div>
-      <label class="switch"><input type="checkbox" id="ap-auto" ${appleAcc.auto ? 'checked' : ''} aria-label="Получать новинки автоматически"><span></span></label></div>
-    <button class="row danger" type="button" id="ap-off">Отключить Apple ID</button>`;
-  foot.textContent = appleAcc.auto
-    ? 'Новые приложения из каталога и Telegram-каналов добавляются в покупки сразу после появления. Скачать их можно в App Store → профиль → «Покупки».'
-    : 'Автополучение выключено. Получить приложение можно вручную: кнопка «Получить на Apple ID» в карточке приложения.';
-  hist.innerHTML = buys.length ? `<h3 class="group-h">Последние</h3><div class="group hist">` + buys.slice(0, 8).map(b =>
-    `<div class="row">${b.icon ? `<img class="app-ic" src="${esc(b.icon)}" alt="">` : `<span class="app-ic ph">${esc((b.name || '?')[0])}</span>`}
-      <div class="row-main"><b>${esc(b.name || 'ID ' + b.app_id)}</b><p>${b.auto ? 'Автоматически' : 'Вручную'} · ${ago(b.at)}</p></div>
-      <span class="value st-${esc(b.status)}" style="font-size:14px">${BUY_TEXT[b.status] || esc(b.status)}</span></div>`).join('') + '</div>' : '';
-  $('ap-auto').onchange = async e => {
-    const { error } = await sb.from('apple_accounts').update({ auto: e.target.checked }).eq('user_id', me.id);
-    if (error) { toast('Ошибка: ' + error.message); e.target.checked = !e.target.checked; return; }
-    appleAcc.auto = e.target.checked; renderApple(buys);
-  };
-  $('ap-off').onclick = async () => {
-    if (!confirm('Отключить ' + appleAcc.apple_id + '? Токен будет удалён с сервера.')) return;
-    try { await callFn('apple', { action: 'disconnect' }); toast('Apple ID отключён'); } catch (err) { toast('Ошибка: ' + err.message); }
-    loadApple();
-  };
-  $('ap-reconnect') && ($('ap-reconnect').onclick = () => openAppleDlg(appleAcc.apple_id));
-}
-
-let apStep = 'cred';
-function openAppleDlg(prefill) {
-  apStep = 'cred';
-  $('ap-cred').hidden = false; $('ap-code-box').hidden = true;
-  $('ap-id').value = typeof prefill === 'string' ? prefill : (appleAcc?.apple_id || '');
-  $('ap-pass').value = ''; $('ap-code').value = ''; $('ap-err').textContent = '';
-  $('ap-btn').textContent = 'Продолжить'; $('ap-btn').disabled = false;
-  $('ap-title').textContent = 'Подключить Apple ID';
-  $('ap-sub').textContent = 'Бесплатные новинки будут сами добавляться в покупки этого аккаунта.';
-  const d = $('apple-dlg'); d.showModal ? d.showModal() : d.setAttribute('open', '');
-}
-function closeAppleDlg() { $('ap-pass').value = ''; $('ap-code').value = ''; const d = $('apple-dlg'); if (d.open) d.close ? d.close() : d.removeAttribute('open'); }
-$('ap-close').onclick = closeAppleDlg;
-$('apple-dlg').addEventListener('click', e => { if (e.target === $('apple-dlg')) closeAppleDlg(); });
-$('apple-dlg').addEventListener('close', () => { $('ap-pass').value = ''; $('ap-code').value = ''; }); // пароль не остаётся в форме
-$('ap-form').addEventListener('submit', async e => {
-  e.preventDefault();
-  const appleId = $('ap-id').value.trim(), password = $('ap-pass').value, code = $('ap-code').value.replace(/\D/g, '');
-  if (!appleId || !password) { $('ap-err').textContent = 'Введи Apple ID и пароль.'; return; }
-  if (apStep === 'code' && code.length !== 6) { $('ap-err').textContent = 'Код — 6 цифр с iPhone, iPad или Mac.'; return; }
-  $('ap-err').textContent = ''; $('ap-btn').disabled = true; $('ap-btn').textContent = 'Проверяю…';
-  try {
-    const r = await callFn('apple', { action: 'login', appleId, password, code: apStep === 'code' ? code : '' });
-    if (r.needCode) {
-      apStep = 'code';
-      $('ap-cred').hidden = true; $('ap-code-box').hidden = false;
-      $('ap-title').textContent = 'Код подтверждения';
-      $('ap-sub').textContent = 'Apple показал код на твоих устройствах. Введи его здесь.';
-      $('ap-btn').textContent = 'Подтвердить'; $('ap-btn').disabled = false;
-      setTimeout(() => $('ap-code').focus(), 50);
-      return;
-    }
-    closeAppleDlg();
-    toast('Apple ID подключён' + (r.country ? ' · ' + countryName(r.country) : ''));
-    loadApple();
-  } catch (err) {
-    $('ap-err').textContent = err.message;
-    $('ap-btn').disabled = false; $('ap-btn').textContent = apStep === 'code' ? 'Подтвердить' : 'Продолжить';
-  }
-});
-
-// кнопка в карточке приложения
-function updateSheetGet(e) {
-  const b = $('sh-get');
-  b.hidden = !appleAcc;
-  if (!appleAcc || !e) return;
-  const prev = appleBuys.get(String(e.id));
-  $('sh-get-sub').textContent = appleAcc.status !== 'ok' ? 'Сначала переподключи Apple ID в настройках'
-    : prev ? `${BUY_TEXT[prev.status] || prev.status}: ${prev.message || ''}` : `Добавить в покупки ${appleAcc.apple_id}`;
-}
-$('sh-get').onclick = async () => {
-  const e = sheetApp; if (!e || !appleAcc) return;
-  if (appleAcc.status !== 'ok') { closeSheet(); switchTab('settings'); return; }
-  const b = $('sh-get'); b.disabled = true; $('sh-get-sub').textContent = 'Получаю…';
-  try {
-    const r = await callFn('apple', { action: 'buy', appId: e.id, name: e.name, icon: e.icon });
-    toast(r.status === 'ok' ? 'Добавлено в покупки' : r.message || BUY_TEXT[r.status]);
-  } catch (err) { toast('Ошибка: ' + err.message); }
-  b.disabled = false;
-  await loadApple(); updateSheetGet(e);
-};
 
 /* ---------------------------------------------------------
    Ошибка iOS: в приложении с экрана «Домой» с прозрачной строкой состояния страница сдвигается

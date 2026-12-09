@@ -143,10 +143,6 @@
     <div class="group" id="push-card"></div>
     <p class="group-f" id="push-foot"></p>
 
-    <h3 class="group-h">Автополучение в App Store</h3>
-    <div class="group" id="apple-card"></div>
-    <p class="group-f" id="apple-foot"></p>
-    <div id="apple-history"></div>
 
     <div id="admin" hidden>
       <h3 class="group-h">Пригласить</h3>
@@ -215,35 +211,7 @@
   <div class="ribbon" id="sh-info"></div>
   <p class="sheet-note" id="sh-note" hidden></p>
   <div class="group">
-    <button class="row link-row" id="sh-get" type="button" hidden><span class="ri" style="--c:var(--green)"><svg><use href="#i-download"/></svg></span><div class="row-main"><b>Получить на Apple ID</b><p id="sh-get-sub">Добавить в покупки подключённого аккаунта</p></div><svg class="chev"><use href="#i-chev"/></svg></button>
     <button class="row link-row" id="sh-check" type="button"><span class="ri" style="--c:var(--blue)"><svg><use href="#i-globe"/></svg></span><div class="row-main"><b>Где доступно</b><p>Проверить все 175 магазинов</p></div><svg class="chev"><use href="#i-chev"/></svg></button>
-  </div>
-</dialog>
-
-<!-- ============ Подключение Apple ID ============ -->
-<dialog id="apple-dlg" class="sheet" aria-labelledby="ap-title">
-  <div class="grabber" aria-hidden="true"></div>
-  <button class="sheet-close" id="ap-close" type="button" aria-label="Закрыть"><svg><use href="#i-x"/></svg></button>
-  <div class="ap-head">
-    <span class="ap-logo"><svg><use href="#i-download"/></svg></span>
-    <h2 id="ap-title">Подключить Apple ID</h2>
-    <p id="ap-sub">Бесплатные новинки будут сами добавляться в покупки этого аккаунта.</p>
-  </div>
-  <form id="ap-form" novalidate>
-    <div class="fields" id="ap-cred">
-      <label class="field"><span>Apple ID</span><input id="ap-id" type="email" inputmode="email" autocomplete="username" placeholder="name@icloud.com" required></label>
-      <label class="field"><span>Пароль</span><input id="ap-pass" type="password" autocomplete="current-password" placeholder="Пароль Apple ID" required></label>
-    </div>
-    <div class="fields" id="ap-code-box" hidden>
-      <label class="field"><span>Код</span><input id="ap-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6 цифр с устройства Apple"></label>
-    </div>
-    <p id="ap-err" class="form-err" role="alert"></p>
-    <button id="ap-btn" class="btn-primary" type="submit">Продолжить</button>
-  </form>
-  <div class="ap-notes">
-    <p><b>Как это работает.</b> Сервер один раз входит в Apple ID и сохраняет только токен сессии. Пароль нигде не хранится. Токен закрыт от всех, включая других пользователей приложения.</p>
-    <p><b>Только бесплатные.</b> Платные приложения пропускаются, деньги не списываются.</p>
-    <p><b>Риск.</b> Это неофициальный способ, тот же, что у утилиты ipatool. Apple может попросить войти заново или ограничить аккаунт, поэтому лучше подключить второй Apple ID. Страна аккаунта должна совпадать со страной, где вышло приложение.</p>
   </div>
 </dialog>
 
