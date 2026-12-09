@@ -1,8 +1,11 @@
 'use strict';
-const VERSION = 'v19';
+const VERSION = 'v20';
 const SHELL = 'shell-' + VERSION;
 const DATA = 'data';
-const SHELL_FILES = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png'];
+const SHELL_FILES = [
+  './', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest',
+  'icons/regions-touch-180.png', 'icons/regions-192.png', 'icons/regions-512.png', 'icons/icon-192.png'
+];
 
 self.addEventListener('install', e => {
   // cache: 'reload' — мимо HTTP-кэша браузера, чтобы не закэшировать старые файлы
@@ -44,7 +47,7 @@ self.addEventListener('push', e => {
     if (self.navigator.setAppBadge) self.navigator.setAppBadge().catch(() => {});
     await self.registration.showNotification(p.title || 'Новое приложение', {
       body: p.body || '', tag: p.tag, renotify: true,
-      icon: p.icon || 'icons/icon-192.png', badge: 'icons/icon-192.png',
+      icon: p.icon || 'icons/regions-192.png', badge: 'icons/icon-192.png',
       data: { url: p.url || './', app: p.app || null }
     });
     // открытые окна обновят ленту сразу
