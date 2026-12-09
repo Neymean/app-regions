@@ -616,10 +616,59 @@ $('share').onclick = () => {
    Переход из уведомления: открыть карточку приложения
    ========================================================= */
 let pendingApp = null;
+let openingPush = Promise.resolve();
+const PUSH_OPEN_KEY = new URL('./pending-push-open', location.href).href;
+const PUSH_OPEN_RECEIPT = 'app-regions:last-opened-push';
+let openedPush = null;
+
+function openPendingPush(intent) {
+  openingPush = openingPush.then(async () => {
+    if (!me || !entered) {
+      if (intent) pendingApp = intent;
+      return;
+    }
+    if (!intent && 'caches' in window) {
+      const response = await caches.match(PUSH_OPEN_KEY, { cacheName: 'push-open' }).catch(() => null);
+      const stored = await response?.json().catch(() => null);
+      if (stored?.token && Date.now() - stored.time < 5 * 60 * 1000) intent = stored;
+    }
+    if (!/^\d+$/.test(String(intent?.id || ''))) return;
+    let receipt = openedPush;
+    try { receipt ||= localStorage.getItem(PUSH_OPEN_RECEIPT); } catch { /* хранилище недоступно */ }
+    if (intent.token && intent.token === receipt) {
+      if (new URLSearchParams(location.search).get('push') === intent.token) clearAppLink();
+      return;
+    }
+    await openAppCard(intent.id);
+    clearAppLink();
+    if (intent.token) {
+      openedPush = intent.token;
+      try { localStorage.setItem(PUSH_OPEN_RECEIPT, openedPush); } catch { /* хранилище недоступно */ }
+    }
+  }).catch(error => console.warn('Не удалось открыть карточку из уведомления', error));
+  return openingPush;
+}
+
+let pushRetryTimers = [];
+function checkPushOnResume() {
+  if (document.visibilityState !== 'visible') return;
+  pushRetryTimers.forEach(timer => clearTimeout(timer));
+  openPendingPush();
+  pushRetryTimers = [setTimeout(openPendingPush, 700), setTimeout(openPendingPush, 1500)];
+}
+
+function clearAppLink() {
+  // убираем ?app= из адреса, чтобы при обновлении страницы карточка не открывалась снова
+  const u = new URL(location.href);
+  if (u.searchParams.has('app')) {
+    u.searchParams.delete('app');
+    u.searchParams.delete('push');
+    history.replaceState(null, '', u);
+  }
+}
+
 async function openAppCard(id) {
   id = String(id);
-  // убираем ?app= из адреса, чтобы при обновлении страницы карточка не открывалась снова
-  const u = new URL(location.href); u.searchParams.delete('app'); history.replaceState(null, '', u);
   if (tab !== 'feed') switchTab('feed');
   if (!feed?.events.some(e => e.id === id)) await loadFeed(); // уведомление могло прийти раньше, чем обновилась лента
   let ev = feed?.events.find(e => e.id === id);
@@ -711,9 +760,10 @@ async function doEnter() {
   if (startId) { $('q').value = startId; check(startId); }
   await loadFeed();
   const startApp = (params.get('app') || '').replace(/\D/g, '');
-  if (startApp) openAppCard(startApp);
+  const intent = pendingApp || (startApp ? { id: startApp, token: params.get('push') } : null);
+  pendingApp = null;
+  await openPendingPush(intent);
   loadStatus(); renderPush(); renderInstall(); subscribeLive(); loadChannels();
-  if (pendingApp) { openAppCard(pendingApp); pendingApp = null; }
   if (me.is_admin) loadUsers();
 }
 
@@ -787,7 +837,7 @@ if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js').catch(() => {});
   navigator.serviceWorker.addEventListener('message', e => {
     if (e.data === 'feed-updated') loadFeed();
-    if (e.data?.type === 'open-app') { if (me) openAppCard(e.data.id); else pendingApp = e.data.id; }
+    if (e.data?.type === 'open-app') openPendingPush(e.data);
   });
 }
 sb.auth.onAuthStateChange((event, session) => {
@@ -806,9 +856,12 @@ sb.auth.onAuthStateChange((event, session) => {
 })();
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState !== 'visible' || !me) return;
+  checkPushOnResume();
   loadFeed(); renderPush(); loadStatus();
   if (tab === 'feed') scheduleSeen();
 });
+window.addEventListener('focus', checkPushOnResume);
+window.addEventListener('pageshow', checkPushOnResume);
 setInterval(() => { if (document.visibilityState === 'visible' && me) { loadFeed(); loadStatus(); } }, 60000);
 
 // iOS поднимает «прилипшие» к низу элементы вместе с клавиатурой — пока вводится текст, прячем нижнюю панель

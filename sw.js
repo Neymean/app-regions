@@ -1,5 +1,5 @@
 'use strict';
-const VERSION = 'v17';
+const VERSION = 'v18';
 const SHELL = 'shell-' + VERSION;
 const DATA = 'data';
 const SHELL_FILES = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png'];
@@ -52,20 +52,44 @@ self.addEventListener('push', e => {
   })());
 });
 
+const PUSH_OPEN_CACHE = 'push-open';
+const PUSH_OPEN_KEY = new URL('./pending-push-open', self.registration.scope);
+
+async function openNotification(data) {
+  const scope = self.registration.scope;
+  const target = new URL(data?.url || './', scope);
+  const inScope = target.href.startsWith(scope);
+  const app = String(data?.app || (inScope && target.searchParams.get('app')) || '');
+  const intent = /^\d+$/.test(app) ? { id: app, token: crypto.randomUUID(), time: Date.now() } : null;
+  if (intent) {
+    // iOS может восстановить окно, пока обработчик сообщений ещё не работает.
+    try {
+      const cache = await caches.open(PUSH_OPEN_CACHE);
+      await cache.put(PUSH_OPEN_KEY, new Response(JSON.stringify(intent)));
+    } catch { /* остаются сообщение и адрес запуска */ }
+  }
+
+  const list = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+  const client = list.find(c => c.url.startsWith(scope));
+  if (client && (intent || inScope)) {
+    if (intent) client.postMessage({ type: 'open-app', ...intent });
+    try {
+      if (await client.focus()) {
+        if (!intent) await client.navigate(target.href);
+        return;
+      }
+    } catch { /* окно могло закрыться или iOS могла отклонить фокус */ }
+  }
+
+  const launch = inScope ? target : new URL(scope);
+  if (intent) {
+    launch.searchParams.set('app', intent.id);
+    launch.searchParams.set('push', intent.token);
+  }
+  await self.clients.openWindow(launch.href);
+}
+
 self.addEventListener('notificationclick', e => {
   e.notification.close();
-  const target = new URL(e.notification.data?.url || './', self.registration.scope).href;
-  const inScope = target.startsWith(self.registration.scope);
-  const app = e.notification.data?.app || new URL(target).searchParams.get('app');
-  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(async list => {
-    // приложение уже открыто: показываем в нём нужную карточку, без перезагрузки
-    if (inScope) for (const c of list) {
-      if (!('focus' in c)) continue;
-      await c.focus();
-      if (app) c.postMessage({ type: 'open-app', id: app }); else c.navigate(target);
-      return;
-    }
-    // закрыто: запускаем наше приложение сразу на этой карточке
-    return self.clients.openWindow(inScope ? target : self.registration.scope);
-  }));
+  e.waitUntil(openNotification(e.notification.data));
 });
