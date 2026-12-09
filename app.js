@@ -126,7 +126,16 @@ $('chips').addEventListener('click', e => {
   feedFilter = b.dataset.f; store.set('feedFilter', feedFilter); shown = 60; renderFeed();
 });
 
-const isGone = e => !e.icon && !e.dev; // приложение уже удалено из App Store (данных о нём нет нигде)
+// Удалено ли приложение из App Store сейчас: последнее событие о доступности — «пропало»,
+// или о нём вообще нет данных (ни иконки, ни разработчика)
+let availability = new Map();
+function rebuildAvailability() {
+  availability = new Map();
+  for (const e of feed?.events || []) {           // события отсортированы от новых к старым
+    if ((e.t === 'removed' || e.t === 'appeared') && !availability.has(e.id)) availability.set(e.id, e.t);
+  }
+}
+const isGone = e => availability.get(e.id) === 'removed' || (!e.icon && !e.dev);
 const big = url => url ? url.replace(/\/\d+x\d+bb\./, '/512x512bb.') : url;
 const iconHtml = (e, cls = 'app-ic') => e.icon
   ? `<img class="${cls}" src="${esc(e.icon)}" alt="" loading="lazy">`
@@ -171,6 +180,7 @@ function renderFeed() {
   }
   const s = seenAt();
   const items = visible.map((e, i) => ({ e, i }));
+  rebuildAvailability();
   const alive = items.filter(x => !isGone(x.e) || x.e.t === 'removed');
   const gone = items.filter(x => isGone(x.e) && x.e.t !== 'removed');
   let html = '';

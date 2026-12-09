@@ -9,7 +9,15 @@
 
 const DEFAULT_CHANNELS = ['krohobortv', 'appbankRU', 'concertzaal', 'Romancev768'];
 const ICON_STORES = ['us', 'kz', 'by', 'am', 'ge', 'uz', 'kg', 'tr', 'ae', 'de', 'gb', 'ca', 'au', 'rs', 'cy'];
-const ICON_TRIES = 3, MISSES_TO_REMOVE = 2, MAX_EVENTS = 600;
+const ICON_TRIES = 3, MISSES_TO_REMOVE = 2, CONFIRM_TRIES = 3, MAX_EVENTS = 600;
+
+// Сравнение версий вида 2.13.35: >0 — a новее b
+function verCmp(a, b) {
+  const pa = String(a).split(/[.\-]/).map(x => parseInt(x, 10) || 0), pb = String(b).split(/[.\-]/).map(x => parseInt(x, 10) || 0);
+  for (let i = 0; i < Math.max(pa.length, pb.length); i++) { const d = (pa[i] || 0) - (pb[i] || 0); if (d) return d; }
+  return 0;
+}
+const maxVer = (a, b) => !a ? (b || null) : !b ? a : (verCmp(a, b) >= 0 ? a : b);
 const SHORTENERS = /^https?:\/\/(u\.to|clck\.ru|bit\.ly|vk\.cc|tinyurl\.com|goo\.su|cutt\.ly|t\.ly|is\.gd|apple\.co)\//i;
 const APP_ID_RE = /apps\.apple\.com\/[^"'<>\s]*?\bid(\d{6,})/;
 const TITLES = { added: 'Новое в каталоге', tg: 'Новое из Telegram', chart: 'Новинка в топе App Store', appeared: 'Появилось в App Store' };
@@ -99,13 +107,26 @@ export async function runTracker({ env, createClient, loadWebPush, log = console
     if (!ids.length) return [];
     for (let attempt = 0; attempt < 3; attempt++) {
       try {
-        const r = await fetch(`https://itunes.apple.com/lookup?country=${country}&entity=software&id=${ids.join(',')}`, { signal: timeout(15000) });
+        // параметр _ — чтобы не получить ответ из кэша CDN Apple
+        const r = await fetch(`https://itunes.apple.com/lookup?country=${country}&entity=software&id=${ids.join(',')}&_=${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`, { signal: timeout(15000), cache: 'no-store' });
         if (r.ok) return (await r.json()).results || [];
         log('lookup HTTP', r.status);
       } catch (e) { log('lookup error', e.message); }
       await sleep(2000 * (attempt + 1));
     }
     return null;
+  }
+  // Перепроверка одного приложения: CONFIRM_TRIES отдельных запросов с паузами. Возвращает, в скольких оно нашлось.
+  async function confirm(id, country = COUNTRY) {
+    let found = 0, total = 0;
+    for (let i = 0; i < CONFIRM_TRIES; i++) {
+      if (i) await sleep(700);
+      const out = await lookup([id], country);
+      if (!out) continue;
+      total++;
+      if (out.some(a => String(a.trackId) === String(id))) found++;
+    }
+    return { found, total };
   }
   async function lookupMany(ids, country) {
     const map = new Map(), failed = new Set();
@@ -205,17 +226,30 @@ export async function runTracker({ env, createClient, loadWebPush, log = console
       if (failed.has(app.id)) continue;
       const cur = {
         name: app.name, cat: app.cat, icon: base.icon || null, dev: base.dev || null,
-        ru: !!a, ver: a?.version || prev?.ver || null,
-        misses: a ? 0 : Math.min((prev?.misses || 0) + 1, MISSES_TO_REMOVE),
+        ru: prev ? !!prev.ru : !!a,
+        ver: maxVer(prev?.ver, a?.version),          // версия только растёт: устаревший ответ Apple её не откатит
+        misses: a ? 0 : (prev?.misses || 0) + 1,
         since: prev?.since || now,
         iconTries: base.icon ? 0 : Math.min((prev?.iconTries || 0) + (iconTried.has(app.id) ? 1 : 0), ICON_TRIES)
       };
       if (!prev) { if (!firstRun) announce({ t: 'added', ...base, ver: a?.version, date: now }); else state.seen[app.id] ||= now; }
       else {
-        if (a && !prev.ru) events.push({ t: 'appeared', ...base, ver: a.version, date: now });
-        if (!a && prev.ru && cur.misses >= MISSES_TO_REMOVE) events.push({ t: 'removed', ...base, date: now });
-        if (!a && prev.ru && cur.misses < MISSES_TO_REMOVE) cur.ru = true;
-        if (a && prev.ver && a.version && a.version !== prev.ver) events.push({ t: 'version', ...base, ver: a.version, prev: prev.ver, date: now });
+        // Сервера Apple отвечают вперемешку свежими и устаревшими данными. Поэтому любое изменение
+        // доступности перепроверяется несколькими отдельными запросами, и все они должны согласиться.
+        if (a && !prev.ru) {
+          const c = await confirm(app.id);
+          if (c.total >= 2 && c.found === c.total) { cur.ru = true; events.push({ t: 'appeared', ...base, ver: a.version, date: now }); }
+          else log('appeared не подтверждено', app.name, `${c.found}/${c.total}`);
+        }
+        if (!a && prev.ru) {
+          if (cur.misses >= MISSES_TO_REMOVE) {
+            const c = await confirm(app.id);
+            if (c.total >= 2 && c.found === 0) { cur.ru = false; events.push({ t: 'removed', ...base, date: now }); }
+            else { cur.misses = 0; log('removed не подтверждено', app.name, `${c.found}/${c.total}`); }
+          }
+        }
+        if (cur.misses > MISSES_TO_REMOVE + 1) cur.misses = MISSES_TO_REMOVE + 1;
+        if (a && prev.ver && a.version && verCmp(a.version, prev.ver) > 0) events.push({ t: 'version', ...base, ver: a.version, prev: prev.ver, date: now });
       }
       state.apps[app.id] = cur;
     }
