@@ -28,7 +28,7 @@ function toast(text) {
   clearTimeout(toast.h); toast.h = setTimeout(() => { t.hidden = true; }, 2400);
 }
 const HOME = 'ru';
-const storeUrl = id => `https://apps.apple.com/${HOME}/app/id${encodeURIComponent(id)}`;
+const storeUrl = (id, country = HOME) => `https://apps.apple.com/${country}/app/id${encodeURIComponent(id)}`;
 const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const standalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 
@@ -275,10 +275,23 @@ $('refresh').onclick = async () => {
    Карточка приложения
    ========================================================= */
 let sheetApp = null;
+let sheetLookup = 0;
+const CARD_REGIONS = ['ru', 'kz', 'us', 'de'];
+
+async function loadCardRegions(id) {
+  const lookup = ++sheetLookup;
+  const regions = CARD_REGIONS.map(c => ({ c, n: countryName(c), r: null, price: '', err: false }));
+  const draw = () => { $('sh-regions').innerHTML = regions.map(row => regionHtml(row, id)).join(''); };
+  draw();
+  await Promise.all(regions.map(async row => {
+    try { await lookupRegion(row, id); } catch { row.err = true; }
+    if (lookup === sheetLookup && $('sheet').open) draw();
+  }));
+}
+
 function openSheet(e) {
   if (!e) return;
   sheetApp = e;
-  const gone = isGone(e);
   $('sh-ic').hidden = !e.icon; if (e.icon) $('sh-ic').src = big(e.icon);
   $('sh-ph').hidden = !!e.icon; $('sh-ph').textContent = (e.name || '?').trim()[0] || '?';
   $('sh-bg').style.backgroundImage = e.icon ? `url('${big(e.icon)}')` : 'none';
@@ -287,24 +300,27 @@ function openSheet(e) {
   const d = new Date(e.date);
   const cells = [
     ['Откуда', TAG[e.t] || e.t, e.src && e.src !== TAG[e.t] ? e.src : ''],
-    ['Появилось', ago(e.date), d.toLocaleString('ru', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })],
+    ['Событие', ago(e.date), d.toLocaleString('ru', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })],
     e.cat && ['Категория', e.cat, ''],
     e.ver && ['Версия', e.ver, e.prev ? 'было ' + e.prev : ''],
     ['ID', e.id, '']
   ].filter(Boolean);
   $('sh-info').innerHTML = cells.map(([k, v, s]) => `<div class="rb"><small>${k}</small><b>${esc(v)}</b><span>${esc(s) || '&nbsp;'}</span></div>`).join('');
-  $('sh-note').hidden = !gone;
-  $('sh-note').textContent = gone ? 'Похоже, Apple уже удалила это приложение: его нет ни в одном магазине. Ссылка может не открыться.' : '';
-  $('sh-store').href = storeUrl(e.id);
   const dlg = $('sheet');
   if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
   dlg.scrollTop = 0;
+  loadCardRegions(e.id);
 }
 function closeSheet() { const d = $('sheet'); if (d.open) { if (d.close) d.close(); else d.removeAttribute('open'); } }
 $('sh-close').onclick = closeSheet;
 $('sheet').addEventListener('click', e => { if (e.target === $('sheet')) closeSheet(); }); // нажатие на фон
 $('sh-check').onclick = () => { const id = sheetApp.id; closeSheet(); switchTab('check'); $('q').value = id; check(id); };
-$('sh-share').onclick = () => shareLink(sheetApp.name, storeUrl(sheetApp.id));
+$('sh-share').onclick = () => {
+  const url = new URL(location.pathname, location.origin);
+  url.searchParams.set('tab', 'check');
+  url.searchParams.set('id', sheetApp.id);
+  shareLink(sheetApp.name, url.href);
+};
 async function shareLink(title, url) {
   try {
     if (navigator.share) await navigator.share({ title, url });
@@ -366,7 +382,7 @@ async function renderPush() {
     card.innerHTML = `
       <div class="row">${bell}<div class="row-main"><b>Уведомления</b></div><span class="value on">Включены</span></div>
       <div class="row"><span class="ri" style="--c:var(--blue)"><svg><use href="#i-plane"/></svg></span><div class="row-main"><b>Проверить</b></div><button class="btn-small gray" type="button" id="p-test">Отправить</button></div>`;
-    foot.textContent = 'Новинка придёт на это устройство через пару минут после появления. Нажатие на уведомление сразу откроет App Store.';
+    foot.textContent = 'Нажатие на уведомление откроет карточку приложения в «Новинках».';
     saveSub(st.sub).catch(() => {}); // на случай, если подписка обновилась или была сделана до входа
   } else if (st.s === 'off') {
     card.innerHTML = `<div class="row">${bell}<div class="row-main"><b>Уведомления</b></div><button class="btn-small" type="button" id="p-on">Включить</button></div>`;
@@ -447,7 +463,6 @@ const PRIORITY = ['ru', 'kz', 'by', 'ua', 'us', 'gb', 'de', 'tr', 'pl', 'cn'];
 const SHORT = { us: 'США', gb: 'Великобритания', ae: 'ОАЭ', kr: 'Южная Корея', hk: 'Гонконг', cn: 'Китай', mo: 'Макао', xk: 'Косово' };
 const regionNames = (() => { try { return new Intl.DisplayNames(['ru'], { type: 'region' }); } catch { return null; } })();
 const countryName = c => SHORT[c] || (() => { try { return regionNames.of(c.toUpperCase()); } catch { return c.toUpperCase(); } })();
-const flagEmoji = c => String.fromCodePoint(...[...c.toUpperCase()].map(ch => 0x1F1A5 + ch.charCodeAt(0)));
 const prio = c => { const i = PRIORITY.indexOf(c); return i < 0 ? 99 : i; };
 
 let useJsonp = false;
@@ -492,6 +507,18 @@ const rows = STORES.map(c => ({ c, n: countryName(c), r: null, price: '', err: f
 let filter = 'all', runId = 0, checked = 0, currentId = null;
 const priceText = a => typeof a.price !== 'number' ? '' : a.price === 0 ? 'Бесплатно' : (a.formattedPrice || `${a.price} ${a.currency || ''}`);
 
+function regionHtml(row, id) {
+  const { c, n, r, price, err } = row;
+  const body = `<img class="fl" src="https://flagcdn.com/w40/${c}.png" alt="" width="24" height="18" loading="lazy">` +
+    `<span class="nn">${esc(n)}</span>`;
+  if (r === true) {
+    return `<a class="c ok" href="${esc(storeUrl(id, c))}" target="_blank" rel="noopener" aria-label="Открыть App Store: ${esc(n)}${price ? ', ' + esc(price) : ''}">${body}` +
+      `<span class="pr">${esc(price || 'В App Store')}</span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></a>`;
+  }
+  const status = err ? 'Нет ответа' : r === false ? 'Недоступно' : 'Проверяем…';
+  return `<div class="c${r === false ? ' no' : ''}">${body}<span class="pr">${status}</span></div>`;
+}
+
 function render() {
   const home = rows.find(x => x.c === HOME);
   const key = $('key');
@@ -501,14 +528,15 @@ function render() {
   const rank = x => x.r === true ? 0 : x.r === null ? 1 : 2;
   const list = rows.slice()
     .sort((a, b) => rank(a) - rank(b) || prio(a.c) - prio(b.c) || a.n.localeCompare(b.n, 'ru'))
-    .filter(x => filter === 'all' || (filter === 'ok' ? x.r === true : x.r === false))
+    .filter(x => filter === 'all' || (filter === 'ok' ? x.r === true : x.r === false && !x.err))
     .filter(x => !q || x.n.toLowerCase().includes(q) || x.c === q);
-  $('grid').innerHTML = list.map(x => {
-    const cls = x.r === true ? 'ok' : x.r === false ? 'no' : 'wait';
-    return `<div class="c ${cls}"><img class="fl" src="https://flagcdn.com/w40/${x.c}.png" alt="${flagEmoji(x.c)}" width="24" height="18" loading="lazy">` +
-      `<span class="nn">${esc(x.n)}</span>${x.r ? `<span class="pr">${esc(x.price)}</span>` : ''}` +
-      `<span class="st">${x.r === true ? '<svg><use href="#i-check"/></svg>' : x.r === false ? '<svg><use href="#i-x"/></svg>' : ''}</span></div>`;
-  }).join('') || '<div class="c no"><span class="nn">Нет стран под этот фильтр</span></div>';
+  $('grid').innerHTML = list.map(row => regionHtml(row, currentId)).join('') || '<div class="c no"><span class="nn">Нет стран под этот фильтр</span></div>';
+  const available = rows.filter(row => row.r === true).sort((a, b) => prio(a.c) - prio(b.c))[0];
+  $('store').hidden = !available;
+  if (available) {
+    $('store').href = storeUrl(currentId, available.c);
+    $('store').textContent = `App Store · ${available.c.toUpperCase()}`;
+  }
   const ok = rows.filter(x => x.r === true).length;
   $('sum-n').textContent = ok;
   $('sum-t').textContent = checked < rows.length ? `найдено · проверено ${checked} из ${rows.length}` : `из ${rows.length} стран`;
@@ -522,24 +550,32 @@ function showApp(a) {
   const src = big(a.artworkUrl512 || a.artworkUrl100 || a.artworkUrl60 || '');
   $('ic').src = src; $('ic').hidden = !src;
 }
+async function lookupRegion(row, id) {
+  const data = await itunes('lookup', { id, country: row.c, _: Date.now().toString(36) });
+  const app = data.resultCount > 0 ? data.results[0] : null;
+  row.r = !!app;
+  row.price = app ? priceText(app) : '';
+  return app;
+}
+
 async function checkOne(row, id, my) {
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
-      const d = await itunes('lookup', { id, country: row.c, _: Date.now().toString(36) });
+      const result = { c: row.c };
+      const app = await lookupRegion(result, id);
       if (my !== runId) return;
-      row.r = d.resultCount > 0;
-      if (row.r) { const a = d.results[0]; row.price = priceText(a); if (!$('nm').textContent || row.c === HOME) showApp(a); }
+      Object.assign(row, result);
+      if (app && (!$('nm').textContent || row.c === HOME)) showApp(app);
       return;
     } catch { await sleep(400 * (attempt + 1)); }
   }
-  if (my === runId) { row.r = false; row.err = true; }
+  if (my === runId) row.err = true;
 }
 async function check(id) {
   const my = ++runId; checked = 0; currentId = id;
   rows.forEach(x => { x.r = null; x.price = ''; x.err = false; });
   $('nm').textContent = ''; $('dv').textContent = ''; $('ver').textContent = ''; $('ic').hidden = true;
   $('result').hidden = false; $('err').textContent = ''; $('pick').innerHTML = '';
-  $('store').href = storeUrl(id);
   const u = new URL(location.href); u.searchParams.set('tab', 'check'); u.searchParams.set('id', id); history.replaceState(null, '', u);
   render();
   const queue = rows.slice(); let i = 0;
@@ -553,11 +589,12 @@ async function check(id) {
   if (my !== runId) return;
   const failed = rows.filter(x => x.err).length;
   if (failed > rows.length / 2) $('err').textContent = 'Apple ответил не на все запросы. Попробуй ещё раз чуть позже.';
-  else if (!rows.some(x => x.r)) {
+  else if (!failed && !rows.some(x => x.r)) {
     $('err').textContent = 'Приложение не найдено ни в одной стране: возможно, его уже удалили.';
     const known = feed?.events.find(e => e.id === id) || (await sb.from('catalog').select('name').eq('id', id).maybeSingle()).data;
+    if (my !== runId) return;
     $('nm').textContent = known ? known.name : 'ID ' + id;
-  } else if (failed) $('err').textContent = `В ${failed} странах Apple не ответил, они отмечены как «нет». Повтори проверку.`;
+  } else if (failed) $('err').textContent = `Нет ответа от App Store: ${failed} из ${rows.length} регионов. Повтори проверку.`;
   render();
 }
 function pickItem(img, title, sub, id) {

@@ -220,10 +220,11 @@ body.locked .nav{display:none}
 .c .fl{width:24px;height:18px;border-radius:4px;object-fit:cover;flex:none;box-shadow:0 0 0 .5px var(--sep);font-size:14px}
 .c .nn{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .c .pr{color:var(--label-2);font-size:14px;white-space:nowrap}
-.c .st{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;flex:none}
-.c.ok .st{background:var(--green);color:#fff}
-.c.no{color:var(--label-3)}.c.no .st{color:var(--label-3);font-size:12px}
-.c.wait{opacity:.45}.c.wait .st{background:var(--fill)}
+.countries a.c .nn{color:var(--blue)}
+.countries a.c:active{background:var(--fill)}
+.countries a.c:focus-visible{outline:2px solid var(--blue);outline-offset:-3px}
+.c .chev{flex:none}
+.c.no{color:var(--label-2)}
 .footnote{color:var(--label-2);font-size:13px;text-align:center;margin:28px 12px 8px;line-height:1.4}
 
 /* ---------- вход ---------- */
@@ -279,7 +280,8 @@ body.kb .tabbar,body.kb .toast{display:none}
 .rb small{display:block;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--label-3)}
 .rb b{display:block;font-size:17px;font-weight:700;color:var(--label-2);margin:4px 0 2px;white-space:nowrap}
 .rb span{display:block;font-size:12px;color:var(--label-3);white-space:nowrap}
-.sheet-note{background:color-mix(in srgb,var(--orange) 14%,transparent);color:var(--orange);border-radius:12px;padding:11px 14px;font-size:14px;margin:-4px 0 16px}
+.sheet .countries{margin-bottom:12px}
+@media (max-width:380px){.sheet-ic{width:88px;height:88px;border-radius:20px}}
 
 /* ---------- всплывающее сообщение ---------- */
 .toast{position:fixed;left:0;right:0;margin:0 auto;width:max-content;max-width:calc(100% - 40px);z-index:50;
