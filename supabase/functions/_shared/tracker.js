@@ -83,9 +83,19 @@ export async function runTracker({ env, createClient, loadWebPush, log = console
       : [{ title: `Новых приложений: ${fresh.length}`, body: fresh.slice(0, 5).map(e => e.name).join(', '), url: SITE, tag: 'feed' }];
     let sent = 0;
     for (const [endpoint, sub] of subs) for (const p of payloads) {
-      try { await webpush.sendNotification(sub, JSON.stringify(p), { TTL: 6 * 3600, urgency: 'high' }); sent++; }
+      try {
+        const options = { TTL: 6 * 3600, urgency: 'high', timeout: 5000 };
+        try {
+          await webpush.sendNotification(sub, JSON.stringify(p), options);
+        } catch (e) {
+          if (e.statusCode < 500 && e.statusCode !== 429) throw e;
+          await sleep(1000);
+          await webpush.sendNotification(sub, JSON.stringify(p), options);
+        }
+        sent++;
+      }
       catch (e) {
-        log('push fail', e.statusCode, e.body || e.message);
+        log('push fail', e.statusCode || 'network', p.tag);
         if (e.statusCode === 404 || e.statusCode === 410) { await sb.from('push_subs').delete().eq('endpoint', endpoint); break; }
       }
     }
@@ -180,13 +190,15 @@ export async function runTracker({ env, createClient, loadWebPush, log = console
       for (const m of html.matchAll(new RegExp(APP_ID_RE.source, 'g'))) res.ids.add(m[1]);
       const shorts = new Set([...html.matchAll(/href="(https?:\/\/[^"]+)"/g)].map(m => m[1].replace(/&amp;/g, '&')).filter(u => SHORTENERS.test(u)));
       for (const u of shorts) {
-        if (!(u in state.short)) {
+        const cached = state.short[u];
+        if (!cached || (cached.retryAt && cached.retryAt <= Date.now())) {
           try {
             const rr = await fetch(u, { redirect: 'follow', headers: { 'User-Agent': 'Mozilla/5.0' }, signal: timeout(8000) });
-            state.short[u] = rr.url.match(APP_ID_RE)?.[1] || null;
-          } catch { state.short[u] = null; }
+            state.short[u] = rr.url.match(APP_ID_RE)?.[1] || { retryAt: Date.now() + (rr.ok ? 3600000 : 120000) };
+            rr.body?.cancel().catch(() => {});
+          } catch { state.short[u] = { retryAt: Date.now() + 120000 }; }
         }
-        if (state.short[u]) res.ids.add(state.short[u]);
+        if (typeof state.short[u] === 'string') res.ids.add(state.short[u]);
       }
       res.links = res.ids.size; res.ok = true;
     } catch (e) { res.error = e.message; }
@@ -267,6 +279,7 @@ export async function runTracker({ env, createClient, loadWebPush, log = console
   let channelRows = must(await sb.from('channels').select('name'), 'channels');
   const channels = channelRows.length ? channelRows.map(r => r.name) : DEFAULT_CHANNELS;
   const tg = new Map();
+  state.tgPending ||= {};
   for (const ch of channels) {
     const res = await readChannel(ch, state);
     const { ids, ...status } = res;
@@ -280,15 +293,25 @@ export async function runTracker({ env, createClient, loadWebPush, log = console
     }
     for (const id of ids) if (!tg.has(id)) tg.set(id, ch);
   }
-  const tgFresh = [...tg.keys()].filter(id => !state.seen[id] && !inCatalog.has(id));
+  for (const [id, channel] of tg) {
+    if (!state.seen[id] && !inCatalog.has(id)) state.tgPending[id] ||= { channel, at: now };
+  }
+  for (const [id, item] of Object.entries(state.tgPending)) {
+    if (daysAgo(item.at) > 1) state.seen[id] ||= now;
+    if (state.seen[id] || inCatalog.has(id)) delete state.tgPending[id];
+  }
+  const tgFresh = Object.keys(state.tgPending);
   if (tgFresh.length) {
     const { map } = await lookupMany(tgFresh);
     const rest = tgFresh.filter(id => !map.has(id));
     if (rest.length) (await lookupMany(rest, 'us')).map.forEach((v, k) => map.set(k, v));
     for (const id of tgFresh) {
       const a = map.get(id);
-      if (!a || daysAgo(a.releaseDate) > TG_MAX_AGE_DAYS) { state.seen[id] = now; continue; }
-      announce({ t: 'tg', id, name: a.trackName, dev: a.artistName, icon: a.artworkUrl100, cat: a.primaryGenreName, ver: a.version, src: 't.me/' + tg.get(id), date: now });
+      if (!a) continue;
+      const { channel } = state.tgPending[id];
+      delete state.tgPending[id];
+      if (daysAgo(a.releaseDate) > TG_MAX_AGE_DAYS) { state.seen[id] = now; continue; }
+      announce({ t: 'tg', id, name: a.trackName, dev: a.artistName, icon: a.artworkUrl100, cat: a.primaryGenreName, ver: a.version, src: 't.me/' + channel, date: now });
     }
   }
   const shortKeys = Object.keys(state.short);
@@ -325,7 +348,7 @@ export async function runTracker({ env, createClient, loadWebPush, log = console
     }
   }
   const pushed = firstRun ? 0 : await sendPush(events);
-  const summary = { at: now, ok: true, events: events.length, pushed, catalog: catalogDue, ms: Date.now() - t0, by: env.RUNNER || 'unknown' };
+  const summary = { at: now, ok: true, events: events.length, pushed, telegramPending: Object.keys(state.tgPending).length, catalog: catalogDue, ms: Date.now() - t0, by: env.RUNNER || 'unknown' };
   await kvSet('status', summary);
   log('готово:', JSON.stringify(summary), events.map(e => `${e.t}:${e.name}`).join('; '));
   return summary;
