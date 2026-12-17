@@ -98,19 +98,54 @@ const SEEN = 'seenAt';
 const seenAt = () => store.get(SEEN) || '';
 
 const fromRow = r => ({ t: r.t, id: r.app_id, name: r.name, dev: r.dev, icon: r.icon, cat: r.cat, src: r.src, ver: r.ver, prev: r.prev, date: new Date(r.date).toISOString() });
-async function loadFeed() {
-  if (!me) return;
-  const { data, error } = await sb.from('events').select('*').order('date', { ascending: false }).limit(600);
-  if (!error) {
+let feedRequest = null;
+const feedCacheKey = userId => 'feedCache:' + userId;
+const feedNotice = document.createElement('p');
+feedNotice.className = 'feed-notice';
+feedNotice.setAttribute('role', 'status');
+feedNotice.hidden = true;
+$('chips').before(feedNotice);
+try { localStorage.removeItem('feedCache'); } catch { /* storage unavailable */ }
+
+function loadFeed() {
+  if (!me) return Promise.resolve(false);
+  if (feedRequest) return feedRequest;
+  const userId = me.id;
+  feedRequest = updateFeed(userId).finally(() => { feedRequest = null; });
+  return feedRequest;
+}
+
+async function updateFeed(userId) {
+  let fresh = false;
+  try {
+    const { data, error } = await sb.from('events').select('*').order('date', { ascending: false }).limit(600)
+      .abortSignal(AbortSignal.timeout(12000));
+    if (error) throw error;
+    if (me?.id !== userId) return false;
     feed = { events: data.map(fromRow) };
-    store.set('feedCache', JSON.stringify(feed));
-  } else if (!feed) {
-    try { feed = JSON.parse(store.get('feedCache')); } catch { /* нет копии */ }
+    store.set(feedCacheKey(userId), JSON.stringify(feed));
+    fresh = true;
+  } catch {
+    if (me?.id !== userId) return false;
+    if (!feed) {
+      try {
+        const cached = JSON.parse(store.get(feedCacheKey(userId)));
+        if (Array.isArray(cached?.events)) feed = cached;
+      } catch { /* no saved feed */ }
+    }
   }
-  feed ||= { events: [] };
-  if (!seenAt() && feed.events[0]) store.set(SEEN, feed.events[0].date); // первый визит: старое не считаем новым
-  if (tab === 'feed') renderFeed();
-  updateBadge();
+  feedNotice.hidden = fresh;
+  feedNotice.textContent = fresh ? '' : feed
+    ? 'Не удалось обновить ленту. Показана сохранённая версия.'
+    : 'Не удалось загрузить ленту. Нажми «Обновить», чтобы попробовать снова.';
+  if (feed) {
+    if (!seenAt() && feed.events[0]) store.set(SEEN, feed.events[0].date);
+    if (tab === 'feed') renderFeed();
+    updateBadge();
+  } else {
+    $('feed').replaceChildren();
+  }
+  return fresh;
 }
 
 function renderChips() {
@@ -167,6 +202,7 @@ function heroHtml(e, i) {
 let visible = [], goneOpen = false;
 function renderFeed() {
   if (!feed) {
+    if (!feedNotice.hidden) return;
     $('feed').innerHTML = '<div class="feed-group skeleton" style="margin-top:12px">' + Array.from({ length: 5 }, () =>
       '<div class="feed-row"><span class="app-ic"></span><div class="feed-main"><div class="sk" style="width:62%"></div><div class="sk" style="width:38%"></div></div></div>').join('') + '</div>';
     return;
@@ -257,7 +293,7 @@ function subscribeLive() {
 }
 function renderStatus() {
   const el = $('live'), txt = $('live-text');
-  if (!lastRun) { el.classList.remove('stale'); txt.textContent = 'Слежение · каждые 2 мин'; return; }
+  if (!lastRun) { el.classList.add('stale'); txt.textContent = 'Статус слежения недоступен'; return; }
   const min = (Date.now() - Date.parse(lastRun.at)) / 60000;
   const stale = min > 10 || !lastRun.ok; // проверка идёт каждые 2 минуты: 10 минут тишины — повод насторожиться
   el.classList.toggle('stale', stale);
@@ -267,8 +303,13 @@ function renderStatus() {
 
 $('refresh').onclick = async () => {
   const b = $('refresh'); b.classList.add('spin');
-  await Promise.all([loadFeed(), loadStatus(), sleep(500)]);
-  b.classList.remove('spin'); toast('Лента обновлена');
+  void loadStatus();
+  try {
+    const [fresh] = await Promise.all([loadFeed(), sleep(500)]);
+    if (fresh) toast('Лента обновлена');
+  } finally {
+    b.classList.remove('spin');
+  }
 };
 
 /* =========================================================
@@ -845,6 +886,7 @@ $('channels').addEventListener('click', async e => {
 $('signout').onclick = async () => {
   if (!confirm('Выйти из аккаунта? Уведомления на этом устройстве перестанут приходить.')) return;
   await dropSub();
+  try { localStorage.removeItem(feedCacheKey(me.id)); } catch { /* storage unavailable */ }
   await sb.auth.signOut();
   location.replace(location.pathname);
 };
