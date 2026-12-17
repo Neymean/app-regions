@@ -309,3 +309,15 @@ body.kb .tabbar,body.kb .toast{display:none}
   color: var(--label-2);
   font-size: 14px;
 }
+
+.center-panel { margin-top: 12px; padding: 14px; }
+.center-panel summary { cursor: pointer; font-weight: 650; }
+.center-panel[open] summary { margin-bottom: 12px; }
+.center-panel fieldset { border: 0; padding: 0; margin: 0 0 14px; }
+.center-panel legend { font-weight: 600; margin-bottom: 6px; }
+.center-panel label { display: flex; align-items: center; gap: 8px; min-height: 36px; }
+.center-panel input { accent-color: var(--blue); }
+.center-entry { padding: 10px 0; border-top: 1px solid var(--material-line); overflow-wrap: anywhere; }
+.center-entry small { display: block; color: var(--label-2); margin: 3px 0; }
+.favorite-form { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 0; }
+.favorite-form select { min-width: 0; max-width: 100%; background: var(--grouped); color: var(--label); border: 1px solid var(--material-line); border-radius: 9px; padding: 8px; font: inherit; }

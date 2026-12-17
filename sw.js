@@ -1,5 +1,5 @@
 'use strict';
-const VERSION = 'v22';
+const VERSION = 'v23';
 const SHELL = 'shell-' + VERSION;
 const DATA = 'data';
 const SHELL_FILES = [

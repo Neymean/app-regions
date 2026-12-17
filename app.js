@@ -65,7 +65,7 @@ function switchTab(name, { keepUrl } = {}) {
     history.replaceState(null, '', u);
   }
   if (name === 'feed') { renderFeed(); scheduleSeen(); }
-  if (name === 'settings') { renderPush(); renderInstall(); loadChannels(); }
+  if (name === 'settings') { refreshOpenPanels(); renderPush(); renderInstall(); loadChannels(); }
   $('nav-title').textContent = { feed: 'Новинки', check: 'Где доступно', settings: 'Настройки' }[name];
   $('scroller').scrollTo({ top: 0 });
   onScroll();
@@ -337,6 +337,7 @@ function openSheet(e) {
   $('sh-ph').hidden = !!e.icon; $('sh-ph').textContent = (e.name || '?').trim()[0] || '?';
   $('sh-bg').style.backgroundImage = e.icon ? `url('${big(e.icon)}')` : 'none';
   $('sh-name').textContent = e.name;
+  renderFavoriteControl('sheet-favorite', e.id, e.name);
   $('sh-dev').textContent = e.dev || e.cat || '';
   const d = new Date(e.date);
   const cells = [
@@ -614,6 +615,7 @@ async function checkOne(row, id, my) {
 }
 async function check(id) {
   const my = ++runId; checked = 0; currentId = id;
+  renderFavoriteControl('result-favorite', id);
   rows.forEach(x => { x.r = null; x.price = ''; x.err = false; });
   $('nm').textContent = ''; $('dv').textContent = ''; $('ver').textContent = ''; $('ic').hidden = true;
   $('result').hidden = false; $('err').textContent = ''; $('pick').innerHTML = '';
@@ -978,3 +980,136 @@ addEventListener('load', fixViewport);
 setTimeout(fixViewport, 600); // iOS иногда меняет размеры окна уже после первой отрисовки
 addEventListener('orientationchange', () => setTimeout(fixViewport, 350));
 addEventListener('resize', () => { if (!isTextField(document.activeElement)) fixViewport(); });
+
+/* Настройки доставки и избранное */
+const alertTypes = [
+  ['added', 'Новое в каталоге'], ['tg', 'Новое из Telegram'], ['chart', 'Новинки из топа'],
+  ['appeared', 'Снова доступно'], ['removed', 'Пропало из магазина'], ['version', 'Новые версии']
+];
+
+async function loadAlertSettings() {
+  const button = $('alert-form').querySelector('button');
+  button.disabled = true;
+  const [preferences, channels] = await Promise.all([
+    sb.from('push_preferences').select('event_types,muted_channels').eq('user_id', me.id).maybeSingle(),
+    sb.from('channels').select('name').order('name')
+  ]);
+  if (preferences.error || channels.error) {
+    $('alert-types').textContent = 'Не удалось загрузить фильтры. Закрой раздел и открой снова.';
+    $('alert-channels').replaceChildren();
+    return;
+  }
+  const enabled = preferences.data?.event_types || alertTypes.slice(0, 4).map(([id]) => id);
+  const muted = preferences.data?.muted_channels || [];
+  const checkbox = (name, value, label, checked) => '<label><input type="checkbox" name="' + name
+    + '" value="' + esc(value) + '"' + (checked ? ' checked' : '') + '> ' + esc(label) + '</label>';
+  $('alert-types').innerHTML = alertTypes.map(([id, label]) => checkbox('event', id, label, enabled.includes(id))).join('');
+  $('alert-channels').innerHTML = channels.data.map(({ name }) => checkbox('channel', name.toLowerCase(), '@' + name,
+    !muted.includes(name.toLowerCase()))).join('') || '<p>Нет подключённых каналов.</p>';
+  button.disabled = false;
+}
+
+$('alert-form').onsubmit = async event => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const button = form.querySelector('button');
+  const muted_channels = [...form.querySelectorAll('input[name=channel]:not(:checked)')].map(input => input.value);
+  const event_types = new FormData(form).getAll('event');
+  button.disabled = true;
+  try {
+    const { error } = await sb.from('push_preferences').upsert({ user_id: me.id, event_types, muted_channels });
+    toast(error ? 'Не удалось сохранить фильтры' : 'Фильтры сохранены');
+  } finally { button.disabled = false; }
+};
+
+async function loadDeliveryHistory() {
+  const list = $('history-list');
+  list.textContent = 'Загружаю…';
+  const { data, error } = await sb.from('push_jobs')
+    .select('title,source,published_at,detected_at,accepted_at,status,attempts,last_error')
+    .eq('user_id', me.id).order('detected_at', { ascending: false }).limit(25);
+  if (error || !data.length) {
+    list.textContent = error ? 'Не удалось загрузить журнал' : 'Записей пока нет';
+    return;
+  }
+  const time = stamp => new Date(stamp).toLocaleString('ru');
+  list.innerHTML = data.map(job => {
+    const state = { accepted: 'Принято push-сервисом', failed: 'Не отправлено', queued: 'В очереди' }[job.status];
+    const dates = [
+      job.published_at && 'Пост ' + time(job.published_at),
+      'Обнаружено ' + time(job.detected_at),
+      job.accepted_at && 'Принято ' + time(job.accepted_at)
+    ].filter(Boolean);
+    return '<div class="center-entry"><b>' + esc(job.title) + '</b><small>'
+      + esc([job.source, state, ...dates, job.last_error, job.attempts && 'Попыток ' + job.attempts].filter(Boolean).join(' · '))
+      + '</small></div>';
+  }).join('');
+}
+$('history-refresh').onclick = loadDeliveryHistory;
+
+function renderFavoriteControl(containerId, id, name) {
+  const container = $(containerId);
+  container.replaceChildren();
+  const form = document.createElement('form');
+  form.className = 'favorite-form';
+  const select = document.createElement('select');
+  select.setAttribute('aria-label', 'Регион избранного');
+  const countries = rows.slice().sort((a, b) => a.c === 'ru' ? -1 : b.c === 'ru' ? 1 : a.n.localeCompare(b.n, 'ru'));
+  for (const country of countries) select.add(new Option(country.n, country.c));
+  const button = document.createElement('button');
+  button.className = 'btn-small';
+  button.textContent = 'В избранное';
+  form.append(select, button);
+  container.append(form);
+  form.onsubmit = async event => {
+    event.preventDefault();
+    button.disabled = true;
+    try {
+      const currentName = name || $('nm').textContent.trim() || 'ID ' + id;
+      const { error } = await sb.from('favorites').insert({ app_id: id, country: select.value, name: currentName.slice(0, 250) });
+      toast(!error ? 'Добавлено в избранное' : error.code === '23505' ? 'Уже отслеживается в этом регионе' : 'Не удалось добавить');
+    } finally { button.disabled = false; }
+  };
+}
+
+async function loadFavorites() {
+  const list = $('favorite-list');
+  list.textContent = 'Загружаю…';
+  const { data, error } = await sb.from('favorites').select('app_id,country,name,available,checked_at')
+    .eq('user_id', me.id).order('name');
+  if (error || !data.length) {
+    list.textContent = error ? 'Не удалось загрузить избранное' : 'В избранном пока пусто';
+    return;
+  }
+  list.innerHTML = data.map((item, index) => {
+    const status = item.available === null ? 'Ожидает проверки' : item.available ? 'Доступно' : 'Недоступно';
+    return '<div class="center-entry"><a href="' + esc(storeUrl(item.app_id, item.country))
+      + '" target="_blank" rel="noopener">' + esc(item.name) + '</a><small>'
+      + esc(countryName(item.country) + ' · ' + status) + '</small><button type="button" class="btn-small" data-remove-favorite="'
+      + index + '">Убрать</button></div>';
+  }).join('');
+  list.onclick = async event => {
+    const button = event.target.closest('[data-remove-favorite]');
+    if (!button) return;
+    const favorite = data[Number(button.dataset.removeFavorite)];
+    button.disabled = true;
+    const { error } = await sb.from('favorites').delete().match({
+      user_id: me.id, app_id: favorite.app_id, country: favorite.country
+    });
+    if (error) { toast('Не удалось убрать приложение'); button.disabled = false; }
+    else loadFavorites();
+  };
+}
+
+const notificationPanels = [
+  ['notification-settings', loadAlertSettings],
+  ['delivery-history', loadDeliveryHistory],
+  ['favorites-panel', loadFavorites]
+];
+for (const [id, load] of notificationPanels) {
+  $(id).addEventListener('toggle', () => { if ($(id).open && me) void load(); });
+}
+function refreshOpenPanels() {
+  if (!me) return;
+  for (const [id, load] of notificationPanels) if ($(id).open) void load();
+}

@@ -118,17 +118,91 @@ export async function runTracker({ env, createClient, loadWebPush, log = console
   const got = must(await sb.rpc('tracker_lock', { ttl_seconds: LOCK }), 'lock');
   if (!got) { log('lock: другой запуск ещё идёт, пропускаю'); return { skipped: true }; }
 
+  async function drainPushQueue() {
+    if (!env.VAPID_PRIVATE_KEY || !env.VAPID_PUBLIC_KEY) return 0;
+    const jobs = must(await sb.from('push_jobs').select('*').eq('status', 'queued')
+      .lte('next_at', new Date().toISOString()).order('next_at').limit(12), 'push jobs');
+    if (!jobs.length) return 0;
+    const subscriptions = must(await sb.from('push_subs').select('id,user_id,sub')
+      .in('id', [...new Set(jobs.map(j => j.subscription_id))]), 'push subscriptions');
+    const byId = new Map(subscriptions.map(sub => [sub.id, sub]));
+    const webpush = await loadWebPush();
+    webpush.setVapidDetails(SITE, env.VAPID_PUBLIC_KEY, env.VAPID_PRIVATE_KEY);
+    const results = await Promise.all(jobs.map(async job => {
+      const lease = new Date(Date.now() + 60000).toISOString();
+      const claim = must(await sb.from('push_jobs').update({ next_at: lease })
+        .eq('id', job.id).eq('status', 'queued').eq('next_at', job.next_at)
+        .select('id').maybeSingle(), 'push job claim');
+      if (!claim) return 0;
+      const sub = byId.get(job.subscription_id);
+      const attempts = job.attempts + 1;
+      const save = async values => must(await sb.from('push_jobs').update({ attempts, ...values })
+        .eq('id', job.id).eq('status', 'queued').eq('next_at', lease), 'push job result');
+      if (!sub || sub.user_id !== job.user_id) {
+        await save({ status: 'failed', last_error: 'Подписка отключена' });
+        return 0;
+      }
+      try {
+        await webpush.sendNotification(sub.sub, JSON.stringify({
+          title: job.title, body: job.body, app: job.app_id,
+          url: SITE + '?app=' + encodeURIComponent(job.app_id), tag: 'job-' + job.id
+        }), { TTL: 21600, urgency: 'high', timeout: 5000 });
+      } catch (error) {
+        const code = error.statusCode;
+        const retry = attempts < 8 && (!code || code === 429 || code >= 500);
+        const delay = Math.min(60, 2 ** (attempts - 1)) * 60000;
+        await save({
+          status: retry ? 'queued' : 'failed', last_error: code ? 'HTTP ' + code : 'Ошибка сети',
+          next_at: new Date(Date.now() + delay).toISOString()
+        });
+        if (code === 404 || code === 410) {
+          await sb.from('push_subs').delete().eq('id', sub.id).eq('user_id', sub.user_id);
+        }
+        return 0;
+      }
+      await save({ status: 'accepted', accepted_at: new Date().toISOString(), last_error: null });
+      return 1;
+    }));
+    return results.reduce((sum, sent) => sum + sent, 0);
+  }
+
+  async function checkFavorites() {
+    const cutoff = new Date(Date.now() - 300000).toISOString();
+    const rows = must(await sb.from('favorites').select('user_id,app_id,country,available,misses')
+      .or('checked_at.is.null,checked_at.lt.' + cutoff).order('checked_at', { nullsFirst: true }).limit(32), 'favorites due');
+    const countries = new Map();
+    for (const row of rows) {
+      if (!countries.has(row.country)) countries.set(row.country, []);
+      countries.get(row.country).push(row);
+    }
+    const checks = [...countries].slice(0, 4);
+    for (let i = 0; i < checks.length; i += 4) {
+      await Promise.all(checks.slice(i, i + 4).map(async ([country, items]) => {
+        const out = await lookup([...new Set(items.map(item => item.app_id))], country, 1);
+        if (!out) return;
+        const foundIds = new Set(out.map(app => String(app.trackId)));
+        await Promise.all(items.map(async item => {
+          const found = foundIds.has(item.app_id);
+          const misses = found ? 0 : item.misses + 1;
+          const available = found ? true : misses >= 2 ? false : item.available;
+          must(await sb.from('favorites').update({ available, misses, checked_at: new Date().toISOString() })
+            .match({ user_id: item.user_id, app_id: item.app_id, country }), 'favorite result');
+        }));
+      }));
+    }
+  }
+
   /* ---------- Apple ---------- */
-  async function lookup(ids, country = COUNTRY) {
+  async function lookup(ids, country = COUNTRY, maxAttempts = 3) {
     if (!ids.length) return [];
-    for (let attempt = 0; attempt < 3; attempt++) {
+    for (let attempt = 0; attempt < maxAttempts; attempt++) {
       try {
         // параметр _ — чтобы не получить ответ из кэша CDN Apple
         const r = await fetch(`https://itunes.apple.com/lookup?country=${country}&entity=software&id=${ids.join(',')}&_=${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`, { signal: timeout(15000), cache: 'no-store' });
         if (r.ok) return (await r.json()).results || [];
         log('lookup HTTP', r.status);
       } catch (e) { log('lookup error', e.message); }
-      await sleep(2000 * (attempt + 1));
+      if (attempt + 1 < maxAttempts) await sleep(2000 * (attempt + 1));
     }
     return null;
   }
@@ -179,7 +253,7 @@ export async function runTracker({ env, createClient, loadWebPush, log = console
     return out;
   }
   async function readChannel(ch, state) {
-    const res = { ok: false, posts: 0, links: 0, at: new Date().toISOString(), error: null, ids: new Set() };
+    const res = { ok: false, posts: 0, links: 0, at: new Date().toISOString(), error: null, ids: new Set(), published: new Map() };
     try {
       const r = await fetch(`https://t.me/s/${encodeURIComponent(ch)}`, { headers: { 'User-Agent': 'Mozilla/5.0 (app-regions-tracker)' }, redirect: 'manual', signal: timeout(15000) });
       if (r.status >= 300 && r.status < 400) { res.error = 'канал не найден или закрыт'; return res; }
@@ -188,6 +262,14 @@ export async function runTracker({ env, createClient, loadWebPush, log = console
       res.posts = (html.match(/tgme_widget_message_wrap/g) || []).length;
       if (!res.posts) { res.error = html.includes('tgme_page_title') ? 'нет открытых постов (закрытый канал?)' : 'канал не найден'; return res; }
       for (const m of html.matchAll(new RegExp(APP_ID_RE.source, 'g'))) res.ids.add(m[1]);
+      const linkTimes = new Map();
+      for (const post of html.split('tgme_widget_message_wrap').slice(1)) {
+        const stamp = post.match(/<time[^>]*datetime="([^"]+)"/i)?.[1];
+        if (!stamp || !Number.isFinite(Date.parse(stamp))) continue;
+        const at = new Date(stamp).toISOString();
+        for (const m of post.matchAll(new RegExp(APP_ID_RE.source, 'g'))) res.published.set(m[1], at);
+        for (const m of post.matchAll(/href="(https?:\/\/[^"]+)"/g)) linkTimes.set(m[1].replace(/&amp;/g, '&'), at);
+      }
       const shorts = new Set([...html.matchAll(/href="(https?:\/\/[^"]+)"/g)].map(m => m[1].replace(/&amp;/g, '&')).filter(u => SHORTENERS.test(u)));
       for (const u of shorts) {
         const cached = state.short[u];
@@ -198,7 +280,10 @@ export async function runTracker({ env, createClient, loadWebPush, log = console
             rr.body?.cancel().catch(() => {});
           } catch { state.short[u] = { retryAt: Date.now() + 120000 }; }
         }
-        if (typeof state.short[u] === 'string') res.ids.add(state.short[u]);
+        if (typeof state.short[u] === 'string') {
+          res.ids.add(state.short[u]);
+          if (linkTimes.has(u)) res.published.set(state.short[u], linkTimes.get(u));
+        }
       }
       res.links = res.ids.size; res.ok = true;
     } catch (e) { res.error = e.message; }
@@ -207,6 +292,7 @@ export async function runTracker({ env, createClient, loadWebPush, log = console
 
   /* ---------- состояние ---------- */
   const t0 = Date.now();
+  const previouslyPushed = await drainPushQueue();
   const state = (await kvGet('state')) || { apps: {} };
   state.apps ||= {}; state.seen ||= {}; state.sources ||= {}; state.short ||= {};
   const feedRows = must(await sb.from('events').select('t,app_id,icon,dev,date').order('date', { ascending: false }).limit(MAX_EVENTS), 'events');
@@ -282,7 +368,7 @@ export async function runTracker({ env, createClient, loadWebPush, log = console
   state.tgPending ||= {};
   for (const ch of channels) {
     const res = await readChannel(ch, state);
-    const { ids, ...status } = res;
+    const { ids, published, ...status } = res;
     await sb.from('channels').update({ status }).eq('name', ch);
     if (!res.ok) { log('tg', ch, res.error); continue; }
     const k = 'tg:' + ch;
@@ -291,10 +377,10 @@ export async function runTracker({ env, createClient, loadWebPush, log = console
       state.sources[k] = now; log('tg: новый канал', ch, ids.size);
       continue;
     }
-    for (const id of ids) if (!tg.has(id)) tg.set(id, ch);
+    for (const id of ids) if (!tg.has(id)) tg.set(id, { channel: ch, publishedAt: published.get(id) });
   }
-  for (const [id, channel] of tg) {
-    if (!state.seen[id] && !inCatalog.has(id)) state.tgPending[id] ||= { channel, at: now };
+  for (const [id, source] of tg) {
+    if (!state.seen[id] && !inCatalog.has(id)) state.tgPending[id] ||= { ...source, at: now };
   }
   for (const [id, item] of Object.entries(state.tgPending)) {
     if (daysAgo(item.at) > 1) state.seen[id] ||= now;
@@ -308,10 +394,10 @@ export async function runTracker({ env, createClient, loadWebPush, log = console
     for (const id of tgFresh) {
       const a = map.get(id);
       if (!a) continue;
-      const { channel } = state.tgPending[id];
+      const { channel, publishedAt, at } = state.tgPending[id];
       delete state.tgPending[id];
       if (daysAgo(a.releaseDate) > TG_MAX_AGE_DAYS) { state.seen[id] = now; continue; }
-      announce({ t: 'tg', id, name: a.trackName, dev: a.artistName, icon: a.artworkUrl100, cat: a.primaryGenreName, ver: a.version, src: 't.me/' + channel, date: now });
+      announce({ t: 'tg', id, name: a.trackName, dev: a.artistName, icon: a.artworkUrl100, cat: a.primaryGenreName, ver: a.version, src: 't.me/' + channel, publishedAt, detectedAt: at, date: now });
     }
   }
   const shortKeys = Object.keys(state.short);
@@ -328,7 +414,7 @@ export async function runTracker({ env, createClient, loadWebPush, log = console
   /* сохранение */
   for (const [id, d] of Object.entries(state.seen)) if (daysAgo(d) > 120 && !inCatalog.has(id)) delete state.seen[id];
   if (events.length) {
-    const rows = events.map(e => ({ t: e.t, app_id: e.id, name: e.name, dev: e.dev ?? null, icon: e.icon ?? null, cat: e.cat ?? null, src: e.src ?? null, ver: e.ver ?? null, prev: e.prev ?? null, date: e.date }));
+    const rows = events.map(e => ({ t: e.t, app_id: e.id, name: e.name, dev: e.dev ?? null, icon: e.icon ?? null, cat: e.cat ?? null, src: e.src ?? null, ver: e.ver ?? null, prev: e.prev ?? null, published_at: e.publishedAt ?? null, detected_at: e.detectedAt ?? e.date, date: e.date }));
     must(await sb.from('events').upsert(rows, { onConflict: 't,app_id,date', ignoreDuplicates: true }), 'events insert');
   }
   // иконки к старым событиям, если нашлись позже
@@ -347,7 +433,8 @@ export async function runTracker({ env, createClient, loadWebPush, log = console
       await kvSet('catalog_hash', hash);
     }
   }
-  const pushed = firstRun ? 0 : await sendPush(events);
+  await checkFavorites();
+  const pushed = previouslyPushed + await drainPushQueue();
   const summary = { at: now, ok: true, events: events.length, pushed, telegramPending: Object.keys(state.tgPending).length, catalog: catalogDue, ms: Date.now() - t0, by: env.RUNNER || 'unknown' };
   await kvSet('status', summary);
   log('готово:', JSON.stringify(summary), events.map(e => `${e.t}:${e.name}`).join('; '));

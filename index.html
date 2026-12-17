@@ -96,6 +96,7 @@
     <div id="pick"></div>
 
     <div id="result" hidden>
+      <div id="result-favorite"></div>
       <div class="product">
         <img id="ic" class="product-ic" alt="">
         <div class="product-meta">
@@ -142,6 +143,25 @@
     <h3 class="group-h">Уведомления</h3>
     <div class="group" id="push-card"></div>
     <p class="group-f" id="push-foot"></p>
+    <details class="group center-panel" id="notification-settings">
+      <summary>Фильтры уведомлений</summary>
+      <form id="alert-form">
+        <fieldset><legend>События</legend><div id="alert-types"></div></fieldset>
+        <fieldset><legend>Telegram-каналы</legend><div id="alert-channels"></div></fieldset>
+        <button class="btn-primary" type="submit">Сохранить</button>
+      </form>
+    </details>
+    <details class="group center-panel" id="delivery-history">
+      <summary>Журнал уведомлений</summary>
+      <p class="group-f">«Принято» означает, что push-сервис принял сообщение. Телефон не сообщает, когда показал его.</p>
+      <button class="btn-small" type="button" id="history-refresh">Обновить журнал</button>
+      <div id="history-list" aria-live="polite"></div>
+    </details>
+    <details class="group center-panel" id="favorites-panel">
+      <summary>Избранное</summary>
+      <p class="group-f">Добавь приложение из ленты или результатов поиска и выбери магазин.</p>
+      <div id="favorite-list" aria-live="polite"></div>
+    </details>
 
 
     <div id="admin" hidden>
@@ -211,6 +231,7 @@
   <h3 class="group-h">Доступность в App Store</h3>
   <div class="group countries" id="sh-regions" aria-live="polite"></div>
   <div class="group">
+    <div id="sheet-favorite"></div>
     <button class="row link-row" id="sh-check" type="button"><span class="ri" style="--c:var(--blue)"><svg><use href="#i-globe"/></svg></span><div class="row-main"><b>Где доступно</b><p>Проверить все 175 магазинов</p></div><svg class="chev"><use href="#i-chev"/></svg></button>
   </div>
 </dialog>
