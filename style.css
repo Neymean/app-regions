@@ -247,9 +247,16 @@ body.locked .scroller{padding-top:env(safe-area-inset-top)}
 /* ---------- нижняя панель («стекло») ---------- */
 body.booting :is(.view,.tabbar,.nav),body.locked :is(.view,.tabbar){display:none!important}
 body.kb .tabbar,body.kb .toast{display:none}
-.tabbar{position:fixed;left:0;right:0;margin:0 auto;bottom:var(--safe-b);z-index:40;width:min(400px,calc(100% - 28px));height:var(--tab-h);
-  display:flex;padding:5px;border-radius:32px;background:var(--material);backdrop-filter:saturate(1.8) blur(24px);-webkit-backdrop-filter:saturate(1.8) blur(24px);
-  box-shadow:0 10px 30px rgba(0,0,0,.18),inset 0 0 0 .5px var(--material-line);transform:translateZ(0)}
+.tabbar {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 40;
+  min-height: calc(var(--tab-h) + var(--safe-b));
+  display: flex;
+  padding: 5px max(14px, calc((100% - 400px) / 2)) var(--safe-b);
+  background: var(--grouped);
+  border-top: 1px solid var(--material-line);
+}
 .tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:27px;color:var(--label-2);font-size:10.5px;font-weight:600}
 .tabbar button.on{color:var(--blue);background:var(--fill)}
 .tb-ic{position:relative;font-size:25px;display:grid}
